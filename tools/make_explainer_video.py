@@ -840,6 +840,30 @@ def bd_factory(b, c, p):
     b.rect(36, 88, 8, 9)
 
 
+def bd_vault(b, c, p):
+    b.windows = []
+    b.anim = [("cloud", 31)]
+    b.line(0, 97, 100, 97)
+    b.rect(18, 22, 64, 75)
+    b.fill_rect(18.5, 22.5, 63, 74, c)
+    b.circle(50, 58, 27)
+    b.circle(50, 58, 21)
+    b.circle(50, 58, 5)
+    for a in range(6):
+        an = a * math.pi / 3 + 0.3
+        b.line(50 + math.cos(an) * 5, 58 + math.sin(an) * 5, 50 + math.cos(an) * 17, 58 + math.sin(an) * 17)
+    for a in range(12):
+        an = a * math.pi / 6
+        b.circle(50 + math.cos(an) * 24, 58 + math.sin(an) * 24, 1.1)
+    b.poly([(22, 18), (34, 12), (44, 15), (58, 7), (74, 3)], False)
+    b.line(66, 3, 74, 3)
+    b.line(74, 3, 74, 10)
+    cyl(b, 8, 90, 5, 1.8, 14, 3, c)
+    cyl(b, 92, 90, 5, 1.8, 22, 4, c)
+    for (x, y) in ((40, 40), (60, 40), (40, 76), (60, 76), (28, 58), (72, 58)):
+        b.windows.append((x, y, 1.8, 2.6))
+
+
 def bd_farm(b, c, p):
     b.windows = []
     b.anim = [("cloud", 31), ("cloud2", 35)]
@@ -864,7 +888,7 @@ ILL = {
     "scale": (ill_scale, GOLD), "chart": (ill_chart, GOLD), "chart_down": (ill_chart_down, CRIMSON),
     "barrel": (ill_barrel, TEAL), "jar": (ill_jar, GOLD), "cart": (ill_cart, TEAL), "ballot": (ill_ballot, TEAL),
     "envelope": (ill_envelope, GOLD), "clock": (ill_clock, TEAL), "calendar": (ill_calendar, CRIMSON),
-    "globe": (ill_globe, TEAL), "bill": (ill_bill, GREEN), "skyline": (ill_skyline, GRAY), "bd_port": (bd_port, GRAY), "bd_oil": (bd_oil, GRAY), "bd_suburb": (bd_suburb, GRAY), "bd_factory": (bd_factory, GRAY), "bd_farm": (bd_farm, GRAY),
+    "globe": (ill_globe, TEAL), "bill": (ill_bill, GREEN), "skyline": (ill_skyline, GRAY), "bd_port": (bd_port, GRAY), "bd_oil": (bd_oil, GRAY), "bd_suburb": (bd_suburb, GRAY), "bd_factory": (bd_factory, GRAY), "bd_farm": (bd_farm, GRAY), "bd_vault": (bd_vault, GRAY),
 }
 
 

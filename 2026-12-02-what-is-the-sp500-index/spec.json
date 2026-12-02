@@ -1,0 +1,129 @@
+{
+ "voice": "am_liam",
+ "speed": 0.84,
+ "story": "What the S&P 500 is and how a stock index works, tied to its 3.1% fall in November 2026 (7,580.07 on Oct 30 to 7,344.73 on Nov 30); market-value weighting explained",
+ "category": "stock market moves and indices (concept)",
+ "scenes": [
+  {
+   "type": "title",
+   "hook": "The S&P 500 fell [[three point one percent]] in November. But what is it, exactly?",
+   "title_cue": "In the next minute",
+   "h": "What is the [[S&P 500]], explained.",
+   "sub": "S&P 500 closing levels \u00b7 Oct 30 and Nov 30, 2026",
+   "art": "chart",
+   "backdrop": "city",
+   "note": "Educational content. Not financial advice.",
+   "say": "The S and P five hundred fell three point one percent in November. But what is it, exactly? In the next minute, you'll learn what a stock index is, in simple words."
+  },
+  {
+   "type": "content",
+   "h": "One basket of [[companies]]",
+   "art": "jar",
+   "elements": [
+    {
+     "type": "bignum",
+     "value": 500,
+     "decimals": 0,
+     "prefix": "~",
+     "label": "of the largest U.S. companies",
+     "color": "teal"
+    },
+    {
+     "type": "callout",
+     "text": "An index turns all their stock prices into one single number."
+    }
+   ],
+   "note": "Simplified. Source: S&P Dow Jones Indices.",
+   "say": "Think of a big basket. Inside are about five hundred of the largest companies in the United States. That basket is the S and P five hundred. It turns all their stock prices into one single number."
+  },
+  {
+   "type": "content",
+   "h": "Bigger companies [[count more]]",
+   "art": "scale",
+   "elements": [
+    {
+     "type": "compare",
+     "left": {
+      "title": "Giant falls 10%",
+      "value": -9,
+      "decimals": 0,
+      "suffix": "%",
+      "sub": "basket moves",
+      "color": "crimson"
+     },
+     "right": {
+      "title": "Small falls 10%",
+      "value": -1,
+      "decimals": 0,
+      "suffix": "%",
+      "sub": "basket moves",
+      "color": "gold"
+     },
+     "mid": "vs"
+    }
+   ],
+   "note": "Illustrative: giant worth $900, small firm worth $100, basket worth $1,000.",
+   "say": "Bigger companies count more. Picture a giant worth nine hundred dollars and a small firm worth one hundred. If the giant drops ten percent, the basket drops nine percent. If the small firm drops ten percent, the basket drops one percent."
+  },
+  {
+   "type": "content",
+   "h": "How it fell [[3.1%]]",
+   "art": "chart_down",
+   "elements": [
+    {
+     "type": "compare",
+     "left": {
+      "title": "Oct 30",
+      "value": 7580,
+      "decimals": 0,
+      "sub": "index level",
+      "color": "ink"
+     },
+     "right": {
+      "title": "Nov 30",
+      "value": 7345,
+      "decimals": 0,
+      "sub": "index level",
+      "color": "crimson"
+     },
+     "mid": "to"
+    },
+    {
+     "type": "text",
+     "text": "Down 3.1% in one month",
+     "size": 50,
+     "align": "center",
+     "color": "crimson"
+    }
+   ],
+   "note": "Closes: 7,580.07 and 7,344.73. Sources: FMP, Reuters via STL.News, Investrade.",
+   "say": "On October thirtieth, the index closed near seventy five hundred and eighty. On November thirtieth, it closed near seventy three hundred and forty five. That is a fall of three point one percent."
+  },
+  {
+   "type": "content",
+   "h": "What it [[tells you]]",
+   "art": "globe",
+   "elements": [
+    {
+     "type": "callout",
+     "text": "When the news says the market fell, it usually means this basket got cheaper."
+    }
+   ],
+   "note": "An index is a scoreboard, not a forecast.",
+   "say": "So when the news says the market fell, it usually means this basket of big companies got cheaper. It does not tell you what comes next."
+  },
+  {
+   "type": "outro",
+   "h": "The [[takeaway]]",
+   "art": "bank",
+   "elements": [
+    {
+     "type": "callout",
+     "text": "The S&P 500 is one number for about 500 big companies, and larger ones weigh more."
+    }
+   ],
+   "note": "Educational content. Not financial advice.",
+   "say": "One number, about five hundred companies, and the larger ones weigh more. That is an index. Follow Market Ledger for one explainer a day."
+  }
+ ]
+}

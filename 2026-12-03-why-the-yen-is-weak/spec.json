@@ -1,0 +1,147 @@
+{
+ "voice": "am_liam",
+ "speed": 0.84,
+ "story": "Yen slides back past 160 per dollar (about 161 on Dec 2 2026, weakest since July) after Japan's record 15.4 trillion yen intervention July 30 to Aug 3; how exchange rates and currency intervention work",
+ "category": "currencies and forex",
+ "scenes": [
+  {
+   "type": "title",
+   "hook": "Japan spent a record [[15 trillion yen]] to defend its money. Now it is sliding again.",
+   "title_cue": "In the next minute",
+   "h": "Why the yen is [[weak,]] explained.",
+   "sub": "Japan Finance Ministry, FX data · Dec 2, 2026",
+   "art": "globe",
+   "backdrop": "exchange",
+   "note": "Educational content. Not financial advice.",
+   "say": "Japan spent a record fifteen trillion yen defending its money. Now it's sliding again. In the next minute, you'll learn how exchange rates work."
+  },
+  {
+   "type": "content",
+   "h": "The price of [[money]]",
+   "art": "bill",
+   "elements": [
+    {
+     "type": "bignum",
+     "value": 161,
+     "prefix": "¥",
+     "decimals": 0,
+     "label": "what $1 bought, about, on Dec 2",
+     "color": "crimson"
+    },
+    {
+     "type": "callout",
+     "text": "More yen for one dollar means a weaker yen."
+    }
+   ],
+   "note": "Rounded. USD/JPY close of 160.82 on Dec 2, 2026 (FMP, Alpha Vantage).",
+   "say": "An exchange rate is the price of one money in another. On December second, one US dollar bought about one hundred sixty one yen. More yen per dollar means a weaker yen."
+  },
+  {
+   "type": "content",
+   "h": "Money follows [[interest]]",
+   "art": "scale",
+   "elements": [
+    {
+     "type": "bars",
+     "items": [
+      {
+       "label": "Japan",
+       "value": 1.25,
+       "display": "1.25%",
+       "color": "gray"
+      },
+      {
+       "label": "United States",
+       "value": 4.0,
+       "display": "3.75-4%",
+       "color": "teal"
+      }
+     ],
+     "height": 520,
+     "max": 4.6
+    }
+   ],
+   "note": "Simplified. Policy rates as of Dec 2026 (Bank of Japan, US Federal Reserve).",
+   "say": "Why so weak? Think of interest as rent paid on money. Japan's central bank, its money manager, has a rate of one point two five percent. America's is three point seven five to four. Analysts say that gap pulls investors toward dollars."
+  },
+  {
+   "type": "content",
+   "h": "Japan [[steps in]]",
+   "art": "bank",
+   "elements": [
+    {
+     "type": "bignum",
+     "value": 15.4,
+     "prefix": "¥",
+     "suffix": " trillion",
+     "decimals": 1,
+     "label": "spent buying yen, July 30 to Aug 3",
+     "color": "teal",
+     "size": 140
+    },
+    {
+     "type": "callout",
+     "text": "Intervention: the government sells foreign money and buys its own."
+    }
+   ],
+   "note": "Record amount. Source: Japan Ministry of Finance data, via Xinhua and Nippon.com.",
+   "say": "This summer, Japan stepped in. That's called intervention: selling foreign money to buy your own. More buyers lift the price. The US even helped."
+  },
+  {
+   "type": "content",
+   "h": "It worked, [[for a while]]",
+   "art": "chart",
+   "elements": [
+    {
+     "type": "line",
+     "points": [
+      163.4,
+      157.1,
+      154.0,
+      160.8
+     ],
+     "labels": [
+      "Jul 29",
+      "Aug 3",
+      "Sep 8",
+      "Dec 2"
+     ],
+     "title": "Yen needed to buy $1",
+     "point_labels": [
+      "163",
+      "157",
+      "154",
+      "161"
+     ],
+     "color": "crimson",
+     "dots": true,
+     "min": 150,
+     "max": 167,
+     "height": 560
+    },
+    {
+     "type": "text",
+     "text": "Lower line = stronger yen",
+     "size": 44,
+     "align": "center",
+     "color": "gray"
+    }
+   ],
+   "note": "Daily closes, 2026, selected dates only. Sources: FMP, Alpha Vantage.",
+   "say": "Before, a dollar bought about one hundred sixty three yen. Days later, one hundred fifty seven. In September, one hundred fifty four. Now, one hundred sixty one again."
+  },
+  {
+   "type": "outro",
+   "h": "The [[takeaway]]",
+   "art": "clock",
+   "elements": [
+    {
+     "type": "callout",
+     "text": "Buying your own money can buy time. It does not remove the reason it was falling."
+    }
+   ],
+   "note": "Educational content. Not financial advice.",
+   "say": "Intervention can buy time. It doesn't close the interest gap, so pressure can return. Follow Market Ledger for one explainer a day."
+  }
+ ]
+}

@@ -883,12 +883,42 @@ def bd_farm(b, c, p):
         b.line(xx + 3, 97, xx + 6, 91)
 
 
+def bd_exchange(b, c, p):
+    """a currency exchange booth: awning, service window, yen and dollar rate boards, coin stacks"""
+    b.windows = []
+    b.anim = [("cloud", 31)]
+    b.line(0, 97, 100, 97)
+    b.rect(22, 34, 56, 63)
+    b.poly([(17, 34), (24, 22), (76, 22), (83, 34)], True)
+    for k in range(6):
+        x = 17 + k * 11
+        b.arc(x + 5.5, 34, 5.5, 4, 0, 180)
+    b.fill_poly([(18, 33.5), (24.5, 22.5), (75.5, 22.5), (82, 33.5)], c)
+    b.rect(32, 46, 36, 26)
+    b.line(50, 46, 50, 72)
+    b.rect(28, 72, 44, 4)
+    b.fill_rect(28.5, 72.5, 43, 3, c)
+    # yen sign
+    b.line(37, 52, 41, 59)
+    b.line(45, 52, 41, 59)
+    b.line(41, 59, 41, 67)
+    b.line(37.5, 60, 44.5, 60)
+    b.line(37.5, 63.5, 44.5, 63.5)
+    # dollar sign
+    b.arc(59, 56, 4.5, 3.5, 90, 330)
+    b.arc(59, 63, 4.5, 3.5, -90, 150)
+    b.line(59, 49.5, 59, 69.5)
+    b.rect(40, 82, 20, 15)
+    cyl(b, 9, 90, 5.5, 2, 14, 3, c)
+    cyl(b, 91, 90, 5.5, 2, 20, 4, c)
+
+
 ILL = {
     "bank": (ill_bank, GOLD), "coins": (ill_coins, GOLD), "house": (ill_house, GOLD), "thermometer": (ill_thermo, CRIMSON),
     "scale": (ill_scale, GOLD), "chart": (ill_chart, GOLD), "chart_down": (ill_chart_down, CRIMSON),
     "barrel": (ill_barrel, TEAL), "jar": (ill_jar, GOLD), "cart": (ill_cart, TEAL), "ballot": (ill_ballot, TEAL),
     "envelope": (ill_envelope, GOLD), "clock": (ill_clock, TEAL), "calendar": (ill_calendar, CRIMSON),
-    "globe": (ill_globe, TEAL), "bill": (ill_bill, GREEN), "skyline": (ill_skyline, GRAY), "bd_port": (bd_port, GRAY), "bd_oil": (bd_oil, GRAY), "bd_suburb": (bd_suburb, GRAY), "bd_factory": (bd_factory, GRAY), "bd_farm": (bd_farm, GRAY), "bd_vault": (bd_vault, GRAY),
+    "globe": (ill_globe, TEAL), "bill": (ill_bill, GREEN), "skyline": (ill_skyline, GRAY), "bd_port": (bd_port, GRAY), "bd_oil": (bd_oil, GRAY), "bd_suburb": (bd_suburb, GRAY), "bd_factory": (bd_factory, GRAY), "bd_farm": (bd_farm, GRAY), "bd_vault": (bd_vault, GRAY), "bd_exchange": (bd_exchange, GRAY),
 }
 
 

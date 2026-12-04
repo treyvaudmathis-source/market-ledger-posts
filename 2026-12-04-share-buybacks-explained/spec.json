@@ -1,0 +1,148 @@
+{
+ "voice": "am_liam",
+ "speed": 0.84,
+ "story": "H&R Block authorized a new $1.5 billion share buyback on Dec 3 2026 and raised its fiscal 2027 adjusted EPS outlook to $6.08-6.28; what a share buyback is and why earnings per share rise when share count falls",
+ "category": "company or IPO story",
+ "scenes": [
+  {
+   "type": "title",
+   "hook": "A tax company just approved [[$1.5 billion]] to buy back its own shares.",
+   "title_cue": "In the next minute",
+   "h": "Share buybacks, [[explained.]]",
+   "sub": "H&R Block filing and announcement \u00b7 Dec 3, 2026",
+   "art": "envelope",
+   "backdrop": "suburb",
+   "note": "Educational content. Not financial advice.",
+   "say": "A tax company just approved one point five billion dollars to buy back its own shares. In the next minute, you'll learn what a share buyback is, in simple words."
+  },
+  {
+   "type": "content",
+   "h": "Slices of a [[pie]]",
+   "art": "jar",
+   "elements": [
+    {
+     "type": "bignum",
+     "value": 1.5,
+     "prefix": "$",
+     "suffix": " billion",
+     "decimals": 1,
+     "label": "H&R Block's new buyback limit",
+     "color": "teal",
+     "size": 150
+    },
+    {
+     "type": "callout",
+     "text": "About a quarter of the whole company's market value."
+    }
+   ],
+   "note": "Value at Dec 3 price (about $5.7 billion). Computed from share count in SEC filing.",
+   "say": "A share is one slice of a company. In a buyback, the company spends money to buy slices back. H and R Block's new limit is about a quarter of its market value."
+  },
+  {
+   "type": "content",
+   "h": "Fewer slices, [[bigger share]]",
+   "art": "scale",
+   "elements": [
+    {
+     "type": "compare",
+     "left": {
+      "title": "Before",
+      "value": 1.0,
+      "prefix": "$",
+      "decimals": 2,
+      "sub": "$100 \u00f7 100 shares",
+      "color": "gray"
+     },
+     "right": {
+      "title": "After",
+      "value": 1.11,
+      "prefix": "$",
+      "decimals": 2,
+      "sub": "$100 \u00f7 90 shares",
+      "color": "teal"
+     },
+     "mid": "vs"
+    },
+    {
+     "type": "text",
+     "text": "Profit per share",
+     "size": 46,
+     "align": "center",
+     "color": "gray"
+    }
+   ],
+   "note": "Illustrative and simplified: ignores the cost of the money spent.",
+   "say": "Imagine a company earning one hundred dollars, split into one hundred shares. That's one dollar per share. Buy back ten shares, and the same profit is about one dollar eleven each."
+  },
+  {
+   "type": "content",
+   "h": "It already [[happens]]",
+   "art": "chart_down",
+   "elements": [
+    {
+     "type": "bars",
+     "items": [
+      {
+       "label": "July to Sept\n2025",
+       "value": 131.4,
+       "display": "131.4M",
+       "color": "gray"
+      },
+      {
+       "label": "July to Sept\n2026",
+       "value": 123.1,
+       "display": "123.1M",
+       "color": "crimson"
+      }
+     ],
+     "height": 540,
+     "max": 140
+    },
+    {
+     "type": "text",
+     "text": "Average share count, diluted",
+     "size": 44,
+     "align": "center",
+     "color": "gray"
+    }
+   ],
+   "note": "Source: H&R Block quarterly results, weighted average diluted shares.",
+   "say": "H and R Block has done this before. Its average share count went from about one hundred thirty one million to one hundred twenty three million in a year."
+  },
+  {
+   "type": "content",
+   "h": "Same news, [[new forecast]]",
+   "art": "calendar",
+   "elements": [
+    {
+     "type": "steps",
+     "items": [
+      "Extra $100 million of buybacks planned this year",
+      "Adjusted profit per share forecast: $6.04 to $6.24 before",
+      "Now: $6.08 to $6.28"
+     ],
+     "size": 48
+    }
+   ],
+   "note": "Company's adjusted earnings per share outlook, fiscal 2027. Dec 3, 2026.",
+   "say": "The company also added one hundred million dollars to this year's buyback plan. So it raised its adjusted profit forecast by four cents a share."
+  },
+  {
+   "type": "outro",
+   "h": "The [[takeaway]]",
+   "art": "coins",
+   "elements": [
+    {
+     "type": "callout",
+     "text": "A buyback splits the pie into fewer slices. It does not, by itself, bake a bigger pie."
+    },
+    {
+     "type": "callout",
+     "text": "And $1.5 billion is a limit, not a promise to spend it."
+    }
+   ],
+   "note": "Educational content. Not financial advice.",
+   "say": "A buyback means fewer slices, not a bigger pie. The limit is not a promise to spend it all. Follow Market Ledger for one explainer a day."
+  }
+ ]
+}

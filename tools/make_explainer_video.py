@@ -913,12 +913,50 @@ def bd_exchange(b, c, p):
     cyl(b, 91, 90, 5.5, 2, 20, 4, c)
 
 
+def bd_night(b, c, p):
+    """a stock exchange open at night: columned building with a big clock, crescent moon and stars"""
+    b.windows = []
+    b.anim = [("cloud", 20)]
+    b.line(0, 97, 100, 97)
+    # building with pediment, columns and steps
+    b.poly([(20, 52), (50, 36), (80, 52)], True)
+    b.fill_poly([(22, 51.2), (50, 36.8), (78, 51.2)], c)
+    b.rect(20, 52, 60, 5)
+    for x in (24, 36, 60, 72):
+        b.rect(x, 57, 4, 32)
+    b.rect(44, 70, 12, 19)
+    b.line(50, 70, 50, 89)
+    b.rect(18, 89, 64, 4)
+    b.rect(14, 93, 72, 4)
+    # clock on the front
+    b.circle(50, 62, 5.5)
+    b.line(50, 62, 50, 58)
+    b.line(50, 62, 53, 62)
+    # crescent moon
+    b.arc(81, 17, 9, 9, 60, 300)
+    b.arc(86, 17, 6.5, 7.8, 105, 255)
+    # stars
+    for (x, y) in ((12, 14), (28, 8), (40, 22), (60, 10), (66, 27), (9, 34), (92, 38)):
+        b.line(x - 1.8, y, x + 1.8, y)
+        b.line(x, y - 1.8, x, y + 1.8)
+    # lit windows
+    for x in (30.5, 66.5):
+        for y in (62, 72, 82):
+            b.windows.append((x, y, 3, 4))
+            b.rect(x, y, 3, 4)
+    for x in (5, 91):
+        b.rect(x - 1, 74, 6, 23)
+        for y in (78, 85):
+            b.windows.append((x + 0.5, y, 3, 3))
+            b.rect(x + 0.5, y, 3, 3)
+
+
 ILL = {
     "bank": (ill_bank, GOLD), "coins": (ill_coins, GOLD), "house": (ill_house, GOLD), "thermometer": (ill_thermo, CRIMSON),
     "scale": (ill_scale, GOLD), "chart": (ill_chart, GOLD), "chart_down": (ill_chart_down, CRIMSON),
     "barrel": (ill_barrel, TEAL), "jar": (ill_jar, GOLD), "cart": (ill_cart, TEAL), "ballot": (ill_ballot, TEAL),
     "envelope": (ill_envelope, GOLD), "clock": (ill_clock, TEAL), "calendar": (ill_calendar, CRIMSON),
-    "globe": (ill_globe, TEAL), "bill": (ill_bill, GREEN), "skyline": (ill_skyline, GRAY), "bd_port": (bd_port, GRAY), "bd_oil": (bd_oil, GRAY), "bd_suburb": (bd_suburb, GRAY), "bd_factory": (bd_factory, GRAY), "bd_farm": (bd_farm, GRAY), "bd_vault": (bd_vault, GRAY), "bd_exchange": (bd_exchange, GRAY),
+    "globe": (ill_globe, TEAL), "bill": (ill_bill, GREEN), "skyline": (ill_skyline, GRAY), "bd_port": (bd_port, GRAY), "bd_oil": (bd_oil, GRAY), "bd_suburb": (bd_suburb, GRAY), "bd_factory": (bd_factory, GRAY), "bd_farm": (bd_farm, GRAY), "bd_vault": (bd_vault, GRAY), "bd_exchange": (bd_exchange, GRAY), "bd_night": (bd_night, GRAY),
 }
 
 

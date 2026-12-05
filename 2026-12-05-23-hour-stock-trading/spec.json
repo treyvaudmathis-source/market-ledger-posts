@@ -1,0 +1,171 @@
+{
+ "voice": "am_liam",
+ "speed": 0.84,
+ "story": "Nasdaq and NYSE Arca are set to start 23-hours-a-day, 5-days-a-week stock trading on Sunday Dec 6 2026 at 9 p.m. ET (new 9 p.m. to 4 a.m. night session); how night trading works and why it differs",
+ "category": "institutions and market mechanics",
+ "scenes": [
+  {
+   "type": "title",
+   "hook": "On December 6, two big US stock exchanges plan to start trading [[through the night.]]",
+   "title_cue": "In the next minute",
+   "h": "23-hour trading, [[explained.]]",
+   "sub": "Nasdaq and NYSE Arca \u00b7 starts Dec 6, 2026",
+   "art": "clock",
+   "backdrop": "night",
+   "note": "Educational content. Not financial advice.",
+   "say": "On December sixth, two big U S stock exchanges plan to trade through the night. In the next minute, you'll learn how night trading works."
+  },
+  {
+   "type": "content",
+   "h": "What is [[changing?]]",
+   "art": "bank",
+   "elements": [
+    {
+     "type": "bars",
+     "items": [
+      {
+       "label": "Until now",
+       "value": 16,
+       "display": "16 hours",
+       "color": "gray"
+      },
+      {
+       "label": "From Dec 6",
+       "value": 23,
+       "display": "23 hours",
+       "color": "teal"
+      }
+     ],
+     "height": 500,
+     "max": 24
+    },
+    {
+     "type": "text",
+     "text": "Trading hours per weekday",
+     "size": 44,
+     "align": "center",
+     "color": "gray"
+    }
+   ],
+   "note": "Nasdaq and NYSE Arca. Planned start, pending final technical readiness.",
+   "say": "An exchange is a marketplace for shares, small slices of companies. These two have run sixteen hours a day. The plan is twenty three."
+  },
+  {
+   "type": "content",
+   "h": "A new [[night shift]]",
+   "art": "calendar",
+   "elements": [
+    {
+     "type": "steps",
+     "items": [
+      "Night session: 9 p.m. to 4 a.m.",
+      "Daytime sessions: 4 a.m. to 8 p.m.",
+      "Nightly pause: 8 p.m. to 9 p.m.",
+      "Week: Sun 9 p.m. to Fri 8 p.m."
+     ],
+     "size": 48
+    }
+   ],
+   "note": "New York (Eastern) time. Source: Nasdaq; Morgan Lewis (NYSE Arca).",
+   "say": "The new night session runs from nine in the evening to four in the morning, New York time. The week starts Sunday night."
+  },
+  {
+   "type": "content",
+   "h": "Why trade [[at night?]]",
+   "art": "globe",
+   "elements": [
+    {
+     "type": "tags",
+     "items": [
+      {
+       "text": "NYC: Sun 9pm",
+       "color": "ink"
+      },
+      {
+       "text": "Paris: Mon 3am",
+       "color": "gold"
+      },
+      {
+       "text": "Tokyo: Mon 11am",
+       "color": "teal"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Nasdaq expects investors in Asia to benefit most."
+    }
+   ],
+   "note": "Time zones for Dec 6 to 7, 2026. Source: Nasdaq research, Nov 20, 2026.",
+   "say": "Why? Sunday night in New York is already Monday in Tokyo. Nasdaq expects investors in Asia to benefit most."
+  },
+  {
+   "type": "content",
+   "h": "A quiet [[market]]",
+   "art": "cart",
+   "elements": [
+    {
+     "type": "compare",
+     "left": {
+      "title": "Day gap",
+      "value": 0.02,
+      "prefix": "$",
+      "decimals": 2,
+      "sub": "buy $100.02 \u00b7 sell $100.00",
+      "color": "gray"
+     },
+     "right": {
+      "title": "Night gap",
+      "value": 0.4,
+      "prefix": "$",
+      "decimals": 2,
+      "sub": "buy $100.20 \u00b7 sell $99.80",
+      "color": "crimson"
+     },
+     "mid": "vs"
+    },
+    {
+     "type": "callout",
+     "text": "Overnight so far: only about 1% of US share trading."
+    }
+   ],
+   "note": "Prices are illustrative. About 1%: SEC data (Aug 2026: 0.9%) and Nasdaq.",
+   "say": "But night is quiet, like a market with few stalls. On other platforms, night trades were about one percent of shares traded. With fewer people, buying and selling prices can drift apart."
+  },
+  {
+   "type": "content",
+   "h": "Night [[guardrails]]",
+   "art": "scale",
+   "elements": [
+    {
+     "type": "steps",
+     "items": [
+      "Every order needs your price limit",
+      "Orders over about 20% from recent prices are rejected",
+      "Your broker decides if you get access"
+     ],
+     "size": 48
+    }
+   ],
+   "note": "Simplified. A broker is the firm that places your trades.",
+   "say": "So there are guardrails. You set a price limit. Orders priced more than about twenty percent from recent prices are rejected. And your broker, the firm placing your trades, decides if you can join."
+  },
+  {
+   "type": "outro",
+   "h": "The [[takeaway]]",
+   "art": "chart",
+   "elements": [
+    {
+     "type": "callout",
+     "text": "More hours to trade does not mean a busy market at every hour."
+    },
+    {
+     "type": "callout",
+     "text": "The official closing price is still set at 4 p.m. New York time."
+    }
+   ],
+   "note": "Educational content. Not financial advice.",
+   "say": "More hours does not mean a busy market. The official closing price is still set at four in the afternoon. Follow Market Ledger for one explainer a day."
+  }
+ ]
+}

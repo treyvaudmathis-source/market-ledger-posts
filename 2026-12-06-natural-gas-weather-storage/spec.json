@@ -1,0 +1,136 @@
+{
+ "voice": "am_liam",
+ "speed": 0.84,
+ "story": "A December 2026 Henry Hub natural gas futures contract rose about 11% from its Oct 29 settle of $2.95 to about $3.27 at expiry (AGA, Reuters); Jan futures fell on milder forecasts Nov 27 2026; how weather, storage and the weekly EIA report move gas prices",
+ "category": "commodities and energy markets",
+ "scenes": [
+  {
+   "type": "title",
+   "hook": "A natural gas contract rose about [[eleven percent]] in under a month.",
+   "title_cue": "In the next minute",
+   "h": "Gas and [[weather]], explained.",
+   "sub": "AGA \u00b7 Reuters \u00b7 Oct 29 to Nov 27, 2026",
+   "art": "thermometer",
+   "backdrop": "oil",
+   "note": "Educational content. Not financial advice.",
+   "say": "A natural gas contract rose about eleven percent in under a month. In the next minute, you'll learn why the weather moves its price, in simple words."
+  },
+  {
+   "type": "content",
+   "h": "Cold means [[more]] gas burned",
+   "art": "house",
+   "elements": [
+    {
+     "type": "tags",
+     "items": [
+      {
+       "text": "Cold: more gas",
+       "color": "crimson"
+      },
+      {
+       "text": "Mild: less gas",
+       "color": "teal"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Natural gas heats many homes."
+    }
+   ],
+   "note": "Simplified. Gas is also used for power and industry.",
+   "say": "Natural gas heats many homes. When it is cold, people burn more. When it is mild, they burn less."
+  },
+  {
+   "type": "content",
+   "h": "A big pot [[underground]]",
+   "art": "jar",
+   "elements": [
+    {
+     "type": "callout",
+     "text": "Less gas used means more gas left in storage."
+    }
+   ],
+   "note": "Illustrative. Gas is stored in underground sites across the US.",
+   "say": "Extra gas is kept underground, like a big pot. When people use less, more gas stays in the pot."
+  },
+  {
+   "type": "content",
+   "h": "Every [[Thursday]]",
+   "art": "calendar",
+   "elements": [
+    {
+     "type": "callout",
+     "text": "The EIA reports how much gas left storage last week."
+    }
+   ],
+   "note": "EIA: US Energy Information Administration. Weekly storage report.",
+   "say": "Every Thursday, a government agency called the E I A reports how much gas left storage last week. Traders watch it closely."
+  },
+  {
+   "type": "content",
+   "h": "Milder [[forecast,]] lower price",
+   "art": "scale",
+   "elements": [
+    {
+     "type": "steps",
+     "items": [
+      "Milder forecast",
+      "Less gas burned",
+      "More gas left over",
+      "Price can fall"
+     ],
+     "size": 50
+    }
+   ],
+   "note": "Reuters, Nov 27 2026: milder outlook cited for the drop in January futures.",
+   "say": "On November twenty seventh, forecasts turned milder and gas futures fell, Reuters reported. Less heating means more gas left over."
+  },
+  {
+   "type": "content",
+   "h": "One contract, [[one month]]",
+   "art": "chart",
+   "elements": [
+    {
+     "type": "compare",
+     "left": {
+      "title": "Oct 29",
+      "value": 2.95,
+      "prefix": "$",
+      "decimals": 2,
+      "sub": "per million BTU",
+      "color": "gray"
+     },
+     "right": {
+      "title": "At expiry",
+      "value": 3.27,
+      "prefix": "$",
+      "decimals": 2,
+      "sub": "up about 11%",
+      "color": "green"
+     },
+     "mid": "to"
+    }
+   ],
+   "note": "December 2026 futures. Sources: AGA (Dec 3, 2026), Reuters (Nov 27, 2026).",
+   "say": "A futures contract is a deal to buy gas later, at a price set today. The December one went from two dollars ninety five to three dollars twenty seven."
+  },
+  {
+   "type": "outro",
+   "h": "The [[takeaway]]",
+   "art": "coins",
+   "elements": [
+    {
+     "type": "callout",
+     "text": "Milder weather can pull gas prices down. Colder weather can push them up."
+    },
+    {
+     "type": "callout",
+     "text": "But weather is never the only factor. Supply matters too."
+    }
+   ],
+   "note": "Educational content. Not financial advice.",
+   "say": "Milder weather can pull prices down, and colder weather can push them up, but never alone. Supply matters too. Follow Market Ledger for one explainer a day."
+  }
+ ]
+}

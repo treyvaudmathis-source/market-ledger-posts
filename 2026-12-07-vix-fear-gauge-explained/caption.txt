@@ -1,0 +1,7 @@
+The VIX, Wall Street's "fear gauge", jumped 17.4% on Dec 4, 2026: from 18.46 on Dec 3 to 21.67.
+Think of insurance for your stocks. When people get nervous, that insurance costs more. The VIX turns those prices into one number.
+It shows how big a swing traders expect in the S&P 500 over the next month. Rule of thumb: VIX divided by about 3.5 is roughly 6% for a month (simplified, not a prediction).
+It measures how big a swing is expected, not which way.
+Sources: Cboe VIX closes via FMP and WebTech360 (Dec 3-4, 2026); Xinhua and Kiplinger for the Nasdaq and S&P 500 moves (Dec 4, 2026).
+Educational content, not financial advice.
+#vix #stockmarket #volatility #investing #finance #markets #explained #marketledger

@@ -1,0 +1,94 @@
+{
+ "voice": "am_liam",
+ "speed": 0.82,
+ "story": "Cboe VIX fear gauge jumped 17.4% from 18.46 (Dec 3) to 21.67 (Dec 4 2026) as Nasdaq fell 2.4% and S&P 500 1.5% on AI-stock selloff; what the VIX measures",
+ "category": "market mechanics concept (volatility index)",
+ "scenes": [
+  {
+   "type": "title",
+   "hook": "The market's fear gauge jumped [[seventeen percent]] in one day.",
+   "title_cue": "In the next minute",
+   "h": "The VIX fear gauge, [[explained.]]",
+   "sub": "Cboe VIX close \u00b7 Dec 3 to Dec 4, 2026",
+   "art": "chart",
+   "backdrop": "city",
+   "note": "Educational content. Not financial advice.",
+   "say": "The market's fear gauge jumped seventeen percent in one day. In the next minute, you'll learn what the VIX is, in simple words."
+  },
+  {
+   "type": "content",
+   "h": "What is the [[VIX?]]",
+   "art": "thermometer",
+   "elements": [
+    {
+     "type": "steps",
+     "items": [
+      "Investors can buy insurance for their stocks",
+      "When people get nervous, it costs more",
+      "The VIX turns those prices into one number"
+     ],
+     "size": 44
+    }
+   ],
+   "note": "Simplified. Built from S&P 500 option prices (Cboe).",
+   "say": "Think of insurance for your stocks. When people get nervous, that insurance costs more. The VIX turns those prices into one number. It shows how big a swing traders expect in the S and P five hundred over the next month."
+  },
+  {
+   "type": "content",
+   "h": "Friday, [[Dec. 4]]",
+   "art": "calendar",
+   "elements": [
+    {
+     "type": "compare",
+     "left": {
+      "title": "Thu, Dec. 3",
+      "value": 18.46,
+      "decimals": 2,
+      "sub": "VIX close",
+      "color": "teal"
+     },
+     "right": {
+      "title": "Fri, Dec. 4",
+      "value": 21.67,
+      "decimals": 2,
+      "sub": "VIX close, +17.4%",
+      "color": "crimson"
+     },
+     "mid": "to"
+    }
+   ],
+   "note": "Sources: FMP, WebTech360 (Cboe VIX closes). Nasdaq -2.37% on Dec 4 (Xinhua).",
+   "say": "On Thursday, the VIX closed at eighteen point four six. On Friday, twenty one point six seven. That is up seventeen percent, as AI stocks fell and the Nasdaq lost two point four percent."
+  },
+  {
+   "type": "content",
+   "h": "A simple [[rule of thumb]]",
+   "art": "scale",
+   "elements": [
+    {
+     "type": "bignum",
+     "value": 6.3,
+     "suffix": "%",
+     "decimals": 1,
+     "label": "Swing over one month, if the VIX is 21.67",
+     "color": "gold"
+    }
+   ],
+   "note": "Simplified: VIX divided by 3.5. A rough guide, not a prediction.",
+   "say": "Here is a rule of thumb. Divide the VIX by about three and a half. Twenty one point seven gives roughly six. Traders were pricing in a swing of about six percent over a month. That is not a prediction."
+  },
+  {
+   "type": "outro",
+   "h": "The [[takeaway]]",
+   "art": "bank",
+   "elements": [
+    {
+     "type": "callout",
+     "text": "The VIX measures how big a swing is expected, not which way."
+    }
+   ],
+   "note": "Educational content. Not financial advice.",
+   "say": "So the VIX is a nervousness meter. It rises when people feel nervous, and falls when they feel calm. A higher number means bigger swings are expected, up or down. Follow Market Ledger for one explainer a day."
+  }
+ ]
+}

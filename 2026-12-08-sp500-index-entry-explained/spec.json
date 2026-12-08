@@ -1,0 +1,180 @@
+{
+ "voice": "am_liam",
+ "speed": 0.86,
+ "story": "S&P 500 quarterly rebalance announced Dec 4 2026: Cheniere Energy and Roivant Sciences join, Alexandria Real Estate and Mosaic leave, effective before the open Dec 21; why index funds must buy (about $12 billion of Cheniere estimated)",
+ "category": "ETFs and funds",
+ "scenes": [
+  {
+   "type": "title",
+   "hook": "Funds may soon buy about [[twelve billion dollars]] of one stock, because a list changed.",
+   "title_cue": "In the next minute",
+   "h": "S&P 500 entry, [[explained.]]",
+   "sub": "S&P Dow Jones Indices announcement · Dec 4, 2026",
+   "art": "envelope",
+   "backdrop": "vault",
+   "note": "Educational content. Not financial advice.",
+   "say": "Funds may soon buy about twelve billion dollars of one stock, because a list changed. In the next minute, you'll learn what joining the S and P five hundred means."
+  },
+  {
+   "type": "content",
+   "h": "A famous [[list.]]",
+   "art": "ballot",
+   "elements": [
+    {
+     "type": "text",
+     "text": "About 500 of the biggest US companies",
+     "size": 48,
+     "align": "center"
+    },
+    {
+     "type": "tags",
+     "items": [
+      {
+       "text": "IN: Cheniere",
+       "color": "green"
+      },
+      {
+       "text": "IN: Roivant",
+       "color": "green"
+      },
+      {
+       "text": "OUT: Alexandria",
+       "color": "crimson"
+      },
+      {
+       "text": "OUT: Mosaic",
+       "color": "crimson"
+      }
+     ],
+     "cue": "On December"
+    }
+   ],
+   "note": "A committee picks the members. Source: S&P DJI, Dec 4, 2026.",
+   "say": "It is a list of about five hundred big American companies. On December fourth, two newcomers were picked: Cheniere, which ships natural gas abroad, and Roivant, a drug developer. Two others leave."
+  },
+  {
+   "type": "content",
+   "h": "Funds that [[copy]] it.",
+   "art": "jar",
+   "elements": [
+    {
+     "type": "bignum",
+     "value": 16,
+     "prefix": "$",
+     "suffix": " trillion",
+     "label": "tracking the S&P 500, end of 2025",
+     "color": "teal",
+     "size": 150
+    },
+    {
+     "type": "callout",
+     "text": "An index fund: a big pot of money that copies the list."
+    }
+   ],
+   "note": "S&P DJI estimate of indexed assets, Dec 31, 2025. Rounded.",
+   "say": "An index fund is a big pot of money that copies the list. About sixteen trillion dollars follows it that way."
+  },
+  {
+   "type": "content",
+   "h": "So they [[must buy.]]",
+   "art": "cart",
+   "elements": [
+    {
+     "type": "bignum",
+     "value": 12,
+     "prefix": "≈ $",
+     "suffix": " billion",
+     "label": "of Cheniere shares, estimated",
+     "color": "green",
+     "size": 140
+    },
+    {
+     "type": "bars",
+     "items": [
+      {
+       "label": "A normal\nday",
+       "value": 1,
+       "display": "1 day",
+       "color": "gray"
+      },
+      {
+       "label": "Index fund\nbuying",
+       "value": 20,
+       "display": "about 20 days",
+       "color": "green"
+      }
+     ],
+     "height": 430,
+     "cue": "about twenty"
+    }
+   ],
+   "note": "Estimates: Bloomberg via Yahoo Finance; StockTitan. In days of normal trading.",
+   "say": "So those funds must buy the newcomers. For Cheniere, that is an estimated twelve billion dollars, about twenty days of normal trading."
+  },
+  {
+   "type": "content",
+   "h": "Mark the [[date.]]",
+   "art": "calendar",
+   "elements": [
+    {
+     "type": "steps",
+     "items": [
+      "Dec 4: change announced",
+      "Dec 18: fund buying expected",
+      "Dec 21: new list starts"
+     ],
+     "size": 46
+    }
+   ],
+   "note": "Timing of fund trades is expected, not guaranteed.",
+   "say": "Most of it is expected at the closing bell on Friday, December eighteenth, just before the new list starts."
+  },
+  {
+   "type": "content",
+   "h": "The jump has [[faded.]]",
+   "art": "chart_down",
+   "elements": [
+    {
+     "type": "text",
+     "text": "Average extra gain for new members",
+     "size": 46,
+     "align": "center"
+    },
+    {
+     "type": "bars",
+     "items": [
+      {
+       "label": "1990s",
+       "value": 7.3,
+       "display": "over 7%",
+       "color": "ink"
+      },
+      {
+       "label": "2010 to 2020",
+       "value": 0.8,
+       "display": "under 1%",
+       "color": "crimson"
+      }
+     ],
+     "height": 520,
+     "cue": "In the nineteen"
+    }
+   ],
+   "note": "Greenwood & Sammon, The Disappearing Index Effect. Around joining, vs market.",
+   "say": "But everyone knows the date, and the old price jump has faded. In the nineteen nineties, the extra gain around joining averaged over seven percent. From twenty ten to twenty twenty, under one."
+  },
+  {
+   "type": "outro",
+   "h": "Buyers, not [[profits.]]",
+   "art": "scale",
+   "elements": [
+    {
+     "type": "callout",
+     "text": "Joining brings new buyers. It does not make the business earn more."
+    }
+   ],
+   "note": "Educational content. Not financial advice.",
+   "say": "Joining brings buyers, not bigger profits. Follow Market Ledger for one explainer a day."
+  }
+ ]
+}

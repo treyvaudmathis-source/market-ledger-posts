@@ -1,0 +1,149 @@
+{
+ "voice": "am_liam",
+ "speed": 0.84,
+ "story": "US Treasury 10-year note auction on Dec 8 2026: $39 billion sold at a 4.977% high yield (Nov: 5.020%), bid-to-cover 2.64; how a Treasury auction works",
+ "category": "bonds and yields (institutions and market mechanics)",
+ "scenes": [
+  {
+   "type": "title",
+   "hook": "The US government borrowed [[thirty-nine billion dollars]] in a single auction.",
+   "title_cue": "In the next minute",
+   "h": "How a Treasury auction [[works]], explained.",
+   "sub": "US Treasury 10-year note auction \u00b7 Dec 8, 2026",
+   "art": "bill",
+   "backdrop": "treasury",
+   "note": "Educational content. Not financial advice.",
+   "say": "The US government borrowed thirty-nine billion dollars in a single auction on December eighth. In the next minute, you'll learn how a Treasury auction works, in simple words.",
+   "trend": "up"
+  },
+  {
+   "type": "content",
+   "h": "A note is an [[IOU.]]",
+   "art": "bank",
+   "note": "Simplified. Source: TreasuryDirect basics.",
+   "elements": [
+    {
+     "type": "steps",
+     "items": [
+      "You lend money to the government",
+      "It pays you interest",
+      "You get your money back in ten years"
+     ],
+     "size": 50
+    }
+   ],
+   "say": "When the government spends more than it collects, it borrows. It sells ten year notes. A note is an I O U. You lend money, you earn interest, and in ten years you get it back.",
+   "trend": "up"
+  },
+  {
+   "type": "content",
+   "h": "Investors [[bid]] on the rate.",
+   "art": "ballot",
+   "note": "Simplified: all winners get the same rate. Source: investingLive, Dec 8, 2026.",
+   "elements": [
+    {
+     "type": "bignum",
+     "value": 39,
+     "prefix": "$",
+     "suffix": " billion",
+     "decimals": 0,
+     "label": "of 10-year notes sold on Dec 8, 2026",
+     "color": "teal",
+     "size": 150
+    }
+   ],
+   "say": "The price is set by an auction. Each investor names the interest rate they will accept. The government takes the lowest rates first, until it has raised thirty-nine billion. Everyone gets the same final rate.",
+   "trend": "up"
+  },
+  {
+   "type": "content",
+   "h": "The final rate was [[4.977%.]]",
+   "art": "calendar",
+   "note": "Source: investingLive and TheStreet, Dec 8, 2026.",
+   "elements": [
+    {
+     "type": "compare",
+     "left": {
+      "title": "November",
+      "value": 5.02,
+      "decimals": 2,
+      "suffix": "%",
+      "color": "crimson"
+     },
+     "right": {
+      "title": "Dec 8",
+      "value": 4.977,
+      "decimals": 3,
+      "suffix": "%",
+      "color": "green"
+     },
+     "mid": "vs"
+    }
+   ],
+   "say": "On December eighth, that final rate was four point nine seven seven percent. In November it was five point zero two percent. A lower rate means less interest for the government to pay.",
+   "trend": "down"
+  },
+  {
+   "type": "content",
+   "h": "Demand was [[solid.]]",
+   "art": "coins",
+   "note": "Bids about $103B = 39 \u00d7 2.64. Source: investingLive, Helious.",
+   "elements": [
+    {
+     "type": "bignum",
+     "value": 2.64,
+     "decimals": 2,
+     "prefix": "$",
+     "label": "of bids for every $1 sold",
+     "color": "gold",
+     "size": 150
+    },
+    {
+     "type": "callout",
+     "text": "About $103 billion of bids for $39 billion of notes."
+    }
+   ],
+   "say": "Demand matters too. Investors bid for about one hundred three billion dollars. That is two dollars sixty four cents of bids for every dollar sold. The recent average is about two dollars sixty.",
+   "trend": "up"
+  },
+  {
+   "type": "outro",
+   "h": "An auction sets the [[rate.]]",
+   "art": "globe",
+   "note": "Educational content. Not financial advice.",
+   "elements": [
+    {
+     "type": "callout",
+     "text": "More demand from lenders usually means a lower rate for the borrower."
+    }
+   ],
+   "say": "A Treasury auction is a loan with many lenders competing. The more demand, the lower the rate the government pays. Follow Market Ledger for one explainer a day.",
+   "trend": "up"
+  }
+ ],
+ "vivid": true,
+ "music": true,
+ "theme": "terminal",
+ "ticker": [
+  {
+   "t": "US 10Y AUCTION  4.977%",
+   "d": -1
+  },
+  {
+   "t": "SOLD  $39B",
+   "d": 1
+  },
+  {
+   "t": "BID-TO-COVER  2.64",
+   "d": 1
+  },
+  {
+   "t": "NOV  5.020%",
+   "d": 1
+  },
+  {
+   "t": "DEC 8, 2026",
+   "d": 1
+  }
+ ]
+}

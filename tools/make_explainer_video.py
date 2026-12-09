@@ -12,13 +12,27 @@ W, H, FPS = 1080, 1920, 30
 LEAD, TAIL = 0.35, 0.65            # silence before / after the narration of each scene
 MARGIN = 90
 CW = W - 2 * MARGIN
-PAPER = (250, 248, 242)
-INK = (28, 27, 26)
-CRIMSON = (155, 27, 42)
-TEAL = (24, 128, 130)
-GOLD = (201, 162, 39)
-GREEN = (24, 130, 70)
-GRAY = (125, 125, 120)
+try:
+    THEME = json.load(open(sys.argv[1])).get("theme", "paper") if len(sys.argv) > 1 and sys.argv[1].endswith(".json") else "paper"
+except Exception:
+    THEME = "paper"
+if THEME == "terminal":
+    # black trading-terminal palette
+    PAPER = (6, 8, 12)
+    INK = (236, 240, 245)
+    CRIMSON = (255, 74, 90)
+    TEAL = (0, 196, 224)
+    GOLD = (255, 190, 50)
+    GREEN = (0, 220, 130)
+    GRAY = (152, 160, 175)
+else:
+    PAPER = (250, 248, 242)
+    INK = (28, 27, 26)
+    CRIMSON = (155, 27, 42)
+    TEAL = (24, 128, 130)
+    GOLD = (201, 162, 39)
+    GREEN = (24, 130, 70)
+    GRAY = (125, 125, 120)
 NAMED = {"ink": INK, "crimson": CRIMSON, "red": CRIMSON, "teal": TEAL, "gold": GOLD, "green": GREEN, "gray": GRAY}
 
 MODEL_URL = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
@@ -1047,10 +1061,17 @@ def bg_image():
         s = skia.Surface(W, H)
         c = s.getCanvas()
         c.clear(sk(PAPER))
-        lp = paint((205, 214, 226), 0.55, 2)
-        for yy in range(150, H, 64):
-            c.drawLine(0, yy, W, yy, lp)
-        c.drawLine(MARGIN - 30, 0, MARGIN - 30, H, paint((225, 160, 160), 0.35, 2))
+        if THEME == "terminal":
+            gp = paint((70, 90, 120), 0.20, 1.5)
+            for yy in range(0, H, 120):
+                c.drawLine(0, yy, W, yy, gp)
+            for xx in range(0, W, 120):
+                c.drawLine(xx, 0, xx, H, gp)
+        else:
+            lp = paint((205, 214, 226), 0.55, 2)
+            for yy in range(150, H, 64):
+                c.drawLine(0, yy, W, yy, lp)
+            c.drawLine(MARGIN - 30, 0, MARGIN - 30, H, paint((225, 160, 160), 0.35, 2))
         _BG = s.makeImageSnapshot()
     return _BG
 
@@ -1238,11 +1259,117 @@ def _frame_inner(cv, sc, idx, t, dur_audio, frame):
         draw_text(cv, note, MARGIN, 1485, "sans", 24, GRAY, ease(t / 0.8))
 
 
+# ---------- terminal theme: candlesticks, trend arrows, ticker tape ----------
+def _walk(n, seed=11):
+    r = random.Random(seed)
+    v, out = 0.0, []
+    for _ in range(n):
+        o = v
+        v += r.uniform(-1, 1.15)
+        out.append((o, v, max(o, v) + r.uniform(0, 0.7), min(o, v) - r.uniform(0, 0.7)))
+    return out
+
+
+_CANDLES = _walk(80)
+
+
+def arrow_shape(cv, cx, cy, size, up, c, a=1.0, glow=True):
+    hw = size * 0.5
+    d = -1 if up else 1
+    path = skia.Path()
+    path.moveTo(cx, cy + d * size * 0.55)
+    path.lineTo(cx - hw, cy - d * size * 0.05)
+    path.lineTo(cx - hw * 0.38, cy - d * size * 0.05)
+    path.lineTo(cx - hw * 0.38, cy - d * size * 0.55)
+    path.lineTo(cx + hw * 0.38, cy - d * size * 0.55)
+    path.lineTo(cx + hw * 0.38, cy - d * size * 0.05)
+    path.lineTo(cx + hw, cy - d * size * 0.05)
+    path.close()
+    if glow:
+        for k, al in ((3, 0.07), (2, 0.10), (1, 0.14)):
+            cv.drawPath(path, paint(c, a * al, 14 * k))
+    cv.drawPath(path, paint(c, a * 0.9))
+
+
+def tri(cv, x, y, sz, up, c, a):
+    path = skia.Path()
+    if up:
+        path.moveTo(x, y - sz); path.lineTo(x - sz, y + sz * 0.8); path.lineTo(x + sz, y + sz * 0.8)
+    else:
+        path.moveTo(x, y + sz); path.lineTo(x - sz, y - sz * 0.8); path.lineTo(x + sz, y - sz * 0.8)
+    path.close()
+    cv.drawPath(path, paint(c, a))
+
+
+def terminal_backdrop(cv, sc, t):
+    i = sc.get("_i", 0)
+    trend = sc.get("trend")
+    if trend is None:
+        trend = "up" if i % 2 == 0 else "down"
+    up = trend == "up"
+    # faint candlestick chart scrolling left
+    base_y, scale, cw, gp = 1130, 60, 26, 16
+    off = (t * 34) + i * 140
+    sp = cw + gp
+    first = int(off // sp)
+    for k in range(-1, int(W // sp) + 3):
+        idx = (first + k) % len(_CANDLES)
+        o, c_, hi, lo = _CANDLES[idx]
+        x = k * sp - (off % sp)
+        up_c = c_ >= o
+        col_ = GREEN if up_c else CRIMSON
+        yo, yc = base_y - o * scale, base_y - c_ * scale
+        cv.drawLine(x + cw / 2, base_y - hi * scale, x + cw / 2, base_y - lo * scale, paint(col_, 0.30, 3))
+        top, h = min(yo, yc), max(6, abs(yc - yo))
+        cv.drawRect(skia.Rect.MakeXYWH(x, top, cw, h), paint(col_, 0.28))
+    # accent glow at the top, in the colour of the scene trend
+    tc = GREEN if up else CRIMSON
+    shader = skia.GradientShader.MakeLinear([(0, 0), (0, 700)],
+        [skia.ColorSetARGB(52, *tc), skia.ColorSetARGB(0, *tc)], [0, 1])
+    cv.drawRect(skia.Rect.MakeWH(W, 700), skia.Paint(Shader=shader))
+    # rising green / falling red markers
+    for n in range(16):
+        r1 = (n * 7919 % 1000) / 1000.0
+        r2 = (n * 104729 % 1000) / 1000.0
+        sp_ = 28 + 50 * r2
+        goes_up = n % 2 == 0
+        if goes_up:
+            y = H + 30 - ((t * sp_ + r1 * (H + 60)) % (H + 60))
+        else:
+            y = -30 + ((t * sp_ + r1 * (H + 60)) % (H + 60))
+        x = 30 + r1 * (W - 60)
+        tri(cv, x, y, 8 + 8 * r2, goes_up, GREEN if goes_up else CRIMSON, 0.30)
+    # big trend arrow on the right, pulsing
+    pulse = 1 + 0.05 * math.sin(t * 3)
+    arrow_shape(cv, W - 150, 1290, 200 * pulse, up, tc, 0.55 * ease(t / 0.6))
+
+
+def ticker_tape(cv, sc, t):
+    items = sc.get("_ticker") or []
+    if not items or sc.get("_i") == 0:
+        return
+    y = 1604
+    cv.drawRect(skia.Rect.MakeXYWH(0, y - 6, W, 54), paint((14, 18, 26), 0.92))
+    cv.drawLine(0, y - 6, W, y - 6, paint(GREEN, 0.5, 2))
+    f = font("sans", 28)
+    x = 40 - (t * 90) % 1400
+    n = 0
+    while x < W + 100 and n < 60:
+        for it in items:
+            c = GREEN if it.get("d", 1) > 0 else CRIMSON
+            tri(cv, x + 12, y + 20, 10, it.get("d", 1) > 0, c, 0.95)
+            cv.drawString(it["t"], x + 32, y + 30, f, paint(INK, 0.9))
+            x += 32 + text_w(it["t"], f) + 70
+        n += 1
+
+
 # ---------- vivid style: colour themes, confetti, zoom, wipe, progress bar ----------
 ACCENTS = [(24, 128, 130), (232, 93, 76), (123, 82, 196), (206, 124, 8), (24, 150, 80), (214, 60, 110), (40, 110, 220)]
 
 
 def vivid_backdrop(cv, sc, t):
+    if THEME == "terminal":
+        return terminal_backdrop(cv, sc, t)
     acc = sc["_acc"]
     nxt = ACCENTS[(sc.get("_i", 0) + 3) % len(ACCENTS)]
     # tinted paper wash, strongest at the top
@@ -1281,6 +1408,8 @@ def draw_scene_frame(cv, sc, idx, t, dur_audio, frame):
     _frame_inner(cv, sc, idx, t, dur_audio, frame)
     cv.restore()
     acc = sc["_acc"]
+    if THEME == "terminal":
+        ticker_tape(cv, sc, t)
     # colour wipe on scene change
     if idx > 0 and t < 0.5:
         q = ease(t / 0.5)
@@ -1294,7 +1423,7 @@ def draw_scene_frame(cv, sc, idx, t, dur_audio, frame):
         cv.drawRoundRect(skia.Rect.MakeXYWH(x, 1560, seg, 12), 6, 6, paint(GRAY, 0.25))
         f = 1.0 if k < idx else (clamp(t / max(dur, 1)) if k == idx else 0.0)
         if f > 0:
-            cv.drawRoundRect(skia.Rect.MakeXYWH(x, 1560, seg * f, 12), 6, 6, paint(ACCENTS[k % len(ACCENTS)], 0.95))
+            cv.drawRoundRect(skia.Rect.MakeXYWH(x, 1560, seg * f, 12), 6, 6, paint(GREEN if THEME == "terminal" else ACCENTS[k % len(ACCENTS)], 0.95))
 
 
 def render_scene(args):
@@ -1474,7 +1603,13 @@ def main():
     if spec.get("vivid"):
         for i, sc in enumerate(spec["scenes"]):
             a_ = sc.get("accent")
-            sc["_acc"] = col(a_) if a_ else ACCENTS[i % len(ACCENTS)]
+            if THEME == "terminal":
+                tr = sc.get("trend") or ("up" if i % 2 == 0 else "down")
+                sc["trend"] = tr
+                sc["_acc"] = col(a_) if a_ else (GREEN if tr == "up" else CRIMSON)
+                sc["_ticker"] = spec.get("ticker")
+            else:
+                sc["_acc"] = col(a_) if a_ else ACCENTS[i % len(ACCENTS)]
             sc["_i"], sc["_n"], sc["_dur"] = i, len(spec["scenes"]), durs[i]
     print(f"voice-over {sum(da):.1f}s, video {total:.1f}s, scenes: " + ", ".join(f"{d:.1f}" for d in durs))
     if total > 80:

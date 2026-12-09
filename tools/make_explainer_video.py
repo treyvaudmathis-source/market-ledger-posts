@@ -1302,32 +1302,11 @@ def tri(cv, x, y, sz, up, c, a):
 
 
 def terminal_backdrop(cv, sc, t):
-    i = sc.get("_i", 0)
-    trend = sc.get("trend")
-    if trend is None:
-        trend = "up" if i % 2 == 0 else "down"
-    up = trend == "up"
-    # faint candlestick chart scrolling left
-    base_y, scale, cw, gp = 1130, 60, 26, 16
-    off = (t * 34) + i * 140
-    sp = cw + gp
-    first = int(off // sp)
-    for k in range(-1, int(W // sp) + 3):
-        idx = (first + k) % len(_CANDLES)
-        o, c_, hi, lo = _CANDLES[idx]
-        x = k * sp - (off % sp)
-        up_c = c_ >= o
-        col_ = GREEN if up_c else CRIMSON
-        yo, yc = base_y - o * scale, base_y - c_ * scale
-        cv.drawLine(x + cw / 2, base_y - hi * scale, x + cw / 2, base_y - lo * scale, paint(col_, 0.30, 3))
-        top, h = min(yo, yc), max(6, abs(yc - yo))
-        cv.drawRect(skia.Rect.MakeXYWH(x, top, cw, h), paint(col_, 0.28))
-    # accent glow at the top, in the colour of the scene trend
-    tc = GREEN if up else CRIMSON
+    tc = _glow_color(sc)
+    FX.get(sc.get("_fx") or "candles", fx_candles)(cv, sc, t)
     shader = skia.GradientShader.MakeLinear([(0, 0), (0, 700)],
         [skia.ColorSetARGB(52, *tc), skia.ColorSetARGB(0, *tc)], [0, 1])
     cv.drawRect(skia.Rect.MakeWH(W, 700), skia.Paint(Shader=shader))
-    # rising green / falling red markers
     for n in range(16):
         r1 = (n * 7919 % 1000) / 1000.0
         r2 = (n * 104729 % 1000) / 1000.0
@@ -1339,9 +1318,7 @@ def terminal_backdrop(cv, sc, t):
             y = -30 + ((t * sp_ + r1 * (H + 60)) % (H + 60))
         x = 30 + r1 * (W - 60)
         tri(cv, x, y, 8 + 8 * r2, goes_up, GREEN if goes_up else CRIMSON, 0.30)
-    # big trend arrow on the right, pulsing
-    pulse = 1 + 0.05 * math.sin(t * 3)
-    arrow_shape(cv, W - 150, 1290, 200 * pulse, up, tc, 0.55 * ease(t / 0.6))
+    draw_indicator(cv, sc, t)
 
 
 def ticker_tape(cv, sc, t):
@@ -1361,6 +1338,218 @@ def ticker_tape(cv, sc, t):
             cv.drawString(it["t"], x + 32, y + 30, f, paint(INK, 0.9))
             x += 32 + text_w(it["t"], f) + 70
         n += 1
+
+
+# ---------- adaptive style: background effects, trend indicators, transitions ----------
+def _glow_color(sc):
+    return GREEN if sc.get("trend", "up") == "up" else CRIMSON
+
+
+def fx_candles(cv, sc, t):
+    i = sc.get("_i", 0)
+    base_y, scale, cw, gp = 1130, 60, 26, 16
+    off = (t * 34) + i * 140
+    sp = cw + gp
+    first = int(off // sp)
+    for k in range(-1, int(W // sp) + 3):
+        idx = (first + k) % len(_CANDLES)
+        o, c_, hi, lo = _CANDLES[idx]
+        x = k * sp - (off % sp)
+        col_ = GREEN if c_ >= o else CRIMSON
+        yo, yc = base_y - o * scale, base_y - c_ * scale
+        cv.drawLine(x + cw / 2, base_y - hi * scale, x + cw / 2, base_y - lo * scale, paint(col_, 0.30, 3))
+        cv.drawRect(skia.Rect.MakeXYWH(x, min(yo, yc), cw, max(6, abs(yc - yo))), paint(col_, 0.28))
+
+
+def fx_curve(cv, sc, t):
+    """smooth yield-curve style line with a glowing area underneath and a moving dot"""
+    i = sc.get("_i", 0)
+    up = sc.get("trend", "up") == "up"
+    c = _glow_color(sc)
+    base = 1180
+    pts = []
+    for x in range(-20, W + 40, 14):
+        k = x / W
+        y = base - (k * 260 if up else -k * 260 + 260) - 70 * math.sin(x / 190 + t * 0.55 + i) - 26 * math.sin(x / 62 - t * 0.9)
+        pts.append((x, y))
+    area = skia.Path(); area.moveTo(pts[0][0], 1500)
+    for x, y in pts:
+        area.lineTo(x, y)
+    area.lineTo(pts[-1][0], 1500); area.close()
+    shader = skia.GradientShader.MakeLinear([(0, 880), (0, 1500)], [skia.ColorSetARGB(70, *c), skia.ColorSetARGB(0, *c)], [0, 1])
+    cv.drawPath(area, skia.Paint(Shader=shader))
+    line = skia.Path(); line.moveTo(*pts[0])
+    for x, y in pts[1:]:
+        line.lineTo(x, y)
+    cv.drawPath(line, paint(c, 0.20, 18))
+    cv.drawPath(line, paint(c, 0.75, 4))
+    for yy in (960, 1080, 1200, 1320):
+        cv.drawLine(0, yy, W, yy, paint((120, 140, 170), 0.10, 1.5))
+    hx = (t * 150 + i * 200) % W
+    j = min(len(pts) - 1, int((hx + 20) / 14))
+    r = 14 + 4 * math.sin(t * 6)
+    cv.drawCircle(pts[j][0], pts[j][1], r * 2, paint(c, 0.20))
+    cv.drawCircle(pts[j][0], pts[j][1], r * 0.7, paint(c, 0.95))
+
+
+def fx_bars(cv, sc, t):
+    """volume / equaliser bars rising and falling"""
+    i = sc.get("_i", 0)
+    n, bw, gp = 24, 30, 14
+    x0 = (W - (n * bw + (n - 1) * gp)) / 2
+    for k in range(n):
+        v = 0.5 + 0.5 * math.sin(t * (1.1 + (k % 5) * 0.18) + k * 0.7 + i)
+        h = 60 + 380 * v * (0.5 + 0.5 * math.sin(k * 0.45 + t * 0.4))
+        nv = 0.5 + 0.5 * math.sin((t + 0.05) * (1.1 + (k % 5) * 0.18) + k * 0.7 + i)
+        col_ = GREEN if nv >= v else CRIMSON
+        cv.drawRoundRect(skia.Rect.MakeXYWH(x0 + k * (bw + gp), 1450 - h, bw, h), 6, 6, paint(col_, 0.26))
+
+
+def fx_book(cv, sc, t):
+    """order-book depth: green bids on the left, red asks on the right"""
+    i = sc.get("_i", 0)
+    rows = 24
+    for r in range(rows):
+        y = 900 + r * 26
+        lb = 60 + 300 * (0.5 + 0.5 * math.sin(t * 1.3 + r * 0.55 + i)) * (0.35 + r / rows * 0.65)
+        la = 60 + 300 * (0.5 + 0.5 * math.sin(t * 1.1 + r * 0.5 + 2 + i)) * (0.35 + (rows - r) / rows * 0.65)
+        cv.drawRect(skia.Rect.MakeXYWH(W / 2 - 14 - lb, y, lb, 18), paint(GREEN, 0.26))
+        cv.drawRect(skia.Rect.MakeXYWH(W / 2 + 14, y, la, 18), paint(CRIMSON, 0.26))
+    cv.drawLine(W / 2, 880, W / 2, 1530, paint((150, 165, 190), 0.25, 2))
+
+
+def fx_pie(cv, sc, t):
+    """rotating allocation donut"""
+    i = sc.get("_i", 0)
+    cx, cy, R = W / 2, 1130, 360
+    parts = [(0.34, GREEN), (0.22, TEAL), (0.18, GOLD), (0.14, CRIMSON), (0.12, (140, 120, 255))]
+    ang = t * 18 + i * 40
+    rect = skia.Rect.MakeXYWH(cx - R, cy - R, 2 * R, 2 * R)
+    for frac, c in parts:
+        sw = frac * 360
+        cv.drawArc(rect, ang, sw - 2, False, paint(c, 0.28, 46))
+        ang += sw
+    cv.drawCircle(cx, cy, R - 70, paint(PAPER, 0.5))
+
+
+def fx_glyphs(cv, sc, t):
+    """currency symbols floating up over a slow wave"""
+    f_ = lambda sz: font("serif", sz)
+    for n in range(14):
+        r1 = (n * 7919 % 1000) / 1000.0
+        r2 = (n * 104729 % 1000) / 1000.0
+        sz = int(60 + 110 * r2)
+        y = H + 120 - ((t * (26 + 40 * r2) + r1 * (H + 240)) % (H + 240))
+        x = 30 + r1 * (W - 160) + 24 * math.sin(t * 0.7 + n)
+        g = "$€£"[n % 3]
+        cv.drawString(g, x, y, f_(sz), paint(GREEN if n % 2 == 0 else TEAL, 0.17))
+    pts = [(x, 1300 + 40 * math.sin(x / 120 + t * 1.4)) for x in range(-20, W + 40, 16)]
+    wv = skia.Path(); wv.moveTo(*pts[0])
+    for x, y in pts[1:]:
+        wv.lineTo(x, y)
+    cv.drawPath(wv, paint(TEAL, 0.40, 4))
+
+
+def fx_burst(cv, sc, t):
+    """radial rays and expanding rings, for launches, listings and events"""
+    cx, cy = W / 2, 1130
+    for k in range(28):
+        a0 = k * (360 / 28) + t * 12
+        path = skia.Path()
+        path.moveTo(cx, cy)
+        for a in (a0, a0 + 6):
+            path.lineTo(cx + 1400 * math.cos(math.radians(a)), cy + 1400 * math.sin(math.radians(a)))
+        path.close()
+        cv.drawPath(path, paint(GOLD if k % 2 else GREEN, 0.07))
+    for q in range(4):
+        r = ((t * 120 + q * 140) % 560)
+        cv.drawCircle(cx, cy, r, paint(GREEN, 0.22 * (1 - r / 560), 4))
+
+
+FX = {"candles": fx_candles, "curve": fx_curve, "bars": fx_bars, "book": fx_book, "pie": fx_pie, "glyphs": fx_glyphs, "burst": fx_burst}
+
+
+def ind_chevrons(cv, cx, cy, size, up, c, t):
+    for k in range(3):
+        ph = (t * 1.6 - k * 0.33) % 1.0
+        a = 0.15 + 0.8 * (1 - ph) if up else 0.15 + 0.8 * ph
+        yy = cy + (k - 1) * size * 0.42 * (-1 if up else 1) * -1
+        d = -1 if up else 1
+        path = skia.Path()
+        path.moveTo(cx - size * 0.45, yy - d * size * 0.12)
+        path.lineTo(cx, yy + d * size * 0.18)
+        path.lineTo(cx + size * 0.45, yy - d * size * 0.12)
+        cv.drawPath(path, paint(c, a * 0.28, 34))
+        cv.drawPath(path, paint(c, a, 16))
+
+
+def ind_gauge(cv, cx, cy, size, up, c, t):
+    R = size * 0.62
+    rect = skia.Rect.MakeXYWH(cx - R, cy - R, 2 * R, 2 * R)
+    for k, col_ in enumerate((CRIMSON, GOLD, GREEN)):
+        cv.drawArc(rect, 180 + k * 60, 58, False, paint(col_, 0.55, 26))
+    tgt = 0.82 if up else 0.18
+    q = ease(clamp((t - 0.3) / 1.2))
+    val = 0.5 + (tgt - 0.5) * q + 0.012 * math.sin(t * 7)
+    ang = math.radians(180 + 180 * val)
+    cv.drawLine(cx, cy, cx + R * 0.82 * math.cos(ang), cy + R * 0.82 * math.sin(ang), paint(INK, 0.95, 8))
+    cv.drawCircle(cx, cy, 14, paint(c, 1.0))
+
+
+def ind_badge(cv, cx, cy, size, up, c, t):
+    """pulsing rounded badge with a triangle"""
+    pulse = 1 + 0.06 * math.sin(t * 3.2)
+    r = size * 0.5 * pulse
+    cv.drawCircle(cx, cy, r * 1.25, paint(c, 0.10))
+    cv.drawCircle(cx, cy, r, paint(c, 0.18))
+    cv.drawCircle(cx, cy, r, paint(c, 0.85, 8))
+    tri(cv, cx, cy, size * 0.22, up, c, 0.95)
+
+
+def draw_indicator(cv, sc, t):
+    kind = (sc.get("_arrow") or "arrow")
+    if kind == "none":
+        return
+    up = sc.get("trend", "up") == "up"
+    c = _glow_color(sc)
+    pulse = 1 + 0.05 * math.sin(t * 3)
+    a = ease(t / 0.6)
+    if kind == "chevrons":
+        ind_chevrons(cv, W - 150, 1290, 210, up, c, t)
+    elif kind == "gauge":
+        ind_gauge(cv, W - 170, 1340, 220, up, c, t)
+    elif kind == "badge":
+        ind_badge(cv, W - 160, 1290, 200, up, c, t)
+    else:
+        arrow_shape(cv, W - 150, 1290, 200 * pulse, up, c, 0.55 * a)
+
+
+def transition_overlay(cv, sc, idx, t):
+    """scene-change effects, a different one per scene"""
+    if idx == 0 or t >= 0.55:
+        return
+    kind = sc.get("_trans", "wipe")
+    acc = sc["_acc"]
+    q = ease(t / 0.5) if t < 0.5 else 1.0
+    if kind == "wipe":
+        cv.drawRect(skia.Rect.MakeXYWH(-360 + q * (W + 720), 0, 360, H), paint(acc, 0.5 * (1 - q)))
+    elif kind == "slide":
+        cv.drawRect(skia.Rect.MakeXYWH(0, q * H, W, H), paint(acc, 0.85 * (1 - q * 0.6)))
+    elif kind == "flash":
+        cv.drawRect(skia.Rect.MakeWH(W, H), paint((255, 255, 255), 0.55 * (1 - q) ** 2))
+    elif kind == "blinds":
+        n = 9
+        bw = W / n
+        for k in range(n):
+            cv.drawRect(skia.Rect.MakeXYWH(k * bw + bw * q, 0, bw * (1 - q), H), paint(PAPER, 0.92))
+            cv.drawRect(skia.Rect.MakeXYWH(k * bw + bw * q - 6, 0, 6, H), paint(acc, 0.7 * (1 - q)))
+    elif kind == "iris":
+        path = skia.Path()
+        path.addRect(skia.Rect.MakeWH(W, H))
+        path.addCircle(W / 2, H / 2, 40 + q * 1300)
+        path.setFillType(skia.PathFillType.kEvenOdd)
+        cv.drawPath(path, paint(PAPER, 0.96))
+        cv.drawCircle(W / 2, H / 2, 40 + q * 1300, paint(acc, 0.8 * (1 - q), 10))
 
 
 # ---------- vivid style: colour themes, confetti, zoom, wipe, progress bar ----------
@@ -1400,9 +1589,12 @@ def draw_scene_frame(cv, sc, idx, t, dur_audio, frame):
     if sc.get("_acc") is None:
         return _frame_inner(cv, sc, idx, t, dur_audio, frame)
     dur = sc.get("_dur", dur_audio + 2)
-    z = 1 + 0.04 * clamp(t / max(dur, 1))
+    pz = clamp(t / max(dur, 1))
+    zm = sc.get("_zoom", "in")
+    z = 1 + 0.04 * pz if zm == "in" else (1.04 - 0.04 * pz if zm == "out" else 1.02)
+    dx = 14 * math.sin(pz * math.pi) if zm == "drift" else 0
     cv.save()
-    cv.translate(W / 2, H / 2 - 120)
+    cv.translate(W / 2 + dx, H / 2 - 120)
     cv.scale(z, z)
     cv.translate(-W / 2, -(H / 2 - 120))
     _frame_inner(cv, sc, idx, t, dur_audio, frame)
@@ -1410,10 +1602,7 @@ def draw_scene_frame(cv, sc, idx, t, dur_audio, frame):
     acc = sc["_acc"]
     if THEME == "terminal":
         ticker_tape(cv, sc, t)
-    # colour wipe on scene change
-    if idx > 0 and t < 0.5:
-        q = ease(t / 0.5)
-        cv.drawRect(skia.Rect.MakeXYWH(-360 + q * (W + 720), 0, 360, H), paint(acc, 0.5 * (1 - q)))
+    transition_overlay(cv, sc, idx, t)
     # segmented progress bar
     n = sc.get("_n", 1)
     gap = 10
@@ -1467,11 +1656,11 @@ def synth(spec, wd, models):
     import soundfile as sf
     m, v = ensure_models(models)
     k = Kokoro(m, v)
-    voice = spec.get("voice", "am_liam")
-    lang = "en-gb" if voice.startswith("b") else "en-us"
-    speed = spec.get("speed", 0.88)
     durs = []
     for i, sc in enumerate(spec["scenes"]):
+        voice = sc.get("voice") or spec.get("voice", "am_liam")
+        lang = "en-gb" if voice.startswith("b") else "en-us"
+        speed = sc.get("speed") or spec.get("speed", 0.88)
         samples, sr = k.create(sc["say"], voice=voice, speed=speed, lang=lang)
         sf.write(os.path.join(wd, f"a{i}.wav"), samples, sr)
         durs.append(len(samples) / sr)
@@ -1488,22 +1677,32 @@ def write_scene_audio(i, dur_audio, sr, dur, wd):
 
 
 # ---------- background music (synthesised, no external files) ----------
-def make_music(total, sr, starts, seed=7):
+QUAL = {"maj": [0, 4, 7, 12], "min": [0, 3, 7, 12], "maj7": [0, 4, 7, 11], "min7": [0, 3, 7, 10],
+        "dom7": [0, 4, 7, 10], "sus": [0, 5, 7, 12], "m9": [0, 3, 7, 14]}
+MUSIC = {
+    "bright": {"bpm": 108, "root": 0, "prog": [(0, "maj"), (7, "maj"), (9, "min"), (5, "maj")], "pattern": "arp", "drums": "four", "vol": 1.0},
+    "calm": {"bpm": 82, "root": -2, "prog": [(5, "maj7"), (2, "min7"), (7, "min7"), (0, "maj7")], "pattern": "sparse", "drums": "soft", "vol": 1.0},
+    "tense": {"bpm": 94, "root": -3, "prog": [(0, "min"), (8, "maj"), (5, "min"), (7, "dom7")], "pattern": "pulse", "drums": "four", "vol": 1.0},
+    "upbeat": {"bpm": 120, "root": 2, "prog": [(0, "maj"), (5, "maj"), (7, "maj"), (5, "maj")], "pattern": "bounce", "drums": "four", "vol": 1.0},
+    "sleek": {"bpm": 100, "root": 1, "prog": [(2, "min7"), (7, "dom7"), (0, "maj7"), (5, "maj7")], "pattern": "arp", "drums": "soft", "vol": 1.0},
+    "drive": {"bpm": 112, "root": -5, "prog": [(0, "min"), (3, "maj"), (7, "min"), (5, "maj")], "pattern": "pulse", "drums": "four", "vol": 1.0},
+}
+
+
+def make_music(total, sr, starts, seed=7, preset="bright"):
+    cfg = MUSIC.get(preset, MUSIC["bright"]) if isinstance(preset, str) else preset
     rng = np.random.RandomState(seed)
     n = int(total * sr)
     t = np.arange(n) / sr
-    bpm = 100.0
-    beat = 60.0 / bpm
+    beat = 60.0 / cfg["bpm"]
     bar = 4 * beat
-    # C - G - Am - F, hopeful pop loop: (bass, chord tones)
-    prog = [(65.41, [261.63, 329.63, 392.00, 523.25]),
-            (98.00 / 1.0, [246.94, 293.66, 392.00, 493.88]),
-            (110.00 / 2, [220.00, 261.63, 329.63, 440.00]),
-            (87.31 / 1.0 / 1.0, [220.00, 261.63, 349.23, 440.00])]
+    fr = lambda semi: 261.63 * 2 ** ((cfg["root"] + semi) / 12.0)
     out = np.zeros(n)
     nb = int(total / bar) + 2
     for b in range(nb):
-        bass, chord = prog[b % 4]
+        deg, q = cfg["prog"][b % len(cfg["prog"])]
+        chord = [fr(deg + iv) for iv in QUAL[q]]
+        bass = fr(deg - 24)
         t0 = b * bar
         i0, i1 = int(t0 * sr), min(n, int((t0 + bar + 0.25) * sr))
         if i0 >= n:
@@ -1511,29 +1710,46 @@ def make_music(total, sr, starts, seed=7):
         tt = t[i0:i1] - t0
         env = np.minimum(1, tt / 0.25) * np.exp(-np.maximum(0, tt - bar) * 8)
         pad = sum(np.sin(2 * np.pi * f * tt) + 0.35 * np.sin(4 * np.pi * f * tt + 0.7) + 0.18 * np.sin(2 * np.pi * f * 1.004 * tt) for f in chord[:3])
-        out[i0:i1] += 0.045 * pad * env * (0.85 + 0.15 * np.sin(2 * np.pi * 0.3 * tt))
-        out[i0:i1] += 0.20 * np.sin(2 * np.pi * bass * 2 * tt) * env
-        # arpeggio, eighth notes
-        pat = [0, 1, 2, 3, 2, 1, 2, 3]
-        for k in range(8):
-            ts = t0 + k * beat / 2
+        padg = 0.06 if cfg["pattern"] == "sparse" else 0.045
+        out[i0:i1] += padg * pad * env * (0.85 + 0.15 * np.sin(2 * np.pi * 0.3 * tt))
+        if cfg["pattern"] != "pulse":
+            out[i0:i1] += 0.20 * np.sin(2 * np.pi * bass * 2 * tt) * env
+        # note patterns
+        notes = []
+        if cfg["pattern"] == "arp":
+            for k, ix in enumerate([0, 1, 2, 3, 2, 1, 2, 3]):
+                notes.append((k * beat / 2, chord[ix] * (2 if k % 4 == 3 else 1), 7.5, 0.11 * (1.0 if k % 2 == 0 else 0.7)))
+        elif cfg["pattern"] == "bounce":
+            for k, ix in enumerate([0, 2, 1, 3, 0, 2, 3, 1]):
+                notes.append((k * beat / 2, chord[ix] * 2, 9.0, 0.10 * (1.0 if k % 2 == 0 else 0.6)))
+        elif cfg["pattern"] == "sparse":
+            for k, ix in enumerate([0, 2, 3, 1]):
+                notes.append((k * beat + (0.5 * beat if k == 3 else 0), chord[ix] * 2, 3.2, 0.12))
+        elif cfg["pattern"] == "pulse":
+            for k in range(8):
+                notes.append((k * beat / 2, bass * 2, 11.0, 0.20))
+            for k, ix in ((1, 2), (3, 3), (5, 2), (7, 1)):
+                notes.append((k * beat / 2, chord[ix], 6.0, 0.08))
+        for (dt_, f, dec, amp) in notes:
+            ts = t0 + dt_
             j0 = int(ts * sr)
             if j0 >= n:
-                break
-            j1 = min(n, j0 + int(0.5 * sr))
+                continue
+            j1 = min(n, j0 + int(0.7 * sr))
             x = t[j0:j1] - ts
-            f = chord[pat[k]] * (2 if k % 4 == 3 else 1)
-            pl = (np.sin(2 * np.pi * f * x) + 0.4 * np.sin(4 * np.pi * f * x)) * np.exp(-x * 7.5)
-            out[j0:j1] += 0.11 * pl * (1.0 if k % 2 == 0 else 0.7)
-        # kick on beats 1 and 3, hat on offbeats
-        for k in (0, 2):
+            pl = (np.sin(2 * np.pi * f * x) + 0.4 * np.sin(4 * np.pi * f * x)) * np.exp(-x * dec)
+            out[j0:j1] += amp * pl
+        # drums
+        kicks = (0, 1, 2, 3) if cfg["drums"] == "four" else (0, 2)
+        kamp = 0.34 if cfg["drums"] == "four" else 0.22
+        for k in kicks:
             ts = t0 + k * beat
             j0 = int(ts * sr)
             if j0 >= n:
                 break
             j1 = min(n, j0 + int(0.22 * sr))
             x = t[j0:j1] - ts
-            out[j0:j1] += 0.34 * np.sin(2 * np.pi * (45 * x + 75 * (1 - np.exp(-x * 30)) / 30)) * np.exp(-x * 16)
+            out[j0:j1] += kamp * np.sin(2 * np.pi * (45 * x + 75 * (1 - np.exp(-x * 30)) / 30)) * np.exp(-x * 16)
         for k in range(8):
             if k % 2 == 1:
                 ts = t0 + k * beat / 2
@@ -1543,12 +1759,10 @@ def make_music(total, sr, starts, seed=7):
                 j1 = min(n, j0 + int(0.05 * sr))
                 nz = np.diff(rng.randn(j1 - j0 + 1))
                 out[j0:j1] += 0.07 * nz * np.exp(-np.arange(j1 - j0) / sr * 70)
-    # simple echo for sparkle
     d = int(0.3 * sr)
     echo = out.copy()
     echo[d:] += 0.28 * out[:-d]
     out = echo
-    # whooshes at scene changes
     for st in starts[1:]:
         j0 = max(0, int((st - 0.15) * sr))
         j1 = min(n, j0 + int(0.5 * sr))
@@ -1566,8 +1780,8 @@ def make_music(total, sr, starts, seed=7):
     return out * fi * fo
 
 
-def mix_music(voice, sr, starts, level=0.32, duck=0.6):
-    music = make_music(len(voice) / sr, sr, starts)
+def mix_music(voice, sr, starts, level=0.32, duck=0.6, preset="bright"):
+    music = make_music(len(voice) / sr, sr, starts, preset=preset)
     env = np.abs(voice)
     k = int(0.18 * sr)
     c = np.cumsum(np.insert(env, 0, 0))
@@ -1604,7 +1818,14 @@ def main():
         for i, sc in enumerate(spec["scenes"]):
             a_ = sc.get("accent")
             if THEME == "terminal":
+                st = spec.get("style", {})
                 tr = sc.get("trend") or ("up" if i % 2 == 0 else "down")
+                sc["_fx"] = sc.get("fx") or st.get("fx", "candles")
+                sc["_arrow"] = sc.get("arrow") or st.get("arrow", "arrow")
+                trs = st.get("transitions") or ["wipe"]
+                sc["_trans"] = trs[i % len(trs)]
+                zs = st.get("zooms") or ["in"]
+                sc["_zoom"] = zs[i % len(zs)]
                 sc["trend"] = tr
                 sc["_acc"] = col(a_) if a_ else (GREEN if tr == "up" else CRIMSON)
                 sc["_ticker"] = spec.get("ticker")
@@ -1641,7 +1862,7 @@ def main():
         if vx.ndim > 1:
             vx = vx.mean(axis=1)
         starts = list(np.cumsum([0] + durs[:-1]))
-        sf.write(os.path.join(wd, "voice.wav"), mix_music(vx.astype(np.float64), vsr, starts), vsr)
+        sf.write(os.path.join(wd, "voice.wav"), mix_music(vx.astype(np.float64), vsr, starts, preset=spec.get("style", {}).get("music", "bright")), vsr)
     subprocess.check_call(["ffmpeg", "-y", "-v", "error", "-i", os.path.join(wd, "voice.wav"),
                            "-c:a", "aac", "-b:a", "192k", os.path.join(wd, "audio.m4a")])
     subprocess.check_call(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", os.path.join(wd, "list.txt"),

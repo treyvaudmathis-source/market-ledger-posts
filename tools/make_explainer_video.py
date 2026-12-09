@@ -2,7 +2,7 @@
 """Market Ledger explainer video generator (vertical 1080x1920, voice-over, hand-drawn paper style).
 Usage: python3 -I make_explainer_video.py spec.json OUT.mp4 [--models DIR] [--preview DIR [--preview-only]]
 """
-import json, math, math, os, random, subprocess, sys, shutil, urllib.request, wave
+import json, math, os, random, subprocess, sys, shutil, urllib.request, wave
 from multiprocessing import Pool
 
 import numpy as np
@@ -12,27 +12,13 @@ W, H, FPS = 1080, 1920, 30
 LEAD, TAIL = 0.35, 0.65            # silence before / after the narration of each scene
 MARGIN = 90
 CW = W - 2 * MARGIN
-try:
-    THEME = json.load(open(sys.argv[1])).get("theme", "paper") if len(sys.argv) > 1 and sys.argv[1].endswith(".json") else "paper"
-except Exception:
-    THEME = "paper"
-if THEME == "terminal":
-    # black trading-terminal palette
-    PAPER = (6, 8, 12)
-    INK = (236, 240, 245)
-    CRIMSON = (255, 74, 90)
-    TEAL = (0, 196, 224)
-    GOLD = (255, 190, 50)
-    GREEN = (0, 220, 130)
-    GRAY = (152, 160, 175)
-else:
-    PAPER = (250, 248, 242)
-    INK = (28, 27, 26)
-    CRIMSON = (155, 27, 42)
-    TEAL = (24, 128, 130)
-    GOLD = (201, 162, 39)
-    GREEN = (24, 130, 70)
-    GRAY = (125, 125, 120)
+PAPER = (250, 248, 242)
+INK = (28, 27, 26)
+CRIMSON = (155, 27, 42)
+TEAL = (24, 128, 130)
+GOLD = (201, 162, 39)
+GREEN = (24, 130, 70)
+GRAY = (125, 125, 120)
 NAMED = {"ink": INK, "crimson": CRIMSON, "red": CRIMSON, "teal": TEAL, "gold": GOLD, "green": GREEN, "gray": GRAY}
 
 MODEL_URL = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
@@ -1061,27 +1047,19 @@ def bg_image():
         s = skia.Surface(W, H)
         c = s.getCanvas()
         c.clear(sk(PAPER))
-        if THEME == "terminal":
-            gp = paint((70, 90, 120), 0.20, 1.5)
-            for yy in range(0, H, 120):
-                c.drawLine(0, yy, W, yy, gp)
-            for xx in range(0, W, 120):
-                c.drawLine(xx, 0, xx, H, gp)
-        else:
-            lp = paint((205, 214, 226), 0.55, 2)
-            for yy in range(150, H, 64):
-                c.drawLine(0, yy, W, yy, lp)
-            c.drawLine(MARGIN - 30, 0, MARGIN - 30, H, paint((225, 160, 160), 0.35, 2))
+        lp = paint((205, 214, 226), 0.55, 2)
+        for yy in range(150, H, 64):
+            c.drawLine(0, yy, W, yy, lp)
+        c.drawLine(MARGIN - 30, 0, MARGIN - 30, H, paint((225, 160, 160), 0.35, 2))
         _BG = s.makeImageSnapshot()
     return _BG
 
 
-def brand_tag(cv, text, x, y, a=1.0, color=None):
+def brand_tag(cv, text, x, y, a=1.0):
     f = font("serifi", 34)
     w = text_w(text, f) + 40
-    color = color or GOLD
-    hatch_rect(cv, x, y, w, 58, color, a, tint=0.5, gap=8)
-    wob_rect(cv, x, y, w, 58, color, 3, 5, a)
+    hatch_rect(cv, x, y, w, 58, GOLD, a, tint=0.5, gap=8)
+    wob_rect(cv, x, y, w, 58, GOLD, 3, 5, a)
     cv.drawString(text, x + 20, y + 40, f, paint(INK, a))
 
 
@@ -1152,11 +1130,8 @@ def draw_backdrop(cv, name, t):
     cv.restore()
 
 
-def _frame_inner(cv, sc, idx, t, dur_audio, frame):
+def draw_scene_frame(cv, sc, idx, t, dur_audio, frame):
     cv.drawImage(bg_image(), 0, 0)
-    acc = sc.get("_acc")
-    if acc is not None:
-        vivid_backdrop(cv, sc, t)
     seed = idx * 1000 + frame // 6
     kind = sc.get("type", "content")
     brand = sc.get("brand", "Market Ledger  ·  explained")
@@ -1164,13 +1139,13 @@ def _frame_inner(cv, sc, idx, t, dur_audio, frame):
     say = sc.get("say", "")
     if kind == "title":
         a = ease(t / 0.3)
-        brand_tag(cv, brand, MARGIN, 250, a, sc.get("_acc"))
+        brand_tag(cv, brand, MARGIN, 250, a)
         y = 340
         hook = sc.get("hook")
         t_title = 0.0
         if hook:
             hs = 50
-            hh_ = draw_rich(cv, hook, MARGIN, y, hs, CW, INK, 1.0, lh=1.22, reveal=clamp((t - 0.15) / 1.7), accent=acc or CRIMSON)
+            hh_ = draw_rich(cv, hook, MARGIN, y, hs, CW, INK, 1.0, lh=1.22, reveal=clamp((t - 0.15) / 1.7))
             y += hh_ + 50
             cue = sc.get("title_cue", "")
             frac = say.lower().index(cue.lower()) / max(1, len(say)) if cue and cue.lower() in say.lower() else 0.45
@@ -1178,7 +1153,7 @@ def _frame_inner(cv, sc, idx, t, dur_audio, frame):
         ta = ease((t - t_title) / 0.3)
         size = sc.get("size", 112 if hook else 124)
         hh = rich_height(sc["h"], size, CW, 1.12)
-        draw_rich(cv, sc["h"], MARGIN, y + (1 - ta) * 30, size, CW, INK, ta, lh=1.12, reveal=clamp((t - t_title) / 0.5), accent=acc or CRIMSON)
+        draw_rich(cv, sc["h"], MARGIN, y + (1 - ta) * 30, size, CW, INK, ta, lh=1.12, reveal=clamp((t - t_title) / 0.5))
         ysub = y + hh + 20
         if sc.get("sub"):
             draw_text(cv, sc["sub"], MARGIN, ysub + 40, "sans", 40, GRAY, ease((t - t_title - 0.3) / 0.3))
@@ -1199,7 +1174,7 @@ def _frame_inner(cv, sc, idx, t, dur_audio, frame):
             top = ysub + 40
             sz = min(sc.get("art_size", 500), 1500 - top)
             art_start = (max(t_title, 2.6) if hook else 2.6) + 0.1 if bdn else (t_title if hook else 0) + 0.1
-            draw_sketch(cv, art, W / 2, top, sz, clamp((t - art_start) / 1.1), seed, t, sc.get("art_color") or acc)
+            draw_sketch(cv, art, W / 2, top, sz, clamp((t - art_start) / 1.1), seed, t, sc.get("art_color"))
         else:
             q = ease((t - 0.6) / 1.8)
             pts = [(MARGIN, 1330), (270, 1290), (410, 1310), (560, 1210), (700, 1230), (850, 1110), (990, 1040)]
@@ -1215,7 +1190,7 @@ def _frame_inner(cv, sc, idx, t, dur_audio, frame):
             cv.drawPath(path, paint(CRIMSON, 1.0, 9))
     else:
         a = ease(t / 0.45)
-        brand_tag(cv, brand, MARGIN, 250, a * 0.9, sc.get("_acc"))
+        brand_tag(cv, brand, MARGIN, 250, a * 0.9)
         hs = sc.get("hsize", 88 if art else 96)
         elist = plan_scene(sc, dur_audio)
         used = sum(ELS[e["type"]][0](e) + e.get("gap", 36) for e, _ in elist)
@@ -1225,17 +1200,17 @@ def _frame_inner(cv, sc, idx, t, dur_audio, frame):
         big = bool(art) and kind != "outro" and free >= 330
         if big:
             sz = int(min(480, free - 90))
-            elist.append(({"type": "sketch", "name": art, "size": sz, "gap": 20, "color": sc.get("art_color") or acc}, LEAD + 0.8))
+            elist.append(({"type": "sketch", "name": art, "size": sz, "gap": 20, "color": sc.get("art_color")}, LEAD + 0.8))
         hw = CW if (big or not art or kind == "outro") else CW - 250
         hh = draw_rich(cv, sc["h"], MARGIN, 340 + (1 - a) * 24, hs, hw, INK, a, lh=1.14,
-                       reveal=clamp(t / 0.7), accent=acc or CRIMSON) if sc.get("h") else 0
+                       reveal=clamp(t / 0.7)) if sc.get("h") else 0
         y = 340 + (hh or 0) + 70
         if art and not big:
             if kind == "outro":
-                draw_sketch(cv, art, W / 2, y - 20, 380, clamp((t - 0.2) / 2.2), seed, t, sc.get("art_color") or acc)
+                draw_sketch(cv, art, W / 2, y - 20, 380, clamp((t - 0.2) / 2.2), seed, t, sc.get("art_color"))
                 y += 380
             else:
-                draw_sketch(cv, art, W - MARGIN - 112, 300, 224, clamp((t - 0.15) / 1.9), seed, t, sc.get("art_color") or acc)
+                draw_sketch(cv, art, W - MARGIN - 112, 300, 224, clamp((t - 0.15) / 1.9), seed, t, sc.get("art_color"))
                 y = max(y, 560)
         used = sum(ELS[e["type"]][0](e) + e.get("gap", 36) for e, _ in elist)
         free = max(0, 1500 - (y + used))
@@ -1257,368 +1232,6 @@ def _frame_inner(cv, sc, idx, t, dur_audio, frame):
     note = sc.get("note")
     if note:
         draw_text(cv, note, MARGIN, 1485, "sans", 24, GRAY, ease(t / 0.8))
-
-
-# ---------- terminal theme: candlesticks, trend arrows, ticker tape ----------
-def _walk(n, seed=11):
-    r = random.Random(seed)
-    v, out = 0.0, []
-    for _ in range(n):
-        o = v
-        v += r.uniform(-1, 1.15)
-        out.append((o, v, max(o, v) + r.uniform(0, 0.7), min(o, v) - r.uniform(0, 0.7)))
-    return out
-
-
-_CANDLES = _walk(80)
-
-
-def arrow_shape(cv, cx, cy, size, up, c, a=1.0, glow=True):
-    hw = size * 0.5
-    d = -1 if up else 1
-    path = skia.Path()
-    path.moveTo(cx, cy + d * size * 0.55)
-    path.lineTo(cx - hw, cy - d * size * 0.05)
-    path.lineTo(cx - hw * 0.38, cy - d * size * 0.05)
-    path.lineTo(cx - hw * 0.38, cy - d * size * 0.55)
-    path.lineTo(cx + hw * 0.38, cy - d * size * 0.55)
-    path.lineTo(cx + hw * 0.38, cy - d * size * 0.05)
-    path.lineTo(cx + hw, cy - d * size * 0.05)
-    path.close()
-    if glow:
-        for k, al in ((3, 0.07), (2, 0.10), (1, 0.14)):
-            cv.drawPath(path, paint(c, a * al, 14 * k))
-    cv.drawPath(path, paint(c, a * 0.9))
-
-
-def tri(cv, x, y, sz, up, c, a):
-    path = skia.Path()
-    if up:
-        path.moveTo(x, y - sz); path.lineTo(x - sz, y + sz * 0.8); path.lineTo(x + sz, y + sz * 0.8)
-    else:
-        path.moveTo(x, y + sz); path.lineTo(x - sz, y - sz * 0.8); path.lineTo(x + sz, y - sz * 0.8)
-    path.close()
-    cv.drawPath(path, paint(c, a))
-
-
-def terminal_backdrop(cv, sc, t):
-    tc = _glow_color(sc)
-    FX.get(sc.get("_fx") or "candles", fx_candles)(cv, sc, t)
-    shader = skia.GradientShader.MakeLinear([(0, 0), (0, 700)],
-        [skia.ColorSetARGB(52, *tc), skia.ColorSetARGB(0, *tc)], [0, 1])
-    cv.drawRect(skia.Rect.MakeWH(W, 700), skia.Paint(Shader=shader))
-    for n in range(16):
-        r1 = (n * 7919 % 1000) / 1000.0
-        r2 = (n * 104729 % 1000) / 1000.0
-        sp_ = 28 + 50 * r2
-        goes_up = n % 2 == 0
-        if goes_up:
-            y = H + 30 - ((t * sp_ + r1 * (H + 60)) % (H + 60))
-        else:
-            y = -30 + ((t * sp_ + r1 * (H + 60)) % (H + 60))
-        x = 30 + r1 * (W - 60)
-        if sc.get("_arrow") == "none":
-            cv.drawCircle(x, y, 3 + 4 * r2, paint(GREEN if goes_up else CRIMSON, 0.28))
-        else:
-            tri(cv, x, y, 8 + 8 * r2, goes_up, GREEN if goes_up else CRIMSON, 0.30)
-    draw_indicator(cv, sc, t)
-
-
-def ticker_tape(cv, sc, t):
-    items = sc.get("_ticker") or []
-    if not items or sc.get("_i") == 0:
-        return
-    y = 1604
-    cv.drawRect(skia.Rect.MakeXYWH(0, y - 6, W, 54), paint((14, 18, 26), 0.92))
-    cv.drawLine(0, y - 6, W, y - 6, paint(GREEN, 0.5, 2))
-    f = font("sans", 28)
-    x = 40 - (t * 90) % 1400
-    n = 0
-    while x < W + 100 and n < 60:
-        for it in items:
-            c = GREEN if it.get("d", 1) > 0 else CRIMSON
-            if sc.get("_arrow") == "none":
-                cv.drawCircle(x + 12, y + 20, 7, paint(c, 0.95))
-            else:
-                tri(cv, x + 12, y + 20, 10, it.get("d", 1) > 0, c, 0.95)
-            cv.drawString(it["t"], x + 32, y + 30, f, paint(INK, 0.9))
-            x += 32 + text_w(it["t"], f) + 70
-        n += 1
-
-
-# ---------- adaptive style: background effects, trend indicators, transitions ----------
-def _glow_color(sc):
-    return GREEN if sc.get("trend", "up") == "up" else CRIMSON
-
-
-def fx_candles(cv, sc, t):
-    i = sc.get("_i", 0)
-    base_y, scale, cw, gp = 1130, 60, 26, 16
-    off = (t * 34) + i * 140
-    sp = cw + gp
-    first = int(off // sp)
-    for k in range(-1, int(W // sp) + 3):
-        idx = (first + k) % len(_CANDLES)
-        o, c_, hi, lo = _CANDLES[idx]
-        x = k * sp - (off % sp)
-        col_ = GREEN if c_ >= o else CRIMSON
-        yo, yc = base_y - o * scale, base_y - c_ * scale
-        cv.drawLine(x + cw / 2, base_y - hi * scale, x + cw / 2, base_y - lo * scale, paint(col_, 0.30, 3))
-        cv.drawRect(skia.Rect.MakeXYWH(x, min(yo, yc), cw, max(6, abs(yc - yo))), paint(col_, 0.28))
-
-
-def fx_curve(cv, sc, t):
-    """smooth yield-curve style line with a glowing area underneath and a moving dot"""
-    i = sc.get("_i", 0)
-    up = sc.get("trend", "up") == "up"
-    c = _glow_color(sc)
-    base = 1180
-    pts = []
-    for x in range(-20, W + 40, 14):
-        k = x / W
-        y = base - (k * 260 if up else -k * 260 + 260) - 70 * math.sin(x / 190 + t * 0.55 + i) - 26 * math.sin(x / 62 - t * 0.9)
-        pts.append((x, y))
-    area = skia.Path(); area.moveTo(pts[0][0], 1500)
-    for x, y in pts:
-        area.lineTo(x, y)
-    area.lineTo(pts[-1][0], 1500); area.close()
-    shader = skia.GradientShader.MakeLinear([(0, 880), (0, 1500)], [skia.ColorSetARGB(70, *c), skia.ColorSetARGB(0, *c)], [0, 1])
-    cv.drawPath(area, skia.Paint(Shader=shader))
-    line = skia.Path(); line.moveTo(*pts[0])
-    for x, y in pts[1:]:
-        line.lineTo(x, y)
-    cv.drawPath(line, paint(c, 0.20, 18))
-    cv.drawPath(line, paint(c, 0.75, 4))
-    for yy in (960, 1080, 1200, 1320):
-        cv.drawLine(0, yy, W, yy, paint((120, 140, 170), 0.10, 1.5))
-    hx = (t * 150 + i * 200) % W
-    j = min(len(pts) - 1, int((hx + 20) / 14))
-    r = 14 + 4 * math.sin(t * 6)
-    cv.drawCircle(pts[j][0], pts[j][1], r * 2, paint(c, 0.20))
-    cv.drawCircle(pts[j][0], pts[j][1], r * 0.7, paint(c, 0.95))
-
-
-def fx_bars(cv, sc, t):
-    """volume / equaliser bars rising and falling"""
-    i = sc.get("_i", 0)
-    n, bw, gp = 24, 30, 14
-    x0 = (W - (n * bw + (n - 1) * gp)) / 2
-    for k in range(n):
-        v = 0.5 + 0.5 * math.sin(t * (1.1 + (k % 5) * 0.18) + k * 0.7 + i)
-        h = 60 + 380 * v * (0.5 + 0.5 * math.sin(k * 0.45 + t * 0.4))
-        nv = 0.5 + 0.5 * math.sin((t + 0.05) * (1.1 + (k % 5) * 0.18) + k * 0.7 + i)
-        col_ = GREEN if nv >= v else CRIMSON
-        cv.drawRoundRect(skia.Rect.MakeXYWH(x0 + k * (bw + gp), 1450 - h, bw, h), 6, 6, paint(col_, 0.26))
-
-
-def fx_book(cv, sc, t):
-    """order-book depth: green bids on the left, red asks on the right"""
-    i = sc.get("_i", 0)
-    rows = 24
-    for r in range(rows):
-        y = 900 + r * 26
-        lb = 60 + 300 * (0.5 + 0.5 * math.sin(t * 1.3 + r * 0.55 + i)) * (0.35 + r / rows * 0.65)
-        la = 60 + 300 * (0.5 + 0.5 * math.sin(t * 1.1 + r * 0.5 + 2 + i)) * (0.35 + (rows - r) / rows * 0.65)
-        cv.drawRect(skia.Rect.MakeXYWH(W / 2 - 14 - lb, y, lb, 18), paint(GREEN, 0.26))
-        cv.drawRect(skia.Rect.MakeXYWH(W / 2 + 14, y, la, 18), paint(CRIMSON, 0.26))
-    cv.drawLine(W / 2, 880, W / 2, 1530, paint((150, 165, 190), 0.25, 2))
-
-
-def fx_pie(cv, sc, t):
-    """rotating allocation donut"""
-    i = sc.get("_i", 0)
-    cx, cy, R = W / 2, 1130, 360
-    parts = [(0.34, GREEN), (0.22, TEAL), (0.18, GOLD), (0.14, CRIMSON), (0.12, (140, 120, 255))]
-    ang = t * 18 + i * 40
-    rect = skia.Rect.MakeXYWH(cx - R, cy - R, 2 * R, 2 * R)
-    for frac, c in parts:
-        sw = frac * 360
-        cv.drawArc(rect, ang, sw - 2, False, paint(c, 0.28, 46))
-        ang += sw
-    cv.drawCircle(cx, cy, R - 70, paint(PAPER, 0.5))
-
-
-def fx_glyphs(cv, sc, t):
-    """currency symbols floating up over a slow wave"""
-    f_ = lambda sz: font("serif", sz)
-    for n in range(14):
-        r1 = (n * 7919 % 1000) / 1000.0
-        r2 = (n * 104729 % 1000) / 1000.0
-        sz = int(60 + 110 * r2)
-        y = H + 120 - ((t * (26 + 40 * r2) + r1 * (H + 240)) % (H + 240))
-        x = 30 + r1 * (W - 160) + 24 * math.sin(t * 0.7 + n)
-        g = "$€£"[n % 3]
-        cv.drawString(g, x, y, f_(sz), paint(GREEN if n % 2 == 0 else TEAL, 0.17))
-    pts = [(x, 1300 + 40 * math.sin(x / 120 + t * 1.4)) for x in range(-20, W + 40, 16)]
-    wv = skia.Path(); wv.moveTo(*pts[0])
-    for x, y in pts[1:]:
-        wv.lineTo(x, y)
-    cv.drawPath(wv, paint(TEAL, 0.40, 4))
-
-
-def fx_burst(cv, sc, t):
-    """radial rays and expanding rings, for launches, listings and events"""
-    cx, cy = W / 2, 1130
-    for k in range(28):
-        a0 = k * (360 / 28) + t * 12
-        path = skia.Path()
-        path.moveTo(cx, cy)
-        for a in (a0, a0 + 6):
-            path.lineTo(cx + 1400 * math.cos(math.radians(a)), cy + 1400 * math.sin(math.radians(a)))
-        path.close()
-        cv.drawPath(path, paint(GOLD if k % 2 else GREEN, 0.07))
-    for q in range(4):
-        r = ((t * 120 + q * 140) % 560)
-        cv.drawCircle(cx, cy, r, paint(GREEN, 0.22 * (1 - r / 560), 4))
-
-
-FX = {"candles": fx_candles, "curve": fx_curve, "bars": fx_bars, "book": fx_book, "pie": fx_pie, "glyphs": fx_glyphs, "burst": fx_burst}
-
-
-def ind_chevrons(cv, cx, cy, size, up, c, t):
-    for k in range(3):
-        ph = (t * 1.6 - k * 0.33) % 1.0
-        a = 0.15 + 0.8 * (1 - ph) if up else 0.15 + 0.8 * ph
-        yy = cy + (k - 1) * size * 0.42 * (-1 if up else 1) * -1
-        d = -1 if up else 1
-        path = skia.Path()
-        path.moveTo(cx - size * 0.45, yy - d * size * 0.12)
-        path.lineTo(cx, yy + d * size * 0.18)
-        path.lineTo(cx + size * 0.45, yy - d * size * 0.12)
-        cv.drawPath(path, paint(c, a * 0.28, 34))
-        cv.drawPath(path, paint(c, a, 16))
-
-
-def ind_gauge(cv, cx, cy, size, up, c, t):
-    R = size * 0.62
-    rect = skia.Rect.MakeXYWH(cx - R, cy - R, 2 * R, 2 * R)
-    for k, col_ in enumerate((CRIMSON, GOLD, GREEN)):
-        cv.drawArc(rect, 180 + k * 60, 58, False, paint(col_, 0.55, 26))
-    tgt = 0.82 if up else 0.18
-    q = ease(clamp((t - 0.3) / 1.2))
-    val = 0.5 + (tgt - 0.5) * q + 0.012 * math.sin(t * 7)
-    ang = math.radians(180 + 180 * val)
-    cv.drawLine(cx, cy, cx + R * 0.82 * math.cos(ang), cy + R * 0.82 * math.sin(ang), paint(INK, 0.95, 8))
-    cv.drawCircle(cx, cy, 14, paint(c, 1.0))
-
-
-def ind_badge(cv, cx, cy, size, up, c, t):
-    """pulsing rounded badge with a triangle"""
-    pulse = 1 + 0.06 * math.sin(t * 3.2)
-    r = size * 0.5 * pulse
-    cv.drawCircle(cx, cy, r * 1.25, paint(c, 0.10))
-    cv.drawCircle(cx, cy, r, paint(c, 0.18))
-    cv.drawCircle(cx, cy, r, paint(c, 0.85, 8))
-    tri(cv, cx, cy, size * 0.22, up, c, 0.95)
-
-
-def draw_indicator(cv, sc, t):
-    kind = (sc.get("_arrow") or "arrow")
-    if kind == "none":
-        return
-    up = sc.get("trend", "up") == "up"
-    c = _glow_color(sc)
-    pulse = 1 + 0.05 * math.sin(t * 3)
-    a = ease(t / 0.6)
-    if kind == "chevrons":
-        ind_chevrons(cv, W - 150, 1290, 210, up, c, t)
-    elif kind == "gauge":
-        ind_gauge(cv, W - 170, 1340, 220, up, c, t)
-    elif kind == "badge":
-        ind_badge(cv, W - 160, 1290, 200, up, c, t)
-    else:
-        arrow_shape(cv, W - 150, 1290, 200 * pulse, up, c, 0.55 * a)
-
-
-def transition_overlay(cv, sc, idx, t):
-    """scene-change effects, a different one per scene"""
-    if idx == 0 or t >= 0.55:
-        return
-    kind = sc.get("_trans", "wipe")
-    acc = sc["_acc"]
-    q = ease(t / 0.5) if t < 0.5 else 1.0
-    if kind == "wipe":
-        cv.drawRect(skia.Rect.MakeXYWH(-360 + q * (W + 720), 0, 360, H), paint(acc, 0.5 * (1 - q)))
-    elif kind == "slide":
-        cv.drawRect(skia.Rect.MakeXYWH(0, q * H, W, H), paint(acc, 0.85 * (1 - q * 0.6)))
-    elif kind == "flash":
-        cv.drawRect(skia.Rect.MakeWH(W, H), paint((255, 255, 255), 0.55 * (1 - q) ** 2))
-    elif kind == "blinds":
-        n = 9
-        bw = W / n
-        for k in range(n):
-            cv.drawRect(skia.Rect.MakeXYWH(k * bw + bw * q, 0, bw * (1 - q), H), paint(PAPER, 0.92))
-            cv.drawRect(skia.Rect.MakeXYWH(k * bw + bw * q - 6, 0, 6, H), paint(acc, 0.7 * (1 - q)))
-    elif kind == "iris":
-        path = skia.Path()
-        path.addRect(skia.Rect.MakeWH(W, H))
-        path.addCircle(W / 2, H / 2, 40 + q * 1300)
-        path.setFillType(skia.PathFillType.kEvenOdd)
-        cv.drawPath(path, paint(PAPER, 0.96))
-        cv.drawCircle(W / 2, H / 2, 40 + q * 1300, paint(acc, 0.8 * (1 - q), 10))
-
-
-# ---------- vivid style: colour themes, confetti, zoom, wipe, progress bar ----------
-ACCENTS = [(24, 128, 130), (232, 93, 76), (123, 82, 196), (206, 124, 8), (24, 150, 80), (214, 60, 110), (40, 110, 220)]
-
-
-def vivid_backdrop(cv, sc, t):
-    if THEME == "terminal":
-        return terminal_backdrop(cv, sc, t)
-    acc = sc["_acc"]
-    nxt = ACCENTS[(sc.get("_i", 0) + 3) % len(ACCENTS)]
-    # tinted paper wash, strongest at the top
-    shader = skia.GradientShader.MakeLinear([(0, 0), (0, H)],
-        [skia.ColorSetARGB(60, *acc), skia.ColorSetARGB(10, *acc), skia.ColorSetARGB(46, *nxt)], [0, 0.55, 1])
-    cv.drawRect(skia.Rect.MakeWH(W, H), skia.Paint(Shader=shader))
-    # big soft colour blobs that breathe
-    k = 1 + 0.05 * math.sin(t * 1.3)
-    cv.drawCircle(W - 40, 210, 330 * k, paint(acc, 0.13))
-    cv.drawCircle(60, 1640, 380 * (2 - k), paint(nxt, 0.14))
-    # confetti drifting upward
-    cols = [acc, nxt, ACCENTS[(sc.get("_i", 0) + 5) % len(ACCENTS)], GOLD]
-    for n in range(30):
-        r1 = (n * 7919 % 1000) / 1000.0
-        r2 = (n * 104729 % 1000) / 1000.0
-        sp = 40 + 70 * r2
-        y = H + 40 - ((t * sp + r1 * (H + 80)) % (H + 80))
-        x = 40 + r1 * (W - 80) + 26 * math.sin(t * 0.9 + n)
-        sz = 6 + 10 * r2
-        c = cols[n % 4]
-        if n % 3 == 0:
-            cv.drawRect(skia.Rect.MakeXYWH(x, y, sz, sz), paint(c, 0.38))
-        else:
-            cv.drawCircle(x, y, sz * 0.6, paint(c, 0.38))
-
-
-def draw_scene_frame(cv, sc, idx, t, dur_audio, frame):
-    if sc.get("_acc") is None:
-        return _frame_inner(cv, sc, idx, t, dur_audio, frame)
-    dur = sc.get("_dur", dur_audio + 2)
-    pz = clamp(t / max(dur, 1))
-    zm = sc.get("_zoom", "in")
-    z = 1 + 0.04 * pz if zm == "in" else (1.04 - 0.04 * pz if zm == "out" else 1.02)
-    dx = 14 * math.sin(pz * math.pi) if zm == "drift" else 0
-    cv.save()
-    cv.translate(W / 2 + dx, H / 2 - 120)
-    cv.scale(z, z)
-    cv.translate(-W / 2, -(H / 2 - 120))
-    _frame_inner(cv, sc, idx, t, dur_audio, frame)
-    cv.restore()
-    acc = sc["_acc"]
-    if THEME == "terminal":
-        ticker_tape(cv, sc, t)
-    transition_overlay(cv, sc, idx, t)
-    # segmented progress bar
-    n = sc.get("_n", 1)
-    gap = 10
-    seg = (W - 2 * MARGIN - gap * (n - 1)) / n
-    for k in range(n):
-        x = MARGIN + k * (seg + gap)
-        cv.drawRoundRect(skia.Rect.MakeXYWH(x, 1560, seg, 12), 6, 6, paint(GRAY, 0.25))
-        f = 1.0 if k < idx else (clamp(t / max(dur, 1)) if k == idx else 0.0)
-        if f > 0:
-            cv.drawRoundRect(skia.Rect.MakeXYWH(x, 1560, seg * f, 12), 6, 6, paint(GREEN if THEME == "terminal" else ACCENTS[k % len(ACCENTS)], 0.95))
 
 
 def render_scene(args):
@@ -1657,50 +1270,17 @@ def ensure_models(d):
     return os.path.join(d, "kokoro.onnx"), os.path.join(d, "voices.bin")
 
 
-def _split_sentences(text):
-    import re
-    parts = re.findall(r"[^.?!]+[.?!]?", text)
-    return [x.strip() for x in parts if x.strip()]
-
-
 def synth(spec, wd, models):
     from kokoro_onnx import Kokoro
     import soundfile as sf
     m, v = ensure_models(models)
     k = Kokoro(m, v)
-    pro = spec.get("prosody")
+    voice = spec.get("voice", "am_liam")
+    lang = "en-gb" if voice.startswith("b") else "en-us"
+    speed = spec.get("speed", 0.88)
     durs = []
     for i, sc in enumerate(spec["scenes"]):
-        voice = sc.get("voice") or spec.get("voice", "am_liam")
-        lang = "en-gb" if voice.startswith("b") else "en-us"
-        speed = sc.get("speed") or spec.get("speed", 0.88)
-        if not pro:
-            samples, sr = k.create(sc["say"], voice=voice, speed=speed, lang=lang)
-        else:
-            sps = pro.get("speeds", [1.0])
-            pit = pro.get("pitch", [1.0])
-            gap = pro.get("gap", 0.16)
-            chunks = []
-            sr = 24000
-            for j, sen in enumerate(_split_sentences(sc["say"])):
-                q = sen.endswith("?")
-                pf = pit[(i + j) % len(pit)] * (1.05 if q else 1.0)
-                sp = speed * sps[(i + j) % len(sps)]
-                smp, sr = k.create(sen, voice=voice, speed=sp / pf, lang=lang)
-                smp = np.asarray(smp, dtype=np.float64)
-                if abs(pf - 1.0) > 1e-3:
-                    idx = np.arange(0, len(smp) - 1, pf)
-                    smp = np.interp(idx, np.arange(len(smp)), smp)
-                g = pro.get("gain", [1.0])
-                smp = smp * g[(i + j) % len(g)]
-                # soften sentence edges
-                fade = int(0.012 * sr)
-                if len(smp) > 2 * fade:
-                    smp[:fade] *= np.linspace(0, 1, fade)
-                    smp[-fade:] *= np.linspace(1, 0, fade)
-                chunks.append(smp)
-                chunks.append(np.zeros(int(gap * sr * (1.6 if q else 1.0))))
-            samples = np.concatenate(chunks[:-1]).astype(np.float32)
+        samples, sr = k.create(sc["say"], voice=voice, speed=speed, lang=lang)
         sf.write(os.path.join(wd, f"a{i}.wav"), samples, sr)
         durs.append(len(samples) / sr)
     return durs, sr
@@ -1713,241 +1293,6 @@ def write_scene_audio(i, dur_audio, sr, dur, wd):
     s0 = int(LEAD * sr)
     out[s0:s0 + len(x)] = x
     sf.write(os.path.join(wd, f"s{i}.wav"), out, sr)
-
-
-# ---------- background music (synthesised, no external files) ----------
-QUAL = {"maj": [0, 4, 7, 12], "min": [0, 3, 7, 12], "maj7": [0, 4, 7, 11], "min7": [0, 3, 7, 10],
-        "dom7": [0, 4, 7, 10], "sus": [0, 5, 7, 12], "m9": [0, 3, 7, 14]}
-MUSIC = {
-    "bright": {"bpm": 108, "root": 0, "prog": [(0, "maj"), (7, "maj"), (9, "min"), (5, "maj")], "pattern": "arp", "drums": "four", "vol": 1.0},
-    "calm": {"bpm": 82, "root": -2, "prog": [(5, "maj7"), (2, "min7"), (7, "min7"), (0, "maj7")], "pattern": "sparse", "drums": "soft", "vol": 1.0},
-    "tense": {"bpm": 94, "root": -3, "prog": [(0, "min"), (8, "maj"), (5, "min"), (7, "dom7")], "pattern": "pulse", "drums": "four", "vol": 1.0},
-    "upbeat": {"bpm": 120, "root": 2, "prog": [(0, "maj"), (5, "maj"), (7, "maj"), (5, "maj")], "pattern": "bounce", "drums": "four", "vol": 1.0},
-    "sleek": {"bpm": 100, "root": 1, "prog": [(2, "min7"), (7, "dom7"), (0, "maj7"), (5, "maj7")], "pattern": "arp", "drums": "soft", "vol": 1.0},
-    "drive": {"bpm": 112, "root": -5, "prog": [(0, "min"), (3, "maj"), (7, "min"), (5, "maj")], "pattern": "pulse", "drums": "four", "vol": 1.0},
-}
-
-
-def make_music(total, sr, starts, seed=7, preset="bright"):
-    if preset == "piano_drama":
-        return make_music_piano(total, sr, starts)
-    cfg = MUSIC.get(preset, MUSIC["bright"]) if isinstance(preset, str) else preset
-    rng = np.random.RandomState(seed)
-    n = int(total * sr)
-    t = np.arange(n) / sr
-    beat = 60.0 / cfg["bpm"]
-    bar = 4 * beat
-    fr = lambda semi: 261.63 * 2 ** ((cfg["root"] + semi) / 12.0)
-    out = np.zeros(n)
-    nb = int(total / bar) + 2
-    for b in range(nb):
-        deg, q = cfg["prog"][b % len(cfg["prog"])]
-        chord = [fr(deg + iv) for iv in QUAL[q]]
-        bass = fr(deg - 24)
-        t0 = b * bar
-        i0, i1 = int(t0 * sr), min(n, int((t0 + bar + 0.25) * sr))
-        if i0 >= n:
-            break
-        tt = t[i0:i1] - t0
-        env = np.minimum(1, tt / 0.25) * np.exp(-np.maximum(0, tt - bar) * 8)
-        pad = sum(np.sin(2 * np.pi * f * tt) + 0.35 * np.sin(4 * np.pi * f * tt + 0.7) + 0.18 * np.sin(2 * np.pi * f * 1.004 * tt) for f in chord[:3])
-        padg = 0.06 if cfg["pattern"] == "sparse" else 0.045
-        out[i0:i1] += padg * pad * env * (0.85 + 0.15 * np.sin(2 * np.pi * 0.3 * tt))
-        if cfg["pattern"] != "pulse":
-            out[i0:i1] += 0.20 * np.sin(2 * np.pi * bass * 2 * tt) * env
-        # note patterns
-        notes = []
-        if cfg["pattern"] == "arp":
-            for k, ix in enumerate([0, 1, 2, 3, 2, 1, 2, 3]):
-                notes.append((k * beat / 2, chord[ix] * (2 if k % 4 == 3 else 1), 7.5, 0.11 * (1.0 if k % 2 == 0 else 0.7)))
-        elif cfg["pattern"] == "bounce":
-            for k, ix in enumerate([0, 2, 1, 3, 0, 2, 3, 1]):
-                notes.append((k * beat / 2, chord[ix] * 2, 9.0, 0.10 * (1.0 if k % 2 == 0 else 0.6)))
-        elif cfg["pattern"] == "sparse":
-            for k, ix in enumerate([0, 2, 3, 1]):
-                notes.append((k * beat + (0.5 * beat if k == 3 else 0), chord[ix] * 2, 3.2, 0.12))
-        elif cfg["pattern"] == "pulse":
-            for k in range(8):
-                notes.append((k * beat / 2, bass * 2, 11.0, 0.20))
-            for k, ix in ((1, 2), (3, 3), (5, 2), (7, 1)):
-                notes.append((k * beat / 2, chord[ix], 6.0, 0.08))
-        for (dt_, f, dec, amp) in notes:
-            ts = t0 + dt_
-            j0 = int(ts * sr)
-            if j0 >= n:
-                continue
-            j1 = min(n, j0 + int(0.7 * sr))
-            x = t[j0:j1] - ts
-            pl = (np.sin(2 * np.pi * f * x) + 0.4 * np.sin(4 * np.pi * f * x)) * np.exp(-x * dec)
-            out[j0:j1] += amp * pl
-        # drums
-        kicks = (0, 1, 2, 3) if cfg["drums"] == "four" else (0, 2)
-        kamp = 0.34 if cfg["drums"] == "four" else 0.22
-        for k in kicks:
-            ts = t0 + k * beat
-            j0 = int(ts * sr)
-            if j0 >= n:
-                break
-            j1 = min(n, j0 + int(0.22 * sr))
-            x = t[j0:j1] - ts
-            out[j0:j1] += kamp * np.sin(2 * np.pi * (45 * x + 75 * (1 - np.exp(-x * 30)) / 30)) * np.exp(-x * 16)
-        for k in range(8):
-            if k % 2 == 1:
-                ts = t0 + k * beat / 2
-                j0 = int(ts * sr)
-                if j0 >= n:
-                    break
-                j1 = min(n, j0 + int(0.05 * sr))
-                nz = np.diff(rng.randn(j1 - j0 + 1))
-                out[j0:j1] += 0.07 * nz * np.exp(-np.arange(j1 - j0) / sr * 70)
-    d = int(0.3 * sr)
-    echo = out.copy()
-    echo[d:] += 0.28 * out[:-d]
-    out = echo
-    for st in starts[1:]:
-        j0 = max(0, int((st - 0.15) * sr))
-        j1 = min(n, j0 + int(0.5 * sr))
-        L = j1 - j0
-        if L < 100:
-            continue
-        x = np.linspace(0, 1, L)
-        nz = rng.randn(L)
-        k = 12
-        nz = np.convolve(nz, np.ones(k) / k, mode="same")
-        out[j0:j1] += 0.5 * nz * np.sin(np.pi * x) ** 2
-    out /= max(1e-6, np.abs(out).max())
-    fi = np.minimum(1, t / 1.2)
-    fo = np.minimum(1, (total - t) / 2.5)
-    return out * fi * fo
-
-
-def _piano(t, f, vel=1.0):
-    """additive piano-like tone: inharmonic partials, hammer click, longer decay for low notes"""
-    out = np.zeros_like(t)
-    low = f < 200
-    base = 0.9 if low else 1.6
-    for nth in range(1, 9):
-        fn = f * nth * math.sqrt(1 + 0.0004 * nth * nth)
-        if fn > 9000:
-            break
-        amp = (1.0 / nth ** 1.15) * (1.0 if nth < 5 else 0.7)
-        out += amp * np.sin(2 * np.pi * fn * t + nth) * np.exp(-t * (base + 0.55 * nth))
-    out *= np.minimum(1, t / 0.004)
-    out += 0.05 * np.exp(-t * 400) * np.sin(2 * np.pi * (f * 6) * t)
-    return out * vel
-
-
-def make_music_piano(total, sr, starts, seed=3):
-    """original dark piano piece: C minor, slow motif over a heavy trap-style beat (not any existing theme)"""
-    rng = np.random.RandomState(seed)
-    n = int(total * sr)
-    t = np.arange(n) / sr
-    bpm = 78.0
-    beat = 60.0 / bpm
-    bar = 4 * beat
-    fr = lambda semi: 130.81 * 2 ** (semi / 12.0)      # C3 = 0
-    # i - VI - iv - V(sus) in C minor: (root, chord tones above root)
-    prog = [(0, [0, 3, 7]), (-4, [0, 4, 7]), (-7, [0, 3, 7]), (-5, [0, 4, 7])]
-    # melody per bar (semitones from C4=12, start beat, length beats, velocity)
-    mel = [
-        [(19, 0, 1.5, 0.9), (15, 1.5, 0.5, 0.7), (14, 2, 1, 0.8), (12, 3, 1, 0.8)],
-        [(15, 0, 1.5, 0.9), (12, 1.5, 0.5, 0.7), (11, 2, 2, 0.8)],
-        [(17, 0, 1.5, 0.9), (15, 1.5, 0.5, 0.7), (12, 2, 1, 0.8), (8, 3, 1, 0.7)],
-        [(14, 0, 2, 0.9), (11, 2, 1, 0.8), (14, 3, 1, 0.8)],
-    ]
-    out = np.zeros(n)
-    nb = int(total / bar) + 2
-    def add(ts, sig, amp=1.0):
-        j0 = int(ts * sr)
-        if j0 >= n:
-            return
-        j1 = min(n, j0 + len(sig))
-        out[j0:j1] += amp * sig[:j1 - j0]
-    tn = lambda d: np.arange(int(d * sr)) / sr
-    for b in range(nb):
-        root, ch = prog[b % 4]
-        t0 = b * bar
-        intro = b < 2
-        # left hand: low root, long, then fifth
-        add(t0, _piano(tn(3.2), fr(root - 12), 0.95), 0.55)
-        add(t0 + 2 * beat, _piano(tn(2.0), fr(root - 12 + 7), 0.7), 0.35)
-        # broken chord, eighth notes, soft
-        if not intro or b == 1:
-            for k in range(8):
-                semi = root + ch[[0, 1, 2, 1, 0, 1, 2, 1][k]] + 12
-                add(t0 + k * beat / 2, _piano(tn(1.2), fr(semi), 0.35 + 0.1 * (k % 2 == 0)), 0.5)
-        # melody
-        if b >= 1:
-            for (semi, st, ln, vel) in mel[b % 4]:
-                add(t0 + st * beat, _piano(tn(2.4), fr(semi), vel), 0.62)
-        # strings-like pad
-        i0, i1 = int(t0 * sr), min(n, int((t0 + bar + 0.4) * sr))
-        if i0 < n:
-            tt = t[i0:i1] - t0
-            env = np.minimum(1, tt / 0.8) * np.exp(-np.maximum(0, tt - bar) * 6)
-            pad = sum(np.sin(2 * np.pi * fr(root + iv) * tt) + 0.3 * np.sin(4 * np.pi * fr(root + iv) * tt) for iv in ch)
-            out[i0:i1] += 0.035 * pad * env
-        # drums enter after the first two bars
-        if b >= 2:
-            for ks in (0, 2.75):
-                ts = t0 + ks * beat
-                j0 = int(ts * sr)
-                if j0 >= n:
-                    continue
-                j1 = min(n, j0 + int(0.5 * sr))
-                x = t[j0:j1] - ts
-                out[j0:j1] += 0.55 * np.sin(2 * np.pi * (38 * x + 60 * (1 - np.exp(-x * 22)) / 22)) * np.exp(-x * 5.5)  # 808 kick
-            ts = t0 + 2 * beat
-            j0 = int(ts * sr)
-            if j0 < n:
-                j1 = min(n, j0 + int(0.25 * sr))
-                x = t[j0:j1] - ts
-                nz = np.diff(rng.randn(j1 - j0 + 1))
-                out[j0:j1] += (0.20 * nz + 0.16 * np.sin(2 * np.pi * 190 * x)) * np.exp(-x * 20)   # snare / clap
-            for k in range(8):
-                ts = t0 + k * beat / 2
-                for sub in ((0, 0.5) if (k == 7 and b % 2 == 1) else (0,)):
-                    j0 = int((ts + sub * beat / 2) * sr)
-                    if j0 >= n:
-                        continue
-                    j1 = min(n, j0 + int(0.04 * sr))
-                    nz = np.diff(rng.randn(j1 - j0 + 1))
-                    out[j0:j1] += 0.06 * nz * np.exp(-np.arange(j1 - j0) / sr * 90)
-    # room reverb: a few decaying taps
-    rev = out.copy()
-    for dly, g in ((0.11, 0.30), (0.19, 0.22), (0.31, 0.16), (0.47, 0.10)):
-        d = int(dly * sr)
-        rev[d:] += g * out[:-d]
-    out = rev
-    for st in starts[1:]:
-        j0 = max(0, int((st - 0.05) * sr))
-        j1 = min(n, j0 + int(0.9 * sr))
-        x = (np.arange(j1 - j0)) / sr
-        out[j0:j1] += 0.55 * np.sin(2 * np.pi * (46 + 40 * np.exp(-x * 6)) * x) * np.exp(-x * 4)   # low impact
-    out /= max(1e-6, np.abs(out).max())
-    fi = np.minimum(1, t / 0.8)
-    fo = np.minimum(1, (total - t) / 2.5)
-    return out * fi * fo
-
-
-def mix_music(voice, sr, starts, level=0.32, duck=0.6, preset="bright"):
-    music = make_music(len(voice) / sr, sr, starts, preset=preset)
-    env = np.abs(voice)
-    k = int(0.18 * sr)
-    c = np.cumsum(np.insert(env, 0, 0))
-    sm = (c[k:] - c[:-k]) / k
-    sm = np.pad(sm, (k // 2, len(env) - len(sm) - k // 2))[:len(env)]
-    sm = np.clip(sm / 0.10, 0, 1)
-    k2 = int(0.35 * sr)
-    c2 = np.cumsum(np.insert(sm, 0, 0))
-    sm2 = (c2[k2:] - c2[:-k2]) / k2
-    sm2 = np.pad(sm2, (k2 // 2, len(sm) - len(sm2) - k2 // 2))[:len(sm)]
-    gain = level * (1 - duck * np.clip(sm2 * 1.6, 0, 1))
-    mixed = voice + music[:len(voice)] * gain
-    pk = np.abs(mixed).max()
-    if pk > 0.97:
-        mixed *= 0.97 / pk
-    return mixed
 
 
 def main():
@@ -1964,24 +1309,6 @@ def main():
     da, sr = synth(spec, wd, models)
     durs = [LEAD + d + TAIL for d in da]
     total = sum(durs)
-    if spec.get("vivid"):
-        for i, sc in enumerate(spec["scenes"]):
-            a_ = sc.get("accent")
-            if THEME == "terminal":
-                st = spec.get("style", {})
-                tr = sc.get("trend") or ("up" if i % 2 == 0 else "down")
-                sc["_fx"] = sc.get("fx") or st.get("fx", "candles")
-                sc["_arrow"] = sc.get("arrow") or st.get("arrow", "arrow")
-                trs = st.get("transitions") or ["wipe"]
-                sc["_trans"] = trs[i % len(trs)]
-                zs = st.get("zooms") or ["in"]
-                sc["_zoom"] = zs[i % len(zs)]
-                sc["trend"] = tr
-                sc["_acc"] = col(a_) if a_ else (GREEN if tr == "up" else CRIMSON)
-                sc["_ticker"] = spec.get("ticker")
-            else:
-                sc["_acc"] = col(a_) if a_ else ACCENTS[i % len(ACCENTS)]
-            sc["_i"], sc["_n"], sc["_dur"] = i, len(spec["scenes"]), durs[i]
     print(f"voice-over {sum(da):.1f}s, video {total:.1f}s, scenes: " + ", ".join(f"{d:.1f}" for d in durs))
     if total > 80:
         print(f"WARNING: video is {total:.0f}s, target is 60-75s - shorten the script")
@@ -2005,15 +1332,6 @@ def main():
         for i in range(len(durs)):
             f.write(f"file '{os.path.join(wd, f's{i}.wav')}'\n")
     subprocess.check_call(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", os.path.join(wd, "wl.txt"),
-                           "-c:a", "pcm_s16le", os.path.join(wd, "voice.wav")])
-    if spec.get("music"):
-        import soundfile as sf
-        vx, vsr = sf.read(os.path.join(wd, "voice.wav"))
-        if vx.ndim > 1:
-            vx = vx.mean(axis=1)
-        starts = list(np.cumsum([0] + durs[:-1]))
-        sf.write(os.path.join(wd, "voice.wav"), mix_music(vx.astype(np.float64), vsr, starts, preset=spec.get("style", {}).get("music", "bright")), vsr)
-    subprocess.check_call(["ffmpeg", "-y", "-v", "error", "-i", os.path.join(wd, "voice.wav"),
                            "-c:a", "aac", "-b:a", "192k", os.path.join(wd, "audio.m4a")])
     subprocess.check_call(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", os.path.join(wd, "list.txt"),
                            "-i", os.path.join(wd, "audio.m4a"), "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "copy",

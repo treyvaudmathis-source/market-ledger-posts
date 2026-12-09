@@ -68,7 +68,7 @@ def main():
     rnd = random.Random(int(hashlib.sha256((cat + date).encode()).hexdigest(), 16))
     hist = history(repo)
     used = lambda f: [f(s) for s in hist if f(s)]
-    fx_opts, mu_opts, ar_opts = ["candles", "curve", "bars", "book", "pie", "glyphs", "burst"], ["bright", "calm", "tense", "upbeat", "sleek", "drive"], ARROWS
+    fx_opts, mu_opts, ar_opts = ["candles", "curve", "bars", "book", "pie", "glyphs", "burst"], ["bright", "calm", "tense", "upbeat", "sleek", "drive", "piano_drama"], ARROWS
     for kws, fx, mu, ar in SUBJECTS:
         if any(k in cat for k in kws):
             fx_opts, mu_opts, ar_opts = fx, mu, ar

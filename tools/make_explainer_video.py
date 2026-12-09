@@ -1317,7 +1317,10 @@ def terminal_backdrop(cv, sc, t):
         else:
             y = -30 + ((t * sp_ + r1 * (H + 60)) % (H + 60))
         x = 30 + r1 * (W - 60)
-        tri(cv, x, y, 8 + 8 * r2, goes_up, GREEN if goes_up else CRIMSON, 0.30)
+        if sc.get("_arrow") == "none":
+            cv.drawCircle(x, y, 3 + 4 * r2, paint(GREEN if goes_up else CRIMSON, 0.28))
+        else:
+            tri(cv, x, y, 8 + 8 * r2, goes_up, GREEN if goes_up else CRIMSON, 0.30)
     draw_indicator(cv, sc, t)
 
 
@@ -1334,7 +1337,10 @@ def ticker_tape(cv, sc, t):
     while x < W + 100 and n < 60:
         for it in items:
             c = GREEN if it.get("d", 1) > 0 else CRIMSON
-            tri(cv, x + 12, y + 20, 10, it.get("d", 1) > 0, c, 0.95)
+            if sc.get("_arrow") == "none":
+                cv.drawCircle(x + 12, y + 20, 7, paint(c, 0.95))
+            else:
+                tri(cv, x + 12, y + 20, 10, it.get("d", 1) > 0, c, 0.95)
             cv.drawString(it["t"], x + 32, y + 30, f, paint(INK, 0.9))
             x += 32 + text_w(it["t"], f) + 70
         n += 1
@@ -1651,17 +1657,50 @@ def ensure_models(d):
     return os.path.join(d, "kokoro.onnx"), os.path.join(d, "voices.bin")
 
 
+def _split_sentences(text):
+    import re
+    parts = re.findall(r"[^.?!]+[.?!]?", text)
+    return [x.strip() for x in parts if x.strip()]
+
+
 def synth(spec, wd, models):
     from kokoro_onnx import Kokoro
     import soundfile as sf
     m, v = ensure_models(models)
     k = Kokoro(m, v)
+    pro = spec.get("prosody")
     durs = []
     for i, sc in enumerate(spec["scenes"]):
         voice = sc.get("voice") or spec.get("voice", "am_liam")
         lang = "en-gb" if voice.startswith("b") else "en-us"
         speed = sc.get("speed") or spec.get("speed", 0.88)
-        samples, sr = k.create(sc["say"], voice=voice, speed=speed, lang=lang)
+        if not pro:
+            samples, sr = k.create(sc["say"], voice=voice, speed=speed, lang=lang)
+        else:
+            sps = pro.get("speeds", [1.0])
+            pit = pro.get("pitch", [1.0])
+            gap = pro.get("gap", 0.16)
+            chunks = []
+            sr = 24000
+            for j, sen in enumerate(_split_sentences(sc["say"])):
+                q = sen.endswith("?")
+                pf = pit[(i + j) % len(pit)] * (1.05 if q else 1.0)
+                sp = speed * sps[(i + j) % len(sps)]
+                smp, sr = k.create(sen, voice=voice, speed=sp / pf, lang=lang)
+                smp = np.asarray(smp, dtype=np.float64)
+                if abs(pf - 1.0) > 1e-3:
+                    idx = np.arange(0, len(smp) - 1, pf)
+                    smp = np.interp(idx, np.arange(len(smp)), smp)
+                g = pro.get("gain", [1.0])
+                smp = smp * g[(i + j) % len(g)]
+                # soften sentence edges
+                fade = int(0.012 * sr)
+                if len(smp) > 2 * fade:
+                    smp[:fade] *= np.linspace(0, 1, fade)
+                    smp[-fade:] *= np.linspace(1, 0, fade)
+                chunks.append(smp)
+                chunks.append(np.zeros(int(gap * sr * (1.6 if q else 1.0))))
+            samples = np.concatenate(chunks[:-1]).astype(np.float32)
         sf.write(os.path.join(wd, f"a{i}.wav"), samples, sr)
         durs.append(len(samples) / sr)
     return durs, sr
@@ -1690,6 +1729,8 @@ MUSIC = {
 
 
 def make_music(total, sr, starts, seed=7, preset="bright"):
+    if preset == "piano_drama":
+        return make_music_piano(total, sr, starts)
     cfg = MUSIC.get(preset, MUSIC["bright"]) if isinstance(preset, str) else preset
     rng = np.random.RandomState(seed)
     n = int(total * sr)
@@ -1776,6 +1817,115 @@ def make_music(total, sr, starts, seed=7, preset="bright"):
         out[j0:j1] += 0.5 * nz * np.sin(np.pi * x) ** 2
     out /= max(1e-6, np.abs(out).max())
     fi = np.minimum(1, t / 1.2)
+    fo = np.minimum(1, (total - t) / 2.5)
+    return out * fi * fo
+
+
+def _piano(t, f, vel=1.0):
+    """additive piano-like tone: inharmonic partials, hammer click, longer decay for low notes"""
+    out = np.zeros_like(t)
+    low = f < 200
+    base = 0.9 if low else 1.6
+    for nth in range(1, 9):
+        fn = f * nth * math.sqrt(1 + 0.0004 * nth * nth)
+        if fn > 9000:
+            break
+        amp = (1.0 / nth ** 1.15) * (1.0 if nth < 5 else 0.7)
+        out += amp * np.sin(2 * np.pi * fn * t + nth) * np.exp(-t * (base + 0.55 * nth))
+    out *= np.minimum(1, t / 0.004)
+    out += 0.05 * np.exp(-t * 400) * np.sin(2 * np.pi * (f * 6) * t)
+    return out * vel
+
+
+def make_music_piano(total, sr, starts, seed=3):
+    """original dark piano piece: C minor, slow motif over a heavy trap-style beat (not any existing theme)"""
+    rng = np.random.RandomState(seed)
+    n = int(total * sr)
+    t = np.arange(n) / sr
+    bpm = 78.0
+    beat = 60.0 / bpm
+    bar = 4 * beat
+    fr = lambda semi: 130.81 * 2 ** (semi / 12.0)      # C3 = 0
+    # i - VI - iv - V(sus) in C minor: (root, chord tones above root)
+    prog = [(0, [0, 3, 7]), (-4, [0, 4, 7]), (-7, [0, 3, 7]), (-5, [0, 4, 7])]
+    # melody per bar (semitones from C4=12, start beat, length beats, velocity)
+    mel = [
+        [(19, 0, 1.5, 0.9), (15, 1.5, 0.5, 0.7), (14, 2, 1, 0.8), (12, 3, 1, 0.8)],
+        [(15, 0, 1.5, 0.9), (12, 1.5, 0.5, 0.7), (11, 2, 2, 0.8)],
+        [(17, 0, 1.5, 0.9), (15, 1.5, 0.5, 0.7), (12, 2, 1, 0.8), (8, 3, 1, 0.7)],
+        [(14, 0, 2, 0.9), (11, 2, 1, 0.8), (14, 3, 1, 0.8)],
+    ]
+    out = np.zeros(n)
+    nb = int(total / bar) + 2
+    def add(ts, sig, amp=1.0):
+        j0 = int(ts * sr)
+        if j0 >= n:
+            return
+        j1 = min(n, j0 + len(sig))
+        out[j0:j1] += amp * sig[:j1 - j0]
+    tn = lambda d: np.arange(int(d * sr)) / sr
+    for b in range(nb):
+        root, ch = prog[b % 4]
+        t0 = b * bar
+        intro = b < 2
+        # left hand: low root, long, then fifth
+        add(t0, _piano(tn(3.2), fr(root - 12), 0.95), 0.55)
+        add(t0 + 2 * beat, _piano(tn(2.0), fr(root - 12 + 7), 0.7), 0.35)
+        # broken chord, eighth notes, soft
+        if not intro or b == 1:
+            for k in range(8):
+                semi = root + ch[[0, 1, 2, 1, 0, 1, 2, 1][k]] + 12
+                add(t0 + k * beat / 2, _piano(tn(1.2), fr(semi), 0.35 + 0.1 * (k % 2 == 0)), 0.5)
+        # melody
+        if b >= 1:
+            for (semi, st, ln, vel) in mel[b % 4]:
+                add(t0 + st * beat, _piano(tn(2.4), fr(semi), vel), 0.62)
+        # strings-like pad
+        i0, i1 = int(t0 * sr), min(n, int((t0 + bar + 0.4) * sr))
+        if i0 < n:
+            tt = t[i0:i1] - t0
+            env = np.minimum(1, tt / 0.8) * np.exp(-np.maximum(0, tt - bar) * 6)
+            pad = sum(np.sin(2 * np.pi * fr(root + iv) * tt) + 0.3 * np.sin(4 * np.pi * fr(root + iv) * tt) for iv in ch)
+            out[i0:i1] += 0.035 * pad * env
+        # drums enter after the first two bars
+        if b >= 2:
+            for ks in (0, 2.75):
+                ts = t0 + ks * beat
+                j0 = int(ts * sr)
+                if j0 >= n:
+                    continue
+                j1 = min(n, j0 + int(0.5 * sr))
+                x = t[j0:j1] - ts
+                out[j0:j1] += 0.55 * np.sin(2 * np.pi * (38 * x + 60 * (1 - np.exp(-x * 22)) / 22)) * np.exp(-x * 5.5)  # 808 kick
+            ts = t0 + 2 * beat
+            j0 = int(ts * sr)
+            if j0 < n:
+                j1 = min(n, j0 + int(0.25 * sr))
+                x = t[j0:j1] - ts
+                nz = np.diff(rng.randn(j1 - j0 + 1))
+                out[j0:j1] += (0.20 * nz + 0.16 * np.sin(2 * np.pi * 190 * x)) * np.exp(-x * 20)   # snare / clap
+            for k in range(8):
+                ts = t0 + k * beat / 2
+                for sub in ((0, 0.5) if (k == 7 and b % 2 == 1) else (0,)):
+                    j0 = int((ts + sub * beat / 2) * sr)
+                    if j0 >= n:
+                        continue
+                    j1 = min(n, j0 + int(0.04 * sr))
+                    nz = np.diff(rng.randn(j1 - j0 + 1))
+                    out[j0:j1] += 0.06 * nz * np.exp(-np.arange(j1 - j0) / sr * 90)
+    # room reverb: a few decaying taps
+    rev = out.copy()
+    for dly, g in ((0.11, 0.30), (0.19, 0.22), (0.31, 0.16), (0.47, 0.10)):
+        d = int(dly * sr)
+        rev[d:] += g * out[:-d]
+    out = rev
+    for st in starts[1:]:
+        j0 = max(0, int((st - 0.05) * sr))
+        j1 = min(n, j0 + int(0.9 * sr))
+        x = (np.arange(j1 - j0)) / sr
+        out[j0:j1] += 0.55 * np.sin(2 * np.pi * (46 + 40 * np.exp(-x * 6)) * x) * np.exp(-x * 4)   # low impact
+    out /= max(1e-6, np.abs(out).max())
+    fi = np.minimum(1, t / 0.8)
     fo = np.minimum(1, (total - t) / 2.5)
     return out * fi * fo
 

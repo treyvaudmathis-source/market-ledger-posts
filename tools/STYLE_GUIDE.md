@@ -30,3 +30,9 @@ question: every heading is a question, hook is a question. analogy: one everyday
 myth: common belief, then the facts. three_numbers: three numbers, one per scene. timeline: step by step in order.
 before_after: contrast two states, then explain the change. character: follow one imaginary person through it.
 Facts, sources and the accuracy rules do not change with the style.
+
+## Piano drama, expressive voice, no arrows (owner request, Dec 9 2026)
+- `style.music: "piano_drama"`: original dark piano piece in C minor over a heavy trap-style beat. Not any existing theme.
+- `prosody`: {"speeds": [...], "pitch": [...], "gain": [...], "gap": 0.2} varies speed, pitch and loudness sentence by
+  sentence (questions rise), so the voice is livelier. Use a warm voice such as af_heart. Keep `speed` at 0.95 max.
+- `style.arrow: "none"` removes every arrow and triangle (round dots are used instead). Owner prefers no arrows.

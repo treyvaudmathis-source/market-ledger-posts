@@ -2,7 +2,7 @@
 """Market Ledger explainer video generator (vertical 1080x1920, voice-over, hand-drawn paper style).
 Usage: python3 -I make_explainer_video.py spec.json OUT.mp4 [--models DIR] [--preview DIR [--preview-only]]
 """
-import json, math, os, random, subprocess, sys, shutil, urllib.request, wave
+import json, math, math, os, random, subprocess, sys, shutil, urllib.request, wave
 from multiprocessing import Pool
 
 import numpy as np
@@ -1055,11 +1055,12 @@ def bg_image():
     return _BG
 
 
-def brand_tag(cv, text, x, y, a=1.0):
+def brand_tag(cv, text, x, y, a=1.0, color=None):
     f = font("serifi", 34)
     w = text_w(text, f) + 40
-    hatch_rect(cv, x, y, w, 58, GOLD, a, tint=0.5, gap=8)
-    wob_rect(cv, x, y, w, 58, GOLD, 3, 5, a)
+    color = color or GOLD
+    hatch_rect(cv, x, y, w, 58, color, a, tint=0.5, gap=8)
+    wob_rect(cv, x, y, w, 58, color, 3, 5, a)
     cv.drawString(text, x + 20, y + 40, f, paint(INK, a))
 
 
@@ -1130,8 +1131,11 @@ def draw_backdrop(cv, name, t):
     cv.restore()
 
 
-def draw_scene_frame(cv, sc, idx, t, dur_audio, frame):
+def _frame_inner(cv, sc, idx, t, dur_audio, frame):
     cv.drawImage(bg_image(), 0, 0)
+    acc = sc.get("_acc")
+    if acc is not None:
+        vivid_backdrop(cv, sc, t)
     seed = idx * 1000 + frame // 6
     kind = sc.get("type", "content")
     brand = sc.get("brand", "Market Ledger  ·  explained")
@@ -1139,13 +1143,13 @@ def draw_scene_frame(cv, sc, idx, t, dur_audio, frame):
     say = sc.get("say", "")
     if kind == "title":
         a = ease(t / 0.3)
-        brand_tag(cv, brand, MARGIN, 250, a)
+        brand_tag(cv, brand, MARGIN, 250, a, sc.get("_acc"))
         y = 340
         hook = sc.get("hook")
         t_title = 0.0
         if hook:
             hs = 50
-            hh_ = draw_rich(cv, hook, MARGIN, y, hs, CW, INK, 1.0, lh=1.22, reveal=clamp((t - 0.15) / 1.7))
+            hh_ = draw_rich(cv, hook, MARGIN, y, hs, CW, INK, 1.0, lh=1.22, reveal=clamp((t - 0.15) / 1.7), accent=acc or CRIMSON)
             y += hh_ + 50
             cue = sc.get("title_cue", "")
             frac = say.lower().index(cue.lower()) / max(1, len(say)) if cue and cue.lower() in say.lower() else 0.45
@@ -1153,7 +1157,7 @@ def draw_scene_frame(cv, sc, idx, t, dur_audio, frame):
         ta = ease((t - t_title) / 0.3)
         size = sc.get("size", 112 if hook else 124)
         hh = rich_height(sc["h"], size, CW, 1.12)
-        draw_rich(cv, sc["h"], MARGIN, y + (1 - ta) * 30, size, CW, INK, ta, lh=1.12, reveal=clamp((t - t_title) / 0.5))
+        draw_rich(cv, sc["h"], MARGIN, y + (1 - ta) * 30, size, CW, INK, ta, lh=1.12, reveal=clamp((t - t_title) / 0.5), accent=acc or CRIMSON)
         ysub = y + hh + 20
         if sc.get("sub"):
             draw_text(cv, sc["sub"], MARGIN, ysub + 40, "sans", 40, GRAY, ease((t - t_title - 0.3) / 0.3))
@@ -1174,7 +1178,7 @@ def draw_scene_frame(cv, sc, idx, t, dur_audio, frame):
             top = ysub + 40
             sz = min(sc.get("art_size", 500), 1500 - top)
             art_start = (max(t_title, 2.6) if hook else 2.6) + 0.1 if bdn else (t_title if hook else 0) + 0.1
-            draw_sketch(cv, art, W / 2, top, sz, clamp((t - art_start) / 1.1), seed, t, sc.get("art_color"))
+            draw_sketch(cv, art, W / 2, top, sz, clamp((t - art_start) / 1.1), seed, t, sc.get("art_color") or acc)
         else:
             q = ease((t - 0.6) / 1.8)
             pts = [(MARGIN, 1330), (270, 1290), (410, 1310), (560, 1210), (700, 1230), (850, 1110), (990, 1040)]
@@ -1190,7 +1194,7 @@ def draw_scene_frame(cv, sc, idx, t, dur_audio, frame):
             cv.drawPath(path, paint(CRIMSON, 1.0, 9))
     else:
         a = ease(t / 0.45)
-        brand_tag(cv, brand, MARGIN, 250, a * 0.9)
+        brand_tag(cv, brand, MARGIN, 250, a * 0.9, sc.get("_acc"))
         hs = sc.get("hsize", 88 if art else 96)
         elist = plan_scene(sc, dur_audio)
         used = sum(ELS[e["type"]][0](e) + e.get("gap", 36) for e, _ in elist)
@@ -1200,17 +1204,17 @@ def draw_scene_frame(cv, sc, idx, t, dur_audio, frame):
         big = bool(art) and kind != "outro" and free >= 330
         if big:
             sz = int(min(480, free - 90))
-            elist.append(({"type": "sketch", "name": art, "size": sz, "gap": 20, "color": sc.get("art_color")}, LEAD + 0.8))
+            elist.append(({"type": "sketch", "name": art, "size": sz, "gap": 20, "color": sc.get("art_color") or acc}, LEAD + 0.8))
         hw = CW if (big or not art or kind == "outro") else CW - 250
         hh = draw_rich(cv, sc["h"], MARGIN, 340 + (1 - a) * 24, hs, hw, INK, a, lh=1.14,
-                       reveal=clamp(t / 0.7)) if sc.get("h") else 0
+                       reveal=clamp(t / 0.7), accent=acc or CRIMSON) if sc.get("h") else 0
         y = 340 + (hh or 0) + 70
         if art and not big:
             if kind == "outro":
-                draw_sketch(cv, art, W / 2, y - 20, 380, clamp((t - 0.2) / 2.2), seed, t, sc.get("art_color"))
+                draw_sketch(cv, art, W / 2, y - 20, 380, clamp((t - 0.2) / 2.2), seed, t, sc.get("art_color") or acc)
                 y += 380
             else:
-                draw_sketch(cv, art, W - MARGIN - 112, 300, 224, clamp((t - 0.15) / 1.9), seed, t, sc.get("art_color"))
+                draw_sketch(cv, art, W - MARGIN - 112, 300, 224, clamp((t - 0.15) / 1.9), seed, t, sc.get("art_color") or acc)
                 y = max(y, 560)
         used = sum(ELS[e["type"]][0](e) + e.get("gap", 36) for e, _ in elist)
         free = max(0, 1500 - (y + used))
@@ -1232,6 +1236,65 @@ def draw_scene_frame(cv, sc, idx, t, dur_audio, frame):
     note = sc.get("note")
     if note:
         draw_text(cv, note, MARGIN, 1485, "sans", 24, GRAY, ease(t / 0.8))
+
+
+# ---------- vivid style: colour themes, confetti, zoom, wipe, progress bar ----------
+ACCENTS = [(24, 128, 130), (232, 93, 76), (123, 82, 196), (206, 124, 8), (24, 150, 80), (214, 60, 110), (40, 110, 220)]
+
+
+def vivid_backdrop(cv, sc, t):
+    acc = sc["_acc"]
+    nxt = ACCENTS[(sc.get("_i", 0) + 3) % len(ACCENTS)]
+    # tinted paper wash, strongest at the top
+    shader = skia.GradientShader.MakeLinear([(0, 0), (0, H)],
+        [skia.ColorSetARGB(60, *acc), skia.ColorSetARGB(10, *acc), skia.ColorSetARGB(46, *nxt)], [0, 0.55, 1])
+    cv.drawRect(skia.Rect.MakeWH(W, H), skia.Paint(Shader=shader))
+    # big soft colour blobs that breathe
+    k = 1 + 0.05 * math.sin(t * 1.3)
+    cv.drawCircle(W - 40, 210, 330 * k, paint(acc, 0.13))
+    cv.drawCircle(60, 1640, 380 * (2 - k), paint(nxt, 0.14))
+    # confetti drifting upward
+    cols = [acc, nxt, ACCENTS[(sc.get("_i", 0) + 5) % len(ACCENTS)], GOLD]
+    for n in range(30):
+        r1 = (n * 7919 % 1000) / 1000.0
+        r2 = (n * 104729 % 1000) / 1000.0
+        sp = 40 + 70 * r2
+        y = H + 40 - ((t * sp + r1 * (H + 80)) % (H + 80))
+        x = 40 + r1 * (W - 80) + 26 * math.sin(t * 0.9 + n)
+        sz = 6 + 10 * r2
+        c = cols[n % 4]
+        if n % 3 == 0:
+            cv.drawRect(skia.Rect.MakeXYWH(x, y, sz, sz), paint(c, 0.38))
+        else:
+            cv.drawCircle(x, y, sz * 0.6, paint(c, 0.38))
+
+
+def draw_scene_frame(cv, sc, idx, t, dur_audio, frame):
+    if sc.get("_acc") is None:
+        return _frame_inner(cv, sc, idx, t, dur_audio, frame)
+    dur = sc.get("_dur", dur_audio + 2)
+    z = 1 + 0.04 * clamp(t / max(dur, 1))
+    cv.save()
+    cv.translate(W / 2, H / 2 - 120)
+    cv.scale(z, z)
+    cv.translate(-W / 2, -(H / 2 - 120))
+    _frame_inner(cv, sc, idx, t, dur_audio, frame)
+    cv.restore()
+    acc = sc["_acc"]
+    # colour wipe on scene change
+    if idx > 0 and t < 0.5:
+        q = ease(t / 0.5)
+        cv.drawRect(skia.Rect.MakeXYWH(-360 + q * (W + 720), 0, 360, H), paint(acc, 0.5 * (1 - q)))
+    # segmented progress bar
+    n = sc.get("_n", 1)
+    gap = 10
+    seg = (W - 2 * MARGIN - gap * (n - 1)) / n
+    for k in range(n):
+        x = MARGIN + k * (seg + gap)
+        cv.drawRoundRect(skia.Rect.MakeXYWH(x, 1560, seg, 12), 6, 6, paint(GRAY, 0.25))
+        f = 1.0 if k < idx else (clamp(t / max(dur, 1)) if k == idx else 0.0)
+        if f > 0:
+            cv.drawRoundRect(skia.Rect.MakeXYWH(x, 1560, seg * f, 12), 6, 6, paint(ACCENTS[k % len(ACCENTS)], 0.95))
 
 
 def render_scene(args):
@@ -1295,6 +1358,105 @@ def write_scene_audio(i, dur_audio, sr, dur, wd):
     sf.write(os.path.join(wd, f"s{i}.wav"), out, sr)
 
 
+# ---------- background music (synthesised, no external files) ----------
+def make_music(total, sr, starts, seed=7):
+    rng = np.random.RandomState(seed)
+    n = int(total * sr)
+    t = np.arange(n) / sr
+    bpm = 100.0
+    beat = 60.0 / bpm
+    bar = 4 * beat
+    # C - G - Am - F, hopeful pop loop: (bass, chord tones)
+    prog = [(65.41, [261.63, 329.63, 392.00, 523.25]),
+            (98.00 / 1.0, [246.94, 293.66, 392.00, 493.88]),
+            (110.00 / 2, [220.00, 261.63, 329.63, 440.00]),
+            (87.31 / 1.0 / 1.0, [220.00, 261.63, 349.23, 440.00])]
+    out = np.zeros(n)
+    nb = int(total / bar) + 2
+    for b in range(nb):
+        bass, chord = prog[b % 4]
+        t0 = b * bar
+        i0, i1 = int(t0 * sr), min(n, int((t0 + bar + 0.25) * sr))
+        if i0 >= n:
+            break
+        tt = t[i0:i1] - t0
+        env = np.minimum(1, tt / 0.25) * np.exp(-np.maximum(0, tt - bar) * 8)
+        pad = sum(np.sin(2 * np.pi * f * tt) + 0.35 * np.sin(4 * np.pi * f * tt + 0.7) + 0.18 * np.sin(2 * np.pi * f * 1.004 * tt) for f in chord[:3])
+        out[i0:i1] += 0.045 * pad * env * (0.85 + 0.15 * np.sin(2 * np.pi * 0.3 * tt))
+        out[i0:i1] += 0.20 * np.sin(2 * np.pi * bass * 2 * tt) * env
+        # arpeggio, eighth notes
+        pat = [0, 1, 2, 3, 2, 1, 2, 3]
+        for k in range(8):
+            ts = t0 + k * beat / 2
+            j0 = int(ts * sr)
+            if j0 >= n:
+                break
+            j1 = min(n, j0 + int(0.5 * sr))
+            x = t[j0:j1] - ts
+            f = chord[pat[k]] * (2 if k % 4 == 3 else 1)
+            pl = (np.sin(2 * np.pi * f * x) + 0.4 * np.sin(4 * np.pi * f * x)) * np.exp(-x * 7.5)
+            out[j0:j1] += 0.11 * pl * (1.0 if k % 2 == 0 else 0.7)
+        # kick on beats 1 and 3, hat on offbeats
+        for k in (0, 2):
+            ts = t0 + k * beat
+            j0 = int(ts * sr)
+            if j0 >= n:
+                break
+            j1 = min(n, j0 + int(0.22 * sr))
+            x = t[j0:j1] - ts
+            out[j0:j1] += 0.34 * np.sin(2 * np.pi * (45 * x + 75 * (1 - np.exp(-x * 30)) / 30)) * np.exp(-x * 16)
+        for k in range(8):
+            if k % 2 == 1:
+                ts = t0 + k * beat / 2
+                j0 = int(ts * sr)
+                if j0 >= n:
+                    break
+                j1 = min(n, j0 + int(0.05 * sr))
+                nz = np.diff(rng.randn(j1 - j0 + 1))
+                out[j0:j1] += 0.07 * nz * np.exp(-np.arange(j1 - j0) / sr * 70)
+    # simple echo for sparkle
+    d = int(0.3 * sr)
+    echo = out.copy()
+    echo[d:] += 0.28 * out[:-d]
+    out = echo
+    # whooshes at scene changes
+    for st in starts[1:]:
+        j0 = max(0, int((st - 0.15) * sr))
+        j1 = min(n, j0 + int(0.5 * sr))
+        L = j1 - j0
+        if L < 100:
+            continue
+        x = np.linspace(0, 1, L)
+        nz = rng.randn(L)
+        k = 12
+        nz = np.convolve(nz, np.ones(k) / k, mode="same")
+        out[j0:j1] += 0.5 * nz * np.sin(np.pi * x) ** 2
+    out /= max(1e-6, np.abs(out).max())
+    fi = np.minimum(1, t / 1.2)
+    fo = np.minimum(1, (total - t) / 2.5)
+    return out * fi * fo
+
+
+def mix_music(voice, sr, starts, level=0.32, duck=0.6):
+    music = make_music(len(voice) / sr, sr, starts)
+    env = np.abs(voice)
+    k = int(0.18 * sr)
+    c = np.cumsum(np.insert(env, 0, 0))
+    sm = (c[k:] - c[:-k]) / k
+    sm = np.pad(sm, (k // 2, len(env) - len(sm) - k // 2))[:len(env)]
+    sm = np.clip(sm / 0.10, 0, 1)
+    k2 = int(0.35 * sr)
+    c2 = np.cumsum(np.insert(sm, 0, 0))
+    sm2 = (c2[k2:] - c2[:-k2]) / k2
+    sm2 = np.pad(sm2, (k2 // 2, len(sm) - len(sm2) - k2 // 2))[:len(sm)]
+    gain = level * (1 - duck * np.clip(sm2 * 1.6, 0, 1))
+    mixed = voice + music[:len(voice)] * gain
+    pk = np.abs(mixed).max()
+    if pk > 0.97:
+        mixed *= 0.97 / pk
+    return mixed
+
+
 def main():
     a = sys.argv[1:]
     spec_path, out = a[0], a[1]
@@ -1309,6 +1471,11 @@ def main():
     da, sr = synth(spec, wd, models)
     durs = [LEAD + d + TAIL for d in da]
     total = sum(durs)
+    if spec.get("vivid"):
+        for i, sc in enumerate(spec["scenes"]):
+            a_ = sc.get("accent")
+            sc["_acc"] = col(a_) if a_ else ACCENTS[i % len(ACCENTS)]
+            sc["_i"], sc["_n"], sc["_dur"] = i, len(spec["scenes"]), durs[i]
     print(f"voice-over {sum(da):.1f}s, video {total:.1f}s, scenes: " + ", ".join(f"{d:.1f}" for d in durs))
     if total > 80:
         print(f"WARNING: video is {total:.0f}s, target is 60-75s - shorten the script")
@@ -1332,6 +1499,15 @@ def main():
         for i in range(len(durs)):
             f.write(f"file '{os.path.join(wd, f's{i}.wav')}'\n")
     subprocess.check_call(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", os.path.join(wd, "wl.txt"),
+                           "-c:a", "pcm_s16le", os.path.join(wd, "voice.wav")])
+    if spec.get("music"):
+        import soundfile as sf
+        vx, vsr = sf.read(os.path.join(wd, "voice.wav"))
+        if vx.ndim > 1:
+            vx = vx.mean(axis=1)
+        starts = list(np.cumsum([0] + durs[:-1]))
+        sf.write(os.path.join(wd, "voice.wav"), mix_music(vx.astype(np.float64), vsr, starts), vsr)
+    subprocess.check_call(["ffmpeg", "-y", "-v", "error", "-i", os.path.join(wd, "voice.wav"),
                            "-c:a", "aac", "-b:a", "192k", os.path.join(wd, "audio.m4a")])
     subprocess.check_call(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", os.path.join(wd, "list.txt"),
                            "-i", os.path.join(wd, "audio.m4a"), "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "copy",

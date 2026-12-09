@@ -1,0 +1,7 @@
+On Dec 8, 2026, the US government sold $39 billion of 10-year notes in one auction, at a 4.977% yield. In November the rate was 5.020%.
+A note is an IOU: you lend money, get interest, and are repaid in ten years.
+Investors bid the rate they will accept. The lowest rates win first, and all winners get the same final rate (simplified).
+Bids were about $103 billion for $39 billion of notes: $2.64 of bids for every $1 sold, vs a recent average near $2.60.
+Sources: investingLive and TheStreet (Dec 8, 2026 auction results), Helious (Dec 8, 2026), bid total computed as 39 x 2.64.
+Educational content, not financial advice.
+#treasuries #bonds #bondmarket #investing #finance #markets #explained #marketledger

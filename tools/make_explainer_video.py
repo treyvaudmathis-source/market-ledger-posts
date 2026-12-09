@@ -913,6 +913,33 @@ def bd_exchange(b, c, p):
     cyl(b, 91, 90, 5.5, 2, 20, 4, c)
 
 
+def bd_treasury(b, c, p):
+    """a government treasury: flat-roofed columned building with a flag, a bond certificate sign and coin stacks"""
+    b.windows = []
+    b.anim = [("cloud", 27)]
+    b.line(0, 97, 100, 97)
+    # roof block and entablature
+    b.rect(16, 40, 68, 6)
+    b.fill_rect(16.5, 40.5, 67, 5, c)
+    b.rect(20, 46, 60, 4)
+    # six columns
+    for k in range(6):
+        b.rect(23 + k * 10.4, 50, 4, 38)
+    # steps
+    b.rect(18, 88, 64, 4)
+    b.rect(14, 92, 72, 5)
+    # dollar sign on the front band
+    b.arc(50, 43, 2.2, 1.8, 90, 330)
+    b.arc(50, 43, 2.2, 1.8, -90, 150)
+    # flagpole and flag
+    b.line(50, 40, 50, 22)
+    b.fill_poly([(50, 22), (62, 25), (50, 29)], c)
+    b.poly([(50, 22), (62, 25), (50, 29)], True)
+    # coin stacks
+    cyl(b, 7, 90, 5.5, 2, 14, 3, c)
+    cyl(b, 93, 90, 5.5, 2, 20, 4, c)
+
+
 def bd_night(b, c, p):
     """a stock exchange open at night: columned building with a big clock, crescent moon and stars"""
     b.windows = []
@@ -956,7 +983,7 @@ ILL = {
     "scale": (ill_scale, GOLD), "chart": (ill_chart, GOLD), "chart_down": (ill_chart_down, CRIMSON),
     "barrel": (ill_barrel, TEAL), "jar": (ill_jar, GOLD), "cart": (ill_cart, TEAL), "ballot": (ill_ballot, TEAL),
     "envelope": (ill_envelope, GOLD), "clock": (ill_clock, TEAL), "calendar": (ill_calendar, CRIMSON),
-    "globe": (ill_globe, TEAL), "bill": (ill_bill, GREEN), "skyline": (ill_skyline, GRAY), "bd_port": (bd_port, GRAY), "bd_oil": (bd_oil, GRAY), "bd_suburb": (bd_suburb, GRAY), "bd_factory": (bd_factory, GRAY), "bd_farm": (bd_farm, GRAY), "bd_vault": (bd_vault, GRAY), "bd_exchange": (bd_exchange, GRAY), "bd_night": (bd_night, GRAY),
+    "globe": (ill_globe, TEAL), "bill": (ill_bill, GREEN), "skyline": (ill_skyline, GRAY), "bd_port": (bd_port, GRAY), "bd_oil": (bd_oil, GRAY), "bd_suburb": (bd_suburb, GRAY), "bd_factory": (bd_factory, GRAY), "bd_farm": (bd_farm, GRAY), "bd_vault": (bd_vault, GRAY), "bd_exchange": (bd_exchange, GRAY), "bd_night": (bd_night, GRAY), "bd_treasury": (bd_treasury, GRAY),
 }
 
 

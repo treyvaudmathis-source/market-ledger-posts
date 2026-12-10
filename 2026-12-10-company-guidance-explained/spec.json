@@ -1,0 +1,191 @@
+{
+ "story": "Adobe fiscal Q4 2026 results (Dec 9 2026): sales $6.87B and adjusted EPS $6.38 beat estimates, but fiscal 2027 sales guidance of $27.9-28.1B missed the roughly $29B expected and shares fell more than 5% after hours; what company guidance is",
+ "category": "earnings",
+ "voice": "am_liam",
+ "speed": 0.86,
+ "scenes": [
+  {
+   "type": "title",
+   "hook": "Adobe beat forecasts, yet its shares [[fell more than 5%.]]",
+   "title_cue": "In the next minute",
+   "h": "Company guidance, [[explained.]]",
+   "sub": "Adobe results release · Dec 9, 2026",
+   "art": "chart_down",
+   "backdrop": "software",
+   "note": "Educational content. Not financial advice.",
+   "say": "Adobe beat expectations, yet its shares fell more than five percent that evening. In the next minute, you'll learn what company guidance is."
+  },
+  {
+   "type": "content",
+   "h": "First, the [[good news.]]",
+   "art": "bill",
+   "note": "Quarter to Nov 27, 2026 · Adobe release · Estimates via StockAnalysis",
+   "elements": [
+    {
+     "type": "compare",
+     "left": {
+      "title": "EXPECTED",
+      "value": 6.83,
+      "decimals": 2,
+      "prefix": "$",
+      "suffix": "B",
+      "sub": "sales",
+      "color": "gray"
+     },
+     "right": {
+      "title": "ACTUAL",
+      "value": 6.87,
+      "decimals": 2,
+      "prefix": "$",
+      "suffix": "B",
+      "sub": "sales",
+      "color": "green"
+     }
+    },
+    {
+     "type": "callout",
+     "text": "Analysts study companies and estimate their results.",
+     "size": 46
+    }
+   ],
+   "say": "On December ninth, Adobe, a software company, reported its last three months. Sales were six point eight seven billion dollars. Analysts, who study companies, expected six point eight three."
+  },
+  {
+   "type": "content",
+   "h": "Then came the [[forecast.]]",
+   "art": "calendar",
+   "note": "Sales for fiscal 2027 · Adobe release · Estimates via StockAnalysis",
+   "elements": [
+    {
+     "type": "bars",
+     "height": 500,
+     "items": [
+      {
+       "label": "Analysts\nexpected",
+       "value": 29,
+       "display": "≈$29B",
+       "color": "gray"
+      },
+      {
+       "label": "Adobe's\nguidance",
+       "value": 28,
+       "display": "≈$28B",
+       "color": "crimson"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Guidance: a company's own forecast.",
+     "size": 46
+    }
+   ],
+   "say": "But companies often say what they expect next. That forecast is called guidance. For the year ahead, Adobe expects about twenty-eight billion dollars in sales. Analysts expected about twenty-nine."
+  },
+  {
+   "type": "content",
+   "h": "Why it [[matters.]]",
+   "art": "jar",
+   "note": "Simplified: many things move share prices",
+   "elements": [
+    {
+     "type": "tags",
+     "items": [
+      {
+       "text": "Yesterday",
+       "color": "gray"
+      },
+      {
+       "text": "Tomorrow",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "A share is a small piece of a company. Its price looks ahead.",
+     "size": 48
+    }
+   ],
+   "say": "Imagine buying a lemonade stand. You pay mostly for the cups it will sell tomorrow. A share is a small piece of a company, so its price looks ahead."
+  },
+  {
+   "type": "content",
+   "h": "Slower [[growth]] ahead.",
+   "art": "chart",
+   "note": "Next year: middle of the range, includes an extra week · Our math from Adobe data",
+   "elements": [
+    {
+     "type": "bars",
+     "height": 520,
+     "items": [
+      {
+       "label": "Sales growth\nyear just ended",
+       "value": 12,
+       "display": "12%",
+       "color": "teal"
+      },
+      {
+       "label": "Guidance for\nnext year",
+       "value": 5.1,
+       "display": "≈5%",
+       "color": "crimson"
+      }
+     ]
+    }
+   ],
+   "say": "Adobe's sales grew twelve percent last year. Its guidance points to about five percent for the new year."
+  },
+  {
+   "type": "content",
+   "h": "A mixed [[message.]]",
+   "art": "clock",
+   "note": "Adjusted profit per share · After-hours move on Dec 9; prices can change",
+   "elements": [
+    {
+     "type": "compare",
+     "left": {
+      "title": "EXPECTED",
+      "value": 27.6,
+      "decimals": 2,
+      "prefix": "$",
+      "sub": "profit per share",
+      "color": "gray"
+     },
+     "right": {
+      "title": "GUIDANCE",
+      "value": 28.1,
+      "decimals": 2,
+      "prefix": "$",
+      "sub": "middle of range",
+      "color": "green"
+     }
+    },
+    {
+     "type": "callout",
+     "text": "Shares fell after the close. Reports point to the weak sales outlook.",
+     "size": 46
+    }
+   ],
+   "say": "Its profit forecast was a bit better than expected. But news reports point to the weak sales outlook. After the market closed, shares dropped."
+  },
+  {
+   "type": "outro",
+   "h": "The [[takeaway.]]",
+   "art": "scale",
+   "note": "Educational content. Not financial advice.",
+   "elements": [
+    {
+     "type": "steps",
+     "items": [
+      "Results: where it has been",
+      "Guidance: where it expects to go",
+      "Both can move the share price"
+     ],
+     "size": 46
+    }
+   ],
+   "say": "Results show where a company has been. Guidance shows where it expects to go. Follow Market Ledger for one explainer a day."
+  }
+ ]
+}

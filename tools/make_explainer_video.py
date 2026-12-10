@@ -978,12 +978,46 @@ def bd_night(b, c, p):
             b.rect(x + 0.5, y, 3, 3)
 
 
+def bd_software(b, c, p):
+    """a software design studio: big screen with a curve being drawn, desk, lamp and mug"""
+    b.windows = []
+    b.anim = [("cloud", 20)]
+    b.line(0, 97, 100, 97)
+    # monitor, stand
+    b.rect(20, 30, 60, 40)
+    b.rect(23, 33, 54, 34)
+    b.line(46, 70, 44, 79)
+    b.line(54, 70, 56, 79)
+    b.line(40, 79, 60, 79)
+    # toolbar and design shapes on the screen
+    for y in (38, 45, 52, 59):
+        b.rect(26, y, 4, 4)
+    b.circle(43, 48, 8)
+    b.fill_ellipse(43, 48, 7.4, 7.4, c)
+    b.rect(58, 52, 13, 10)
+    b.poly([(34, 63), (40, 58), (46, 62), (52, 44), (60, 40), (70, 38)], False)
+    for (x, y) in ((34, 63), (52, 44), (70, 38)):
+        b.rect(x - 1.2, y - 1.2, 2.4, 2.4)
+    # desk
+    b.rect(5, 80, 90, 4)
+    b.fill_rect(5.5, 80.5, 89, 3, c)
+    b.line(7, 84, 7, 97)
+    b.line(89, 84, 89, 97)
+    # mug
+    b.rect(84, 70, 7, 10)
+    b.arc(91, 75, 3, 3, -90, 90)
+    # lamp
+    b.line(9, 80, 9, 62)
+    b.line(9, 62, 15, 52)
+    b.poly([(12, 49), (19, 55), (11, 57)], True)
+
+
 ILL = {
     "bank": (ill_bank, GOLD), "coins": (ill_coins, GOLD), "house": (ill_house, GOLD), "thermometer": (ill_thermo, CRIMSON),
     "scale": (ill_scale, GOLD), "chart": (ill_chart, GOLD), "chart_down": (ill_chart_down, CRIMSON),
     "barrel": (ill_barrel, TEAL), "jar": (ill_jar, GOLD), "cart": (ill_cart, TEAL), "ballot": (ill_ballot, TEAL),
     "envelope": (ill_envelope, GOLD), "clock": (ill_clock, TEAL), "calendar": (ill_calendar, CRIMSON),
-    "globe": (ill_globe, TEAL), "bill": (ill_bill, GREEN), "skyline": (ill_skyline, GRAY), "bd_port": (bd_port, GRAY), "bd_oil": (bd_oil, GRAY), "bd_suburb": (bd_suburb, GRAY), "bd_factory": (bd_factory, GRAY), "bd_farm": (bd_farm, GRAY), "bd_vault": (bd_vault, GRAY), "bd_exchange": (bd_exchange, GRAY), "bd_night": (bd_night, GRAY), "bd_treasury": (bd_treasury, GRAY),
+    "globe": (ill_globe, TEAL), "bill": (ill_bill, GREEN), "skyline": (ill_skyline, GRAY), "bd_port": (bd_port, GRAY), "bd_oil": (bd_oil, GRAY), "bd_suburb": (bd_suburb, GRAY), "bd_factory": (bd_factory, GRAY), "bd_farm": (bd_farm, GRAY), "bd_vault": (bd_vault, GRAY), "bd_exchange": (bd_exchange, GRAY), "bd_night": (bd_night, GRAY), "bd_treasury": (bd_treasury, GRAY), "bd_software": (bd_software, GRAY),
 }
 
 

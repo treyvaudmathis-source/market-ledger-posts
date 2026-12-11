@@ -1,0 +1,7 @@
+On Dec 10, 2026, the S&P 500 fell 2.9%. Wall Street's emergency brake never moved.
+That brake is called a circuit breaker: it pauses US stock trading when the S&P 500 falls too far below the previous close.
+The levels are 7% and 13% (15-minute pause, only before 3:25 p.m. New York time) and 20% (closed for the day).
+It was used four times in March 2020. It does not fix a falling market, it buys time.
+Sources: NYSE and Nasdaq circuit breaker FAQs, SEC and investor.gov, S&P 500 closes of Dec 9 and 10, 2026 (FMP market data, AP).
+Educational content, not financial advice.
+#stockmarket #sp500 #circuitbreaker #investing #finance #markets #explained #marketledger

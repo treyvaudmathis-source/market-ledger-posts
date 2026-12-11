@@ -1,0 +1,172 @@
+{
+ "voice": "am_liam",
+ "speed": 0.86,
+ "story": "Market-wide circuit breakers, tied to Dec 10 2026: S&P 500 fell 2.91% (7,258.07 to 7,046.57), well short of the 7% Level 1 halt; levels 7/13/20%, 15-minute pauses, four halts in March 2020; Level 1 for Dec 11 about 6,553",
+ "category": "institutions and market mechanics",
+ "scenes": [
+  {
+   "type": "title",
+   "hook": "On December 10, stocks fell almost 3%. Wall Street's [[emergency brake]] never moved.",
+   "title_cue": "In the next minute",
+   "h": "Circuit breakers, [[explained.]]",
+   "sub": "NYSE and SEC rules \u00b7 Dec 10, 2026 close",
+   "art": "chart_down",
+   "backdrop": "breaker",
+   "note": "Educational content. Not financial advice.",
+   "say": "On December tenth, stocks fell almost three percent. Wall Street's emergency brake never moved. In the next minute, you'll learn what a circuit breaker is."
+  },
+  {
+   "type": "content",
+   "h": "An automatic [[pause.]]",
+   "art": "house",
+   "note": "First rules adopted in 1988. Source: SEC filing",
+   "elements": [
+    {
+     "type": "callout",
+     "text": "A circuit breaker stops the whole stock market for a while when prices fall too fast."
+    },
+    {
+     "type": "tags",
+     "items": [
+      {
+       "text": "1987: crash",
+       "color": "crimson"
+      },
+      {
+       "text": "1988: rules",
+       "color": "teal"
+      }
+     ]
+    }
+   ],
+   "say": "Think of a fuse box. It cuts the power when something goes wrong. Here, it pauses stock trading when prices fall too fast. The idea followed the nineteen eighty seven crash."
+  },
+  {
+   "type": "content",
+   "h": "Three [[trip wires.]]",
+   "art": "thermometer",
+   "note": "Fall in the S&P 500 from the previous close. Source: NYSE, investor.gov",
+   "elements": [
+    {
+     "type": "bars",
+     "height": 500,
+     "max": 20,
+     "items": [
+      {
+       "label": "Level 1",
+       "value": 7,
+       "display": "-7%",
+       "color": "gold"
+      },
+      {
+       "label": "Level 2",
+       "value": 13,
+       "display": "-13%",
+       "color": "crimson"
+      },
+      {
+       "label": "Level 3",
+       "value": 20,
+       "display": "-20%",
+       "color": "ink"
+      }
+     ]
+    }
+   ],
+   "say": "It watches the S and P five hundred, a list of big American companies. It trips when that list's value falls seven, thirteen, or twenty percent from the last close."
+  },
+  {
+   "type": "content",
+   "h": "What actually [[stops?]]",
+   "art": "clock",
+   "note": "Levels 1 and 2: once a day each, no halt from 3:25 p.m. New York time",
+   "elements": [
+    {
+     "type": "steps",
+     "items": [
+      "-7%: 15-minute pause",
+      "-13%: 15-minute pause",
+      "-20%: closed for the day"
+     ]
+    }
+   ],
+   "say": "At seven or thirteen, trading stops for fifteen minutes, unless it is already three twenty five in New York, or later. At twenty, the market closes for the day."
+  },
+  {
+   "type": "content",
+   "h": "Not even [[close.]]",
+   "art": "scale",
+   "note": "S&P 500: 7,258.07 to 7,046.57. Reports point to inflation, rate and AI worries",
+   "elements": [
+    {
+     "type": "compare",
+     "left": {
+      "title": "Dec 10 close",
+      "value": 2.9,
+      "decimals": 1,
+      "prefix": "-",
+      "suffix": "%",
+      "color": "crimson"
+     },
+     "right": {
+      "title": "First brake",
+      "value": 7,
+      "decimals": 0,
+      "prefix": "-",
+      "suffix": "%",
+      "color": "gold"
+     },
+     "mid": "vs"
+    }
+   ],
+   "say": "On December tenth, the fall was two point nine percent. Painful, but less than halfway to the first brake."
+  },
+  {
+   "type": "content",
+   "h": "It does [[get used.]]",
+   "art": "calendar",
+   "note": "All four were Level 1 (7%) halts. Source: SEC filing",
+   "elements": [
+    {
+     "type": "tags",
+     "items": [
+      {
+       "text": "March 9",
+       "color": "crimson"
+      },
+      {
+       "text": "March 12",
+       "color": "crimson"
+      },
+      {
+       "text": "March 16",
+       "color": "crimson"
+      },
+      {
+       "text": "March 18",
+       "color": "crimson"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Four first-level pauses in under two weeks."
+    }
+   ],
+   "say": "The brake does get used. In March twenty twenty, it paused the market four times."
+  },
+  {
+   "type": "outro",
+   "h": "The [[takeaway.]]",
+   "art": "bank",
+   "note": "Educational content. Not financial advice.",
+   "elements": [
+    {
+     "type": "callout",
+     "text": "A circuit breaker does not fix a falling market. It buys time to think."
+    }
+   ],
+   "say": "A circuit breaker cannot fix a falling market. It only buys time to think. Follow Market Ledger for one explainer a day."
+  }
+ ]
+}

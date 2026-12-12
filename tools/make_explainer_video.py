@@ -1047,12 +1047,48 @@ def bd_breaker(b, c, p):
     b.poly([(60, 76), (55, 76), (55, 58), (51, 58)], False)
 
 
+def bd_press(b, c, p):
+    """a printing press turning out new share certificates, with a growing stack beside it"""
+    b.windows = []
+    b.anim = [("cloud", 14)]
+    b.line(0, 85, 100, 85)
+    # press body and legs
+    b.rect(8, 52, 42, 30)
+    b.fill_rect(9, 53, 40, 9, c)
+    b.line(8, 62, 50, 62)
+    b.line(13, 82, 13, 85)
+    b.line(45, 82, 45, 85)
+    # two rollers
+    for x in (19, 37):
+        b.circle(x, 44, 8)
+        b.circle(x, 44, 2.4)
+    # indicator lamps
+    for k, x in enumerate((15, 22, 29)):
+        b.rect(x, 68, 4, 4)
+        b.windows.append((x, 68, 4, 4))
+    b.circle(42, 72, 4)
+    b.line(42, 72, 45, 69)
+    # printed sheets leaving the press
+    for x, y in ((53, 56), (60, 42), (70, 30)):
+        b.rect(x, y, 18, 12)
+        b.rect(x + 2, y + 2, 14, 8)
+        b.circle(x + 9, y + 6, 2.4)
+        b.fill_rect(x + 2.5, y + 2.5, 13, 7, c)
+    b.poly([(50, 74), (57, 74), (62, 80)], False)
+    # stack of certificates
+    for k in range(5):
+        y = 80 - k * 5
+        b.rect(72 + (k % 2), y, 24, 5)
+        b.line(76 + (k % 2), y + 2.5, 88 + (k % 2), y + 2.5)
+    b.fill_rect(73, 61, 22, 4, c)
+
+
 ILL = {
     "bank": (ill_bank, GOLD), "coins": (ill_coins, GOLD), "house": (ill_house, GOLD), "thermometer": (ill_thermo, CRIMSON),
     "scale": (ill_scale, GOLD), "chart": (ill_chart, GOLD), "chart_down": (ill_chart_down, CRIMSON),
     "barrel": (ill_barrel, TEAL), "jar": (ill_jar, GOLD), "cart": (ill_cart, TEAL), "ballot": (ill_ballot, TEAL),
     "envelope": (ill_envelope, GOLD), "clock": (ill_clock, TEAL), "calendar": (ill_calendar, CRIMSON),
-    "globe": (ill_globe, TEAL), "bill": (ill_bill, GREEN), "skyline": (ill_skyline, GRAY), "bd_port": (bd_port, GRAY), "bd_oil": (bd_oil, GRAY), "bd_suburb": (bd_suburb, GRAY), "bd_factory": (bd_factory, GRAY), "bd_farm": (bd_farm, GRAY), "bd_vault": (bd_vault, GRAY), "bd_exchange": (bd_exchange, GRAY), "bd_night": (bd_night, GRAY), "bd_treasury": (bd_treasury, GRAY), "bd_software": (bd_software, GRAY), "bd_breaker": (bd_breaker, GRAY),
+    "globe": (ill_globe, TEAL), "bill": (ill_bill, GREEN), "skyline": (ill_skyline, GRAY), "bd_port": (bd_port, GRAY), "bd_oil": (bd_oil, GRAY), "bd_suburb": (bd_suburb, GRAY), "bd_factory": (bd_factory, GRAY), "bd_farm": (bd_farm, GRAY), "bd_vault": (bd_vault, GRAY), "bd_exchange": (bd_exchange, GRAY), "bd_night": (bd_night, GRAY), "bd_treasury": (bd_treasury, GRAY), "bd_software": (bd_software, GRAY), "bd_breaker": (bd_breaker, GRAY), "bd_press": (bd_press, GRAY),
 }
 
 

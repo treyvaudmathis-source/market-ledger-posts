@@ -1,0 +1,174 @@
+{
+ "voice": "am_liam",
+ "speed": 0.85,
+ "story": "Brent crude fell 6% on Dec 11 2026 to $84.77 (lowest since August, -7.5% on the week) after a US House vote on the Iran war and a new Israeli prime minister raised de-escalation hopes, with rising US stockpiles also weighing; what an oil risk (fear) premium is",
+ "category": "commodities and energy markets",
+ "scenes": [
+  {
+   "type": "title",
+   "hook": "Oil fell [[six percent in a day,]] as some fear faded.",
+   "title_cue": "In the next minute",
+   "h": "Oil's [[fear premium,]] explained.",
+   "sub": "Brent crude · Reuters, EIA · Dec 11, 2026",
+   "art": "barrel",
+   "backdrop": "oil",
+   "note": "Educational content. Not financial advice.",
+   "say": "On December eleventh, oil fell six percent as some fear faded. In the next minute, you'll learn what oil's fear premium is."
+  },
+  {
+   "type": "content",
+   "h": "What is a [[fear premium?]]",
+   "art": "cart",
+   "elements": [
+    {
+     "type": "callout",
+     "text": "Risk premium: extra money paid because something could go wrong."
+    },
+    {
+     "type": "tags",
+     "items": [
+      {
+       "text": "oil price",
+       "color": "teal"
+      },
+      {
+       "text": "+ fear extra",
+       "color": "crimson"
+      }
+     ]
+    }
+   ],
+   "note": "Simplified",
+   "say": "Before a storm, people pay more for water. Oil traders do this too. When supply might get cut, they pay extra: the fear premium."
+  },
+  {
+   "type": "content",
+   "h": "Why the [[fear?]]",
+   "art": "globe",
+   "elements": [
+    {
+     "type": "dots",
+     "n": 10,
+     "cols": 5,
+     "hl": 2,
+     "label": "Through Hormuz: about 2 in 10 barrels (2024)"
+    }
+   ],
+   "note": "Source: US Energy Information Administration · 2024 data, before the war",
+   "say": "In twenty twenty-four, about a fifth of the world's oil use went through one narrow sea route by Iran, the Strait of Hormuz. War puts it at risk."
+  },
+  {
+   "type": "content",
+   "h": "Then hopes of [[calm]]",
+   "art": "chart_down",
+   "elements": [
+    {
+     "type": "line",
+     "points": [
+      91.63,
+      89.89,
+      90.75,
+      89.7,
+      90.18,
+      84.77
+     ],
+     "labels": [
+      "Dec 4",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11"
+     ],
+     "title": "Brent oil, $ per barrel",
+     "color": "crimson",
+     "min": 82,
+     "max": 94,
+     "height": 500
+    },
+    {
+     "type": "callout",
+     "text": "Dec 11: $84.77, the lowest close since August."
+    }
+   ],
+   "note": "Daily settlements · Sources: Reuters, FMP · axis starts at $82",
+   "say": "Then came hopes of calm: a US House vote to limit the war, and a new leader in Israel. Brent, a key oil price, fell to about eighty-five dollars a barrel."
+  },
+  {
+   "type": "content",
+   "h": "One [[giant tanker]]",
+   "art": "coins",
+   "elements": [
+    {
+     "type": "compare",
+     "left": {
+      "title": "Thu, Dec 10",
+      "value": 180.4,
+      "decimals": 1,
+      "prefix": "$",
+      "suffix": "M",
+      "sub": "cargo value",
+      "color": "ink"
+     },
+     "right": {
+      "title": "Fri, Dec 11",
+      "value": 169.5,
+      "decimals": 1,
+      "prefix": "$",
+      "suffix": "M",
+      "sub": "cargo value",
+      "color": "crimson"
+     },
+     "mid": ""
+    },
+    {
+     "type": "callout",
+     "text": "About $11 million less in one day."
+    }
+   ],
+   "note": "Illustrative: 2 million barrels valued at the Brent price",
+   "say": "A giant tanker carries about two million barrels. That load lost about eleven million dollars in value in one day."
+  },
+  {
+   "type": "content",
+   "h": "Fear can [[come back]]",
+   "art": "scale",
+   "elements": [
+    {
+     "type": "callout",
+     "text": "“Markets are pricing in the possibility of peace, not peace itself.” (an analyst, via Reuters)"
+    },
+    {
+     "type": "tags",
+     "items": [
+      {
+       "text": "US stockpiles",
+       "color": "teal"
+      },
+      {
+       "text": "Economy worry",
+       "color": "gold"
+      }
+     ]
+    }
+   ],
+   "note": "Also cited: rising US oil stockpiles and worries about the US economy",
+   "say": "But hope is not peace, so fear can return. Reports also point to bigger US oil stockpiles and economy worries."
+  },
+  {
+   "type": "outro",
+   "h": "Barrels or [[fear?]]",
+   "art": "thermometer",
+   "elements": [
+    {
+     "type": "text",
+     "text": "Oil prices react to what happens, and to what might happen.",
+     "size": 50,
+     "align": "center"
+    }
+   ],
+   "note": "Educational content. Not financial advice.",
+   "say": "So when oil moves on news, ask: did the barrels change, or the fear? Follow Market Ledger for one explainer a day."
+  }
+ ]
+}

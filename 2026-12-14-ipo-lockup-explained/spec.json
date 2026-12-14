@@ -1,0 +1,141 @@
+{
+ "voice": "am_liam",
+ "speed": 0.85,
+ "story": "Anthropic (ANT) lock-up release on Dec 15 2026: up to 303 million shares (174M Class A, 129M Class N) become eligible for sale 27 days after the Nov 18 prospectus; what an IPO lock-up is",
+ "category": "company or IPO story",
+ "scenes": [
+  {
+   "type": "title",
+   "hook": "Up to [[303 million]] locked Anthropic shares are set to open up.",
+   "title_cue": "In the next minute",
+   "h": "IPO lock-ups, [[explained.]]",
+   "sub": "Anthropic IPO prospectus, SEC \u00b7 Nov 18, 2026",
+   "art": "coins",
+   "backdrop": "lockup",
+   "note": "Educational content. Not financial advice.",
+   "say": "On December fifteenth, up to three hundred three million locked Anthropic shares are set to open up. In the next minute, you'll learn what an I P O lock-up is, in simple words."
+  },
+  {
+   "type": "content",
+   "h": "First, the [[IPO]]",
+   "art": "bank",
+   "elements": [
+    {
+     "type": "bignum",
+     "value": 83,
+     "prefix": "$",
+     "label": "IPO price per share, Nov 2026",
+     "color": "teal",
+     "size": 170
+    },
+    {
+     "type": "callout",
+     "text": "IPO: a company's first sale of shares to the public."
+    }
+   ],
+   "note": "About 1.1 billion shares sold, including an extra option. SEC filing; Quartz.",
+   "say": "An I P O is a company's first sale of shares to the public. Anthropic's I P O was about one point one billion shares, at eighty-three dollars each."
+  },
+  {
+   "type": "content",
+   "h": "What is a [[lock-up?]]",
+   "art": "clock",
+   "elements": [
+    {
+     "type": "steps",
+     "items": [
+      "Insiders and early investors own shares",
+      "They agree to wait before selling",
+      "The wait ends in steps"
+     ]
+    }
+   ],
+   "note": "Simplified: some holders could sell a part earlier.",
+   "say": "But staff, founders and early investors own far more. Most agreed to a lock-up: a promise to wait before selling. Think of a locked gate. It helps stop a flood of sellers."
+  },
+  {
+   "type": "content",
+   "h": "The gate opens a [[bit]]",
+   "art": "jar",
+   "elements": [
+    {
+     "type": "bars",
+     "height": 600,
+     "items": [
+      {
+       "label": "Shares sold\nin the IPO",
+       "value": 1127,
+       "display": "1.1 billion",
+       "color": "teal"
+      },
+      {
+       "label": "Can be sold\nfrom Dec 15",
+       "value": 303,
+       "display": "303 million",
+       "color": "crimson"
+      }
+     ]
+    }
+   ],
+   "note": "Up to 303 million. Source: Anthropic prospectus, Nov 18, 2026.",
+   "say": "On December fifteenth, the gate opens a bit. Up to three hundred three million shares can be sold. That is over a quarter of the I P O's size."
+  },
+  {
+   "type": "content",
+   "h": "Why people [[watch]]",
+   "art": "scale",
+   "elements": [
+    {
+     "type": "bars",
+     "height": 470,
+     "items": [
+      {
+       "label": "IPO price\nNov 2026",
+       "value": 83,
+       "display": "$83",
+       "color": "gray"
+      },
+      {
+       "label": "Close\nDec 11",
+       "value": 121.64,
+       "display": "$121.64",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Allowed to sell does not mean they will."
+    }
+   ],
+   "note": "Close: Alpha Vantage market data; FinanceFeeds, Dec 11, 2026.",
+   "say": "The stock closed December eleventh about forty-seven percent above eighty-three dollars. More shares for sale can push a price down if buyers do not keep up. But allowed to sell does not mean they will."
+  },
+  {
+   "type": "outro",
+   "h": "Check the [[calendar]]",
+   "art": "calendar",
+   "elements": [
+    {
+     "type": "tags",
+     "items": [
+      {
+       "text": "Dec 15, 2026",
+       "color": "crimson"
+      },
+      {
+       "text": "Jan 5, 2027",
+       "color": "teal"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Ask: how many shares open up, and when?"
+    }
+   ],
+   "note": "Jan 5: up to 303 million more, with further steps later. Not financial advice.",
+   "say": "The next step is January fifth. After any I P O, ask: how many shares open up, and when? Follow Market Ledger for one explainer a day."
+  }
+ ]
+}

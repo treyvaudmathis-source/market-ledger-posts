@@ -1,0 +1,150 @@
+{
+ "voice": "am_liam",
+ "speed": 0.86,
+ "story": "S&P 500 closed Dec 14 2026 at 6,984.58 (-1.15% on the day, from 7,066.17), 10.67% below its Oct 6 record close of 7,818.93; what pullback, correction and bear market mean (5/10/20% rule of thumb); bear-market line about 6,255",
+ "category": "stock market moves and indices (concept)",
+ "scenes": [
+  {
+   "type": "title",
+   "hook": "The S&P 500 is now [[10.7% below]] its record.",
+   "title_cue": "In the next minute",
+   "h": "A market [[correction,]] explained.",
+   "sub": "S&P 500 closes \u00b7 Oct 6 and Dec 14, 2026 (FMP data)",
+   "art": "globe",
+   "backdrop": "city",
+   "note": "Educational content. Not financial advice.",
+   "say": "The S and P five hundred is now ten point seven percent below its record. In the next minute, you'll learn what a market correction is."
+  },
+  {
+   "type": "content",
+   "h": "A slide down a [[hill.]]",
+   "art": "chart_down",
+   "note": "Simplified picture",
+   "elements": [
+    {
+     "type": "callout",
+     "text": "The record high is the top of the hill. Each fall from the top gets a name."
+    }
+   ],
+   "say": "Picture a hill. The record high is the top. When prices slide down, investors name the slide by how far it goes."
+  },
+  {
+   "type": "content",
+   "h": "Three [[names.]]",
+   "art": "thermometer",
+   "note": "Wall Street rule of thumb, not an official rule",
+   "elements": [
+    {
+     "type": "bars",
+     "height": 520,
+     "max": 20,
+     "items": [
+      {
+       "label": "Pullback",
+       "value": 5,
+       "display": "-5%",
+       "color": "gold"
+      },
+      {
+       "label": "Correction",
+       "value": 10,
+       "display": "-10%",
+       "color": "crimson"
+      },
+      {
+       "label": "Bear\nmarket",
+       "value": 20,
+       "display": "-20%",
+       "color": "ink"
+      }
+     ]
+    }
+   ],
+   "say": "Five percent down is often a pullback. Ten percent is a correction. Twenty percent is a bear market. These are Wall Street habits, not official rules."
+  },
+  {
+   "type": "content",
+   "h": "From record to [[today.]]",
+   "art": "calendar",
+   "note": "Rounded closes: 7,818.93 and 6,984.58. Source: FMP market data, Dec 15, 2026",
+   "elements": [
+    {
+     "type": "compare",
+     "left": {
+      "title": "Oct 6 record",
+      "value": 7819,
+      "decimals": 0,
+      "color": "green"
+     },
+     "right": {
+      "title": "Dec 14 close",
+      "value": 6985,
+      "decimals": 0,
+      "color": "crimson"
+     },
+     "mid": "vs"
+    }
+   ],
+   "say": "On October sixth, the index closed at a record, about seven thousand eight hundred nineteen. On December fourteenth, it closed near six thousand nine hundred eighty five."
+  },
+  {
+   "type": "content",
+   "h": "One more [[bad day.]]",
+   "art": "bank",
+   "note": "Dec 14, 2026. Sources: FMP, Pomegra, HeyGoTrade. Reports, not proof",
+   "elements": [
+    {
+     "type": "bignum",
+     "value": 1.2,
+     "prefix": "-",
+     "suffix": "%",
+     "decimals": 1,
+     "label": "S&P 500 on Dec 14",
+     "color": "crimson"
+    }
+   ],
+   "say": "That day alone, it fell one point two percent. Reports point to higher interest rate worries, with bank and chip stocks leading."
+  },
+  {
+   "type": "content",
+   "h": "Where it [[stands.]]",
+   "art": "scale",
+   "note": "Fall from the Oct 6 record close. Bear line: 7,818.93 x 0.8 = 6,255",
+   "elements": [
+    {
+     "type": "bars",
+     "height": 520,
+     "max": 20,
+     "items": [
+      {
+       "label": "Dec 14",
+       "value": 10.7,
+       "display": "-10.7%",
+       "color": "crimson"
+      },
+      {
+       "label": "Bear\nmarket",
+       "value": 20,
+       "display": "-20%",
+       "color": "ink"
+      }
+     ]
+    }
+   ],
+   "say": "So the index is in correction territory. A bear market would start near six thousand two hundred fifty five, about seven hundred thirty points lower."
+  },
+  {
+   "type": "outro",
+   "h": "The [[takeaway.]]",
+   "art": "jar",
+   "note": "Educational content. Not financial advice.",
+   "elements": [
+    {
+     "type": "callout",
+     "text": "A correction is a label, not a forecast. It shows how far prices fell."
+    }
+   ],
+   "say": "A correction is a label, not a forecast. It shows how far prices fell, not where they go next. Follow Market Ledger for one explainer a day."
+  }
+ ]
+}

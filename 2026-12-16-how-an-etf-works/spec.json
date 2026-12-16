@@ -1,0 +1,33 @@
+{
+ "voice": "am_liam",
+ "speed": 0.84,
+ "story": "US ETFs took in a record $1.99 trillion of net inflows in the first 11 months of 2026 (ETFGI, via Markets Media Dec 11 2026), above the full-year 2025 record of $1.50 trillion; VettaFi says flows topped $2 trillion by Dec 10; what an ETF is and how it works",
+ "category": "ETFs and funds",
+ "scenes": [
+  {"type":"title","hook":"Investors put almost [[two trillion dollars]] into US E T Fs this year, a record.","title_cue":"In the next minute","h":"How an ETF [[works,]] explained.","sub":"ETFGI via Markets Media · Dec 11, 2026","art":"chart","backdrop":"vault","note":"Educational content. Not financial advice.",
+   "say":"Investors put almost two trillion dollars into American E T Fs this year, a record. In the next minute, you'll learn what an E T F is, in simple words."},
+  {"type":"content","h":"One share, a [[basket.]]","art":"jar",
+   "elements":[{"type":"text","text":"An ETF is a basket of many investments","size":48,"align":"center"},
+    {"type":"tags","items":[{"text":"Stock A","color":"teal"},{"text":"Stock B","color":"gold"},{"text":"Stock C","color":"green"},{"text":"and more","color":"gray"}],"cue":"You buy"}],
+   "note":"ETF: exchange-traded fund. Simplified illustration.",
+   "say":"An E T F is a basket. Inside are many investments, like hundreds of stocks. You buy one small slice of the whole basket, instead of picking each stock yourself."},
+  {"type":"content","h":"It trades like a [[stock.]]","art":"clock",
+   "elements":[{"type":"steps","items":["A fund company builds the basket","Its shares list on an exchange","You buy or sell while it is open"],"size":44,"cue":"A fund"}],
+   "note":"Simplified. How shares are created and redeemed is not shown.",
+   "say":"A fund company builds the basket. Its shares are listed on a stock exchange. So you can buy or sell a slice any time the market is open, just like one stock."},
+  {"type":"content","h":"A record [[year.]]","art":"coins",
+   "elements":[{"type":"text","text":"Money flowing into US ETFs","size":46,"align":"center"},
+    {"type":"bars","items":[{"label":"All of 2025\n(old record)","value":1.5,"display":"$1.50 trillion","color":"gray"},{"label":"Jan to Nov\n2026","value":1.99,"display":"$1.99 trillion","color":"green"}],"height":520,"cue":"The old"}],
+   "note":"Net inflows. Source: ETFGI via Markets Media, Dec 11, 2026.",
+   "say":"This year, nearly two trillion dollars flowed into American E T Fs in just eleven months. The old full year record, set last year, was one point five trillion."},
+  {"type":"content","h":"Stocks and [[bonds.]]","art":"scale",
+   "elements":[{"type":"compare","left":{"title":"Stock ETFs","value":909,"prefix":"$","suffix":" bn","sub":"Jan to Nov 2026","color":"teal"},"right":{"title":"Bond ETFs","value":360,"prefix":"$","suffix":" bn","sub":"Jan to Nov 2026","color":"gold"},"mid":"vs"},
+    {"type":"callout","text":"A bond is a loan to a government or a company.","size":44}],
+   "note":"Net inflows, rounded. Source: ETFGI via Markets Media, Dec 11, 2026.",
+   "say":"Most of the money went into baskets of stocks, about nine hundred nine billion dollars. Baskets of bonds took in about three hundred sixty billion. A bond is a loan to a government or a company."},
+  {"type":"outro","h":"A basket can still [[fall.]]","art":"chart_down",
+   "elements":[{"type":"callout","text":"One share spreads your money around. It does not remove the risk of loss."}],
+   "note":"Educational content. Not financial advice.",
+   "say":"An E T F is a basket you can trade like a stock. One share spreads your money around, but the basket can still fall in price. Follow Market Ledger for one explainer a day."}
+ ]
+}

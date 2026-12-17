@@ -1,0 +1,134 @@
+{
+ "voice": "am_liam",
+ "speed": 0.86,
+ "story": "Gold fell more than 2% on Dec 16 2026 (spot low $3,619; Feb futures $3,738.1 to $3,638.8, -2.66%) as the dollar neared a 21-month high and Treasury yields rose on Fed hike bets; why a non-yielding metal reacts to yields and the dollar",
+ "category": "commodities and energy markets (gold)",
+ "scenes": [
+  {
+   "type": "title",
+   "hook": "Gold fell more than [[two percent]] in a single day.",
+   "title_cue": "In the next minute",
+   "h": "Why gold [[drops]] when rates rise, explained.",
+   "sub": "Mining.com.au, FMP market data \u00b7 Dec 16, 2026",
+   "art": "coins",
+   "backdrop": "gold",
+   "note": "Educational content. Not financial advice.",
+   "say": "Gold fell more than two percent in a single day. In the next minute, you'll learn why gold reacts to interest rates and the dollar, in simple words."
+  },
+  {
+   "type": "content",
+   "h": "Gold pays you [[nothing.]]",
+   "art": "bank",
+   "elements": [
+    {
+     "type": "compare",
+     "left": {
+      "title": "Bond at 5%",
+      "value": 50,
+      "prefix": "$",
+      "suffix": "",
+      "sub": "a year, on $1,000",
+      "color": "green"
+     },
+     "right": {
+      "title": "Gold",
+      "value": 0,
+      "prefix": "$",
+      "suffix": "",
+      "sub": "a year, on $1,000",
+      "color": "gray"
+     },
+     "mid": "vs"
+    },
+    {
+     "type": "callout",
+     "text": "A bond is a loan that pays interest.",
+     "size": 44
+    }
+   ],
+   "note": "Illustrative. A 5% rate is an example, not a quote.",
+   "say": "Gold is a metal. Hold it, and it pays you nothing. A bond is a loan that pays interest. If a bond pays five percent, that is fifty dollars a year on one thousand dollars. Gold pays zero."
+  },
+  {
+   "type": "content",
+   "h": "Higher rates, [[less shine.]]",
+   "art": "scale",
+   "elements": [
+    {
+     "type": "steps",
+     "items": [
+      "Interest rates and yields rise",
+      "Bonds pay more",
+      "Gold looks less attractive"
+     ],
+     "size": 44,
+     "cue": "When interest"
+    }
+   ],
+   "note": "Simplified. Source: Mining.com.au, Dec 16, 2026.",
+   "say": "When interest rates and bond yields rise, bonds pay more. Gold looks less attractive next to them. On December sixteenth, Treasury yields rose, and reports pointed to bets on more rate hikes."
+  },
+  {
+   "type": "content",
+   "h": "The [[dollar]] matters too.",
+   "art": "globe",
+   "elements": [
+    {
+     "type": "text",
+     "text": "Gold is priced in US dollars",
+     "size": 48,
+     "align": "center"
+    },
+    {
+     "type": "callout",
+     "text": "A stronger dollar makes gold cost more for buyers using other currencies.",
+     "size": 42
+    }
+   ],
+   "note": "The dollar neared a 21-month high on Dec 16. Source: Mining.com.au.",
+   "say": "Gold is priced in dollars. When the dollar gets stronger, gold costs more for buyers using other currencies, so they may hold back. That day, the dollar neared a twenty one month high."
+  },
+  {
+   "type": "content",
+   "h": "The [[drop.]]",
+   "art": "chart_down",
+   "elements": [
+    {
+     "type": "compare",
+     "left": {
+      "title": "Dec 15 close",
+      "value": 3738,
+      "prefix": "$",
+      "suffix": "",
+      "sub": "gold futures",
+      "color": "gray"
+     },
+     "right": {
+      "title": "Dec 16 close",
+      "value": 3639,
+      "prefix": "$",
+      "suffix": "",
+      "sub": "down 2.7%",
+      "color": "crimson"
+     },
+     "mid": "to"
+    }
+   ],
+   "note": "Feb gold futures, per ounce. Source: FMP market data. Spot low $3,619 (Mining.com.au).",
+   "say": "Gold futures closed at three thousand seven hundred thirty eight dollars an ounce on December fifteenth. The next day, they closed at three thousand six hundred thirty nine. That is down two point seven percent."
+  },
+  {
+   "type": "outro",
+   "h": "Gold waits, bonds [[pay.]]",
+   "art": "jar",
+   "elements": [
+    {
+     "type": "callout",
+     "text": "Prices can turn fast. Analysts point to rates and the dollar, not certainty."
+    }
+   ],
+   "note": "Educational content. Not financial advice.",
+   "say": "Gold pays no interest, so when rates and the dollar climb, it can lose appeal. Analysts point to these as reasons for the drop, but markets can turn fast. Follow Market Ledger for one explainer a day."
+  }
+ ]
+}

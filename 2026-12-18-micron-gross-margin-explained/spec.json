@@ -1,0 +1,142 @@
+{
+ "story": "Micron fiscal Q1 2027 results (quarter ended Dec 3 2026, reported Dec 17 2026): revenue $63.61B vs $13.64B a year earlier (+366%), non-GAAP gross margin 87.0% vs 56.8%; what gross margin is",
+ "category": "earnings",
+ "voice": "am_liam",
+ "speed": 0.88,
+ "scenes": [
+  {
+   "type": "title",
+   "hook": "Micron's sales jumped about [[366%]] in one year.",
+   "title_cue": "In the next minute",
+   "h": "Gross margin, [[explained.]]",
+   "sub": "Micron results release \u00b7 Dec 17, 2026",
+   "art": "chart",
+   "backdrop": "factory",
+   "note": "Educational content. Not financial advice.",
+   "say": "Micron's sales jumped about three hundred sixty-six percent in one year. In the next minute, you'll learn what gross margin is, in simple words."
+  },
+  {
+   "type": "content",
+   "h": "Micron makes [[memory chips.]]",
+   "art": "jar",
+   "note": "Quarters ended Dec 3, 2026 and Nov 27, 2025 \u00b7 Micron release (SEC)",
+   "elements": [
+    {
+     "type": "compare",
+     "left": {
+      "title": "A YEAR EARLIER",
+      "value": 13.6,
+      "decimals": 1,
+      "prefix": "$",
+      "suffix": "B",
+      "sub": "sales",
+      "color": "gray"
+     },
+     "right": {
+      "title": "LATEST QUARTER",
+      "value": 63.6,
+      "decimals": 1,
+      "prefix": "$",
+      "suffix": "B",
+      "sub": "sales",
+      "color": "green"
+     }
+    }
+   ],
+   "say": "Micron makes memory chips, which store data in phones and servers. In the three months to December third, it sold sixty-three point six billion dollars of them. A year earlier, it sold thirteen point six."
+  },
+  {
+   "type": "content",
+   "h": "Sales are not [[profit.]]",
+   "art": "coins",
+   "note": "Simplified definition",
+   "elements": [
+    {
+     "type": "callout",
+     "text": "Gross profit = sales minus the cost of making the product.",
+     "size": 48
+    }
+   ],
+   "say": "But sales are just money coming in. Making chips costs money too. What is left after those costs is called gross profit."
+  },
+  {
+   "type": "content",
+   "h": "Each [[$100]] of sales.",
+   "art": "scale",
+   "note": "Non-GAAP gross margin \u00b7 Micron release (SEC), Dec 17, 2026",
+   "elements": [
+    {
+     "type": "bars",
+     "height": 560,
+     "max": 100,
+     "items": [
+      {
+       "label": "A year\nearlier",
+       "value": 56.8,
+       "display": "$57",
+       "color": "gray"
+      },
+      {
+       "label": "Latest\nquarter",
+       "value": 87.0,
+       "display": "$87",
+       "color": "green"
+      }
+     ]
+    }
+   ],
+   "say": "Gross margin shows how much of each hundred dollars is left. A year earlier, Micron kept about fifty-seven dollars. Now it keeps about eighty-seven."
+  },
+  {
+   "type": "content",
+   "h": "Why so [[high?]]",
+   "art": "globe",
+   "note": "Simplified \u00b7 Micron cites AI-driven demand",
+   "elements": [
+    {
+     "type": "callout",
+     "text": "When many buyers want the same chips, makers can often charge more.",
+     "size": 48
+    }
+   ],
+   "say": "Why? Micron points to demand from artificial intelligence. When many buyers want the same chips, makers can often charge more."
+  },
+  {
+   "type": "content",
+   "h": "A forecast, not a [[promise.]]",
+   "art": "calendar",
+   "note": "Give or take $1.5B \u00b7 Quarter ending early 2027 \u00b7 Micron release (SEC)",
+   "elements": [
+    {
+     "type": "bignum",
+     "value": 68.0,
+     "prefix": "$",
+     "suffix": "B",
+     "decimals": 1,
+     "label": "Micron's own sales forecast for next quarter",
+     "color": "teal",
+     "size": 150
+    }
+   ],
+   "say": "Micron's own forecast for next quarter is about sixty-eight billion dollars in sales, give or take one point five. A forecast is not a promise."
+  },
+  {
+   "type": "outro",
+   "h": "The [[takeaway.]]",
+   "art": "cart",
+   "note": "Educational content. Not financial advice.",
+   "elements": [
+    {
+     "type": "steps",
+     "items": [
+      "Sales: money coming in",
+      "Gross margin: share kept after making costs",
+      "Look at both numbers"
+     ],
+     "size": 46
+    }
+   ],
+   "say": "Sales show how much money comes in. Gross margin shows how much stays after making the product. Follow Market Ledger for one explainer a day."
+  }
+ ]
+}

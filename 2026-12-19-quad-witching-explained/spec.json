@@ -1,0 +1,126 @@
+{
+ "story": "Quad witching Dec 18 2026: Citigroup estimated a record ~$7.6 trillion of options notional expiring (Bloomberg Law Dec 17, TheStreet, GlobalEye24); S&P 500 rose 1.46% from 7,196.60 to 7,301.33 on the day; what options expiry and quad witching are",
+ "category": "institutions and market mechanics",
+ "voice": "am_liam",
+ "speed": 0.88,
+ "scenes": [
+  {
+   "type": "title",
+   "hook": "A record [[$7.6 trillion]] of options were set to expire on one Friday.",
+   "title_cue": "In the next minute",
+   "h": "Quad witching, [[explained.]]",
+   "sub": "Citigroup estimate via Bloomberg Law \u00b7 Dec 17, 2026",
+   "art": "calendar",
+   "backdrop": "city",
+   "note": "Educational content. Not financial advice.",
+   "say": "According to Citigroup, a record seven point six trillion dollars of options were set to expire on one Friday. In the next minute, you'll learn what options expiry is, in simple words."
+  },
+  {
+   "type": "content",
+   "h": "What is an [[option?]]",
+   "art": "envelope",
+   "note": "Simplified definition",
+   "elements": [
+    {
+     "type": "callout",
+     "text": "An option is like a coupon for a stock. It works only until its end date.",
+     "size": 48
+    }
+   ],
+   "say": "An option is a contract. It lets you buy or sell a stock at a set price, but only until a set date. Think of a coupon with an end date."
+  },
+  {
+   "type": "content",
+   "h": "Four kinds end [[together.]]",
+   "art": "clock",
+   "note": "Third Friday of March, June, Sept and Dec \u00b7 Saxo, Dec 2026",
+   "elements": [
+    {
+     "type": "tags",
+     "items": [
+      {
+       "text": "Stock options",
+       "color": "teal"
+      },
+      {
+       "text": "Index options",
+       "color": "gold"
+      },
+      {
+       "text": "Index futures",
+       "color": "crimson"
+      },
+      {
+       "text": "Stock futures",
+       "color": "green"
+      }
+     ]
+    }
+   ],
+   "say": "Four kinds of contracts end the same day, four times a year. Stock options, index options, index futures and single stock futures. A future is a deal to trade later at a price fixed today. That is quad witching."
+  },
+  {
+   "type": "content",
+   "h": "How big was [[Friday?]]",
+   "art": "bank",
+   "note": "Notional = value of shares behind contracts \u00b7 Citigroup via Bloomberg Law, TheStreet",
+   "elements": [
+    {
+     "type": "bignum",
+     "value": 7.6,
+     "prefix": "$",
+     "suffix": " trillion",
+     "decimals": 1,
+     "label": "Options expiring Dec 18, 2026 (Citigroup estimate, a record)",
+     "color": "crimson",
+     "size": 150
+    }
+   ],
+   "say": "Citigroup estimated about seven point six trillion dollars of options, a record. That counts the value of the shares behind the contracts, not their price."
+  },
+  {
+   "type": "content",
+   "h": "What happens at the [[close?]]",
+   "art": "chart",
+   "note": "S&P 500 closes \u00b7 FMP, TheStreet Pro (Dec 17 and 18, 2026)",
+   "elements": [
+    {
+     "type": "compare",
+     "left": {
+      "title": "DEC 17 CLOSE",
+      "value": 7196.6,
+      "decimals": 2,
+      "sub": "S&P 500",
+      "color": "gray"
+     },
+     "right": {
+      "title": "DEC 18 CLOSE",
+      "value": 7301.33,
+      "decimals": 2,
+      "sub": "up 1.46%",
+      "color": "green"
+     }
+    }
+   ],
+   "say": "As contracts end, traders and banks adjust. Index funds also trade at the four p.m. close. That often means heavy trading. On Friday, the S&P five hundred rose one point five percent."
+  },
+  {
+   "type": "outro",
+   "h": "Expiry day, [[explained.]]",
+   "art": "scale",
+   "note": "Educational content. Not financial advice.",
+   "elements": [
+    {
+     "type": "steps",
+     "items": [
+      "Options are contracts with end dates",
+      "Many end on the same Friday",
+      "Heavy trading, no known direction"
+     ],
+     "size": 46
+    }
+   ],
+   "say": "So quad witching is the day many contracts end together. It can bring heavy trading, but it does not tell you where prices go. Follow Market Ledger for one explainer a day."
+  }
+ ]
+}

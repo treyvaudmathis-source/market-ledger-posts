@@ -2,7 +2,7 @@
 """Market Ledger explainer video generator (vertical 1080x1920, voice-over, hand-drawn paper style).
 Usage: python3 -I make_explainer_video.py spec.json OUT.mp4 [--models DIR] [--preview DIR [--preview-only]]
 """
-import json, math, os, random, subprocess, sys, shutil, urllib.request, wave
+import json, re, math, os, random, subprocess, sys, shutil, urllib.request, wave
 from multiprocessing import Pool
 
 import numpy as np
@@ -1430,6 +1430,15 @@ def ensure_models(d):
     return os.path.join(d, "kokoro.onnx"), os.path.join(d, "voices.bin")
 
 
+def _trim_silence(x, sr, thr=0.01, keep=0.06):
+    idx = np.where(np.abs(x) > thr)[0]
+    if len(idx) == 0:
+        return x
+    a = max(0, idx[0] - int(keep * sr))
+    b = min(len(x), idx[-1] + int(keep * sr))
+    return x[a:b]
+
+
 def synth(spec, wd, models):
     from kokoro_onnx import Kokoro
     import soundfile as sf
@@ -1439,9 +1448,37 @@ def synth(spec, wd, models):
     lang = "en-gb" if voice.startswith("b") else "en-us"
     speed = spec.get("speed", 0.88)
     durs = []
+    n_sc = len(spec["scenes"])
     for i, sc in enumerate(spec["scenes"]):
-        samples, sr = k.create(sc["say"], voice=voice, speed=speed, lang=lang)
-        sf.write(os.path.join(wd, f"a{i}.wav"), samples, sr)
+        sents = [s.strip() for s in re.findall(r"[^.!?]+[.!?]+|[^.!?]+$", sc["say"]) if s.strip()]
+        parts = []
+        for j, s in enumerate(sents):
+            sp = speed
+            pause = 0.22
+            if i == 0 and j == 0:        # the hook: slower, weighty, then a beat of silence
+                sp, pause = speed * 0.95, 0.55
+            elif i == 0:                  # the promise
+                sp, pause = speed * 1.0, 0.3
+            elif s.endswith("?"):         # questions: slower, leave room to think
+                sp, pause = speed * 0.95, 0.4
+            elif i == n_sc - 1 and j == len(sents) - 1:   # call to action: warm and unhurried
+                sp, pause = speed * 0.97, 0.0
+            else:
+                sp = speed * 1.04
+            x, sr = k.create(s, voice=voice, speed=sp, lang=lang)
+            x = _trim_silence(x, sr)
+            parts.append(x)
+            if pause and j < len(sents) - 1:
+                parts.append(np.zeros(int(pause * sr), dtype=x.dtype))
+        samples = np.concatenate(parts)
+        raw = os.path.join(wd, f"raw{i}.wav")
+        sf.write(raw, samples, sr)
+        # broadcast-style polish: low rumble out, a little presence, gentle compression
+        subprocess.check_call(["ffmpeg", "-y", "-v", "error", "-i", raw, "-af",
+                               "highpass=f=70,equalizer=f=3000:t=q:w=1:g=2.5,equalizer=f=200:t=q:w=1:g=1.5,"
+                               "acompressor=threshold=-20dB:ratio=3:attack=8:release=120:makeup=1.6,alimiter=limit=0.95",
+                               os.path.join(wd, f"a{i}.wav")])
+        samples, sr = sf.read(os.path.join(wd, f"a{i}.wav"))
         durs.append(len(samples) / sr)
     return durs, sr
 

@@ -1,0 +1,151 @@
+{
+ "story": "Nike fiscal Q2 2027 results (quarter ended Nov 30 2026, reported Dec 17 2026): sales $11.0B (-11%), net income $543M vs $792M (-31%); why profit can fall faster than sales (net profit vs sales)",
+ "category": "earnings",
+ "voice": "am_liam",
+ "speed": 0.88,
+ "scenes": [
+  {
+   "type": "title",
+   "hook": "Nike's sales fell [[eleven percent,]] but its profit fell thirty-one.",
+   "title_cue": "In the next minute",
+   "h": "Sales vs [[profit,]] explained.",
+   "sub": "Nike results release \u00b7 Dec 17, 2026",
+   "art": "chart_down",
+   "backdrop": "suburb",
+   "note": "Educational content. Not financial advice.",
+   "say": "Nike's sales fell eleven percent, but its profit fell thirty-one. In the next minute, you'll learn the difference between sales and profit, in simple words."
+  },
+  {
+   "type": "content",
+   "h": "Sales are money [[coming in.]]",
+   "art": "cart",
+   "note": "Quarters ended Nov 30, 2025 and Nov 30, 2026 \u00b7 Nike releases (SEC, Dec 17)",
+   "elements": [
+    {
+     "type": "compare",
+     "left": {
+      "title": "A YEAR EARLIER",
+      "value": 12.4,
+      "decimals": 1,
+      "prefix": "$",
+      "suffix": "B",
+      "sub": "sales",
+      "color": "gray"
+     },
+     "right": {
+      "title": "LATEST QUARTER",
+      "value": 11.0,
+      "decimals": 1,
+      "prefix": "$",
+      "suffix": "B",
+      "sub": "sales, down 11%",
+      "color": "crimson"
+     }
+    }
+   ],
+   "say": "Sales are all the money customers pay a company. Nike sold eleven billion dollars of shoes and clothes in the three months to November thirtieth. A year earlier, twelve point four billion."
+  },
+  {
+   "type": "content",
+   "h": "Profit is what [[stays.]]",
+   "art": "jar",
+   "note": "Simplified definition",
+   "elements": [
+    {
+     "type": "callout",
+     "text": "Profit is sales minus all costs: making, stores, ads and taxes.",
+     "size": 48
+    }
+   ],
+   "say": "But sales are not profit. Think of a jar. Sales pour in. Bills take money out: making shoes, running stores, ads and taxes. Profit is what stays."
+  },
+  {
+   "type": "content",
+   "h": "Profit fell [[faster.]]",
+   "art": "chart",
+   "note": "Net income $792M to $543M \u00b7 Nike releases (SEC), Dec 2025 and Dec 2026",
+   "elements": [
+    {
+     "type": "bars",
+     "height": 560,
+     "max": 35,
+     "items": [
+      {
+       "label": "Sales",
+       "value": 11,
+       "display": "-11%",
+       "color": "gray"
+      },
+      {
+       "label": "Profit",
+       "value": 31,
+       "display": "-31%",
+       "color": "crimson"
+      }
+     ]
+    }
+   ],
+   "say": "Nike's profit fell from seven hundred ninety-two million dollars to five hundred forty-three million. That is thirty-one percent, almost three times as fast as sales."
+  },
+  {
+   "type": "content",
+   "h": "Each [[$100]] of sales.",
+   "art": "coins",
+   "note": "Net income divided by sales, rounded \u00b7 Nike releases (SEC)",
+   "elements": [
+    {
+     "type": "compare",
+     "left": {
+      "title": "A YEAR EARLIER",
+      "value": 6.4,
+      "decimals": 1,
+      "prefix": "$",
+      "sub": "kept as profit",
+      "color": "gray"
+     },
+     "right": {
+      "title": "LATEST QUARTER",
+      "value": 4.9,
+      "decimals": 1,
+      "prefix": "$",
+      "sub": "kept as profit",
+      "color": "crimson"
+     }
+    }
+   ],
+   "say": "Out of every hundred dollars of sales, Nike kept about six dollars forty as profit a year ago. Now it keeps about four dollars ninety."
+  },
+  {
+   "type": "content",
+   "h": "Why [[so much?]]",
+   "art": "house",
+   "note": "Simplified \u00b7 Nike cites a higher tax rate",
+   "elements": [
+    {
+     "type": "callout",
+     "text": "Many costs do not shrink when sales do. Rent and pay stay.",
+     "size": 48
+    }
+   ],
+   "say": "Why? Many costs do not shrink when sales do. A store still needs rent and staff. Nike also points to a higher tax rate. So profit can fall much faster."
+  },
+  {
+   "type": "outro",
+   "h": "The [[takeaway.]]",
+   "art": "scale",
+   "note": "Educational content. Not financial advice.",
+   "elements": [
+    {
+     "type": "steps",
+     "items": [
+      "Sales: money coming in",
+      "Profit: money that stays",
+      "Watch both numbers"
+     ],
+     "size": 46
+    }
+   ],
+   "say": "Sales show how much money comes in. Profit shows how much stays. Follow Market Ledger for one explainer a day."
+  }
+ ]
+}

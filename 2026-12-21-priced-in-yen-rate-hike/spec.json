@@ -1,0 +1,174 @@
+{
+ "voice": "am_liam",
+ "speed": 0.88,
+ "category": "currencies and forex",
+ "story": "Bank of Japan raised its policy rate from 1.25% to 1.50% (highest since 1995) on Dec 18 2026, yet the yen slipped (USD/JPY 161.52 to 161.77 after touching about 160.8); what 'priced in' means",
+ "scenes": [
+  {
+   "type": "title",
+   "hook": "Japan raised interest rates to a [[31-year high,]] and its money still fell.",
+   "title_cue": "In the next minute",
+   "h": "\"Priced in\", [[explained.]]",
+   "sub": "Bank of Japan and market data \u00b7 Dec 18, 2026",
+   "art": "bill",
+   "backdrop": "exchange",
+   "note": "Educational content. Not financial advice.",
+   "say": "Japan raised interest rates to a thirty one year high, and its money still fell. In the next minute, you'll learn what priced in means, in simple words."
+  },
+  {
+   "type": "content",
+   "h": "Higher rates often [[help]] a currency",
+   "art": "coins",
+   "elements": [
+    {
+     "type": "compare",
+     "left": {
+      "title": "Before",
+      "value": 1.25,
+      "decimals": 2,
+      "suffix": "%",
+      "color": "gray"
+     },
+     "right": {
+      "title": "Dec 18",
+      "value": 1.5,
+      "decimals": 2,
+      "suffix": "%",
+      "color": "teal"
+     },
+     "mid": "then"
+    },
+    {
+     "type": "text",
+     "text": "Japan's main interest rate, set by its central bank",
+     "size": 40,
+     "align": "center",
+     "color": "gray"
+    }
+   ],
+   "note": "Source: Bank of Japan decision, Dec 18, 2026 (announced 7-2 vote).",
+   "say": "An interest rate is what money earns for waiting. Higher rates often attract money. On December eighteenth, Japan's central bank raised its rate to one and a half percent."
+  },
+  {
+   "type": "content",
+   "h": "Yet the yen [[slipped.]]",
+   "art": "chart_down",
+   "elements": [
+    {
+     "type": "line",
+     "points": [
+      161.5,
+      160.8,
+      161.8
+     ],
+     "labels": [
+      "Dec 17 close",
+      "After news",
+      "Dec 18 close"
+     ],
+     "title": "Yen needed to buy 1 US dollar",
+     "point_labels": [
+      "161.5",
+      "160.8",
+      "161.8"
+     ],
+     "color": "crimson",
+     "min": 160.2,
+     "max": 162.3,
+     "height": 520,
+     "dots": true
+    },
+    {
+     "type": "text",
+     "text": "Line up = weaker yen",
+     "size": 42,
+     "align": "center",
+     "color": "crimson"
+    }
+   ],
+   "note": "Rounded. Simplified path. Sources: FMP, Saxo, TradingNEWS, Dec 2026.",
+   "say": "Japan's money is the yen. It jumped, then gave it all back. By the close, one dollar bought about one hundred sixty one point eight yen. More yen per dollar means a weaker yen."
+  },
+  {
+   "type": "content",
+   "h": "It was [[priced in.]]",
+   "art": "calendar",
+   "elements": [
+    {
+     "type": "callout",
+     "text": "Priced in: the price already moved before the news arrived.",
+     "size": 50
+    },
+    {
+     "type": "text",
+     "text": "Like a surprise party you already heard about.",
+     "size": 44,
+     "align": "center",
+     "color": "gray"
+    }
+   ],
+   "note": "Simplified. Other forces also move currencies. Source: Reuters, Dec 18, 2026.",
+   "say": "Why? Traders expected this hike, so many could act early. That is called priced in. Like a surprise party you already knew about."
+  },
+  {
+   "type": "content",
+   "h": "Traders wanted to know what is [[next]]",
+   "art": "clock",
+   "elements": [
+    {
+     "type": "steps",
+     "items": [
+      "The hike: expected",
+      "The next hike: no date given",
+      "Result: the yen gave up its jump"
+     ],
+     "size": 44
+    }
+   ],
+   "note": "Sources: Saxo and FXStreet on Governor Ueda's press conference, Dec 2026.",
+   "say": "Traders wanted a clue about the next hike. The bank's governor gave no date. Analysts point to that as one reason the yen turned back."
+  },
+  {
+   "type": "content",
+   "h": "And the [[gap]] is still wide",
+   "art": "scale",
+   "elements": [
+    {
+     "type": "bars",
+     "items": [
+      {
+       "label": "United States",
+       "value": 4.0,
+       "display": "4.00-4.25%",
+       "color": "teal"
+      },
+      {
+       "label": "Japan",
+       "value": 1.5,
+       "display": "1.50%",
+       "color": "crimson"
+      }
+     ],
+     "height": 520,
+     "max": 4.6
+    }
+   ],
+   "note": "Central bank policy rates, Dec 18, 2026. US bar drawn at 4.00%.",
+   "say": "And the American rate is still much higher, at four percent or more. So dollars earn more than yen."
+  },
+  {
+   "type": "outro",
+   "h": "Ask what was [[expected.]]",
+   "art": "globe",
+   "elements": [
+    {
+     "type": "callout",
+     "text": "Prices often react more to surprises than to the headline.",
+     "size": 50
+    }
+   ],
+   "note": "Educational content. Not financial advice.",
+   "say": "Prices often react to surprises, not headlines. Ask what was expected. Follow Market Ledger for one explainer a day."
+  }
+ ]
+}

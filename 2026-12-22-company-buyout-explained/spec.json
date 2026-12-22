@@ -1,0 +1,145 @@
+{
+ "voice": "am_liam",
+ "speed": 0.86,
+ "category": "company or IPO story (mergers and acquisitions)",
+ "story": "Capital One agreed on Dec 21 2026 to buy Cars.com for $17.00 cash per share (about $993 million equity value, 32.5% above the Dec 18 close of $12.83); Cars.com closed Dec 21 at $16.93, seven cents under the offer; how a takeover price works",
+ "scenes": [
+  {
+   "type": "title",
+   "hook": "Cars.com stock jumped [[32% in one day,]] then stopped just under a promised price.",
+   "title_cue": "In the next minute",
+   "h": "How a company [[buyout]] works, explained.",
+   "sub": "Cars.com and Capital One \u00b7 Dec 21, 2026",
+   "art": "bank",
+   "backdrop": "vault",
+   "note": "Educational content. Not financial advice.",
+   "say": "Cars dot com stock jumped thirty two percent in one day, then stopped just under a promised price. In the next minute, you'll learn how a company buyout works, in simple words."
+  },
+  {
+   "type": "content",
+   "h": "A bank offers to [[buy]] a company",
+   "art": "jar",
+   "elements": [
+    {
+     "type": "bignum",
+     "value": 17,
+     "prefix": "$",
+     "decimals": 0,
+     "suffix": " per share",
+     "label": "Capital One's all-cash offer for Cars.com",
+     "size": 150
+    },
+    {
+     "type": "text",
+     "text": "About $993 million in total",
+     "size": 44,
+     "align": "center",
+     "color": "gray"
+    }
+   ],
+   "note": "Source: Cars.com press release, Dec 21, 2026.",
+   "say": "On December twenty first, Capital One, a big bank, offered to buy Cars dot com, a car shopping website. The price is seventeen dollars a share, all in cash. About nine hundred ninety three million dollars."
+  },
+  {
+   "type": "content",
+   "h": "The offer includes a [[bonus]]",
+   "art": "coins",
+   "elements": [
+    {
+     "type": "bars",
+     "items": [
+      {
+       "label": "Friday\nDec 18 close",
+       "value": 12.83,
+       "display": "$12.83",
+       "color": "gray"
+      },
+      {
+       "label": "The\noffer",
+       "value": 17,
+       "display": "$17.00",
+       "color": "teal"
+      }
+     ],
+     "height": 470,
+     "max": 18
+    },
+    {
+     "type": "text",
+     "text": "That is 32.5% more",
+     "size": 46,
+     "align": "center",
+     "color": "teal"
+    }
+   ],
+   "note": "Premium = extra paid above the market price. Sources: StockAnalysis, FMP, Dec 2026.",
+   "say": "On Friday, one share cost twelve dollars and eighty three cents. The offer is thirty two and a half percent higher. That extra is called a premium, a bonus for selling."
+  },
+  {
+   "type": "content",
+   "h": "The stock stops just [[below]] it",
+   "art": "scale",
+   "elements": [
+    {
+     "type": "compare",
+     "left": {
+      "title": "Monday close",
+      "value": 16.93,
+      "decimals": 2,
+      "prefix": "$",
+      "color": "crimson"
+     },
+     "right": {
+      "title": "Offer",
+      "value": 17,
+      "decimals": 2,
+      "prefix": "$",
+      "color": "teal"
+     },
+     "mid": "vs"
+    },
+    {
+     "type": "text",
+     "text": "A gap of just 7 cents",
+     "size": 44,
+     "align": "center",
+     "color": "gray"
+    }
+   ],
+   "note": "Source: FMP market data, Dec 21, 2026. Closing price rounded to cents.",
+   "say": "On Monday, the stock closed at sixteen ninety three. Just seven cents under the offer. Why not exactly seventeen? The deal is not finished. Traders say the gap pays for the wait and the risk."
+  },
+  {
+   "type": "content",
+   "h": "What must [[happen]] next",
+   "art": "calendar",
+   "elements": [
+    {
+     "type": "steps",
+     "items": [
+      "Owners hand in over half the shares",
+      "US and Canada regulators approve",
+      "Expected finish: early 2027"
+     ],
+     "size": 44
+    }
+   ],
+   "note": "Source: Cars.com press release, Dec 21, 2026. Expected close: first quarter of 2027.",
+   "say": "What happens next? Owners must hand in over half the shares. Regulators in the United States and Canada must approve. The companies expect to finish in early twenty twenty seven."
+  },
+  {
+   "type": "outro",
+   "h": "Watch the [[gap.]]",
+   "art": "clock",
+   "elements": [
+    {
+     "type": "callout",
+     "text": "A small gap to the offer price means traders think the deal will likely close.",
+     "size": 48
+    }
+   ],
+   "note": "Educational content. Not financial advice.",
+   "say": "After a buyout offer, the stock moves close to the price. A small gap shows how sure traders feel. Follow Market Ledger for one explainer a day."
+  }
+ ]
+}

@@ -1,0 +1,150 @@
+{
+ "voice": "am_liam",
+ "speed": 0.86,
+ "category": "stock market moves and indices (concept)",
+ "story": "Dec 22 2026: PHLX Semiconductor Index fell 4.57% (chip ETFs SOXX -4.68%, SMH -4.74%) after Congress passed a bill to tighten AI chip sales to China, while the S&P 500 fell only 0.42% (7,349.16 to 7,318.07); how an index hides a big drop in one sector (weights)",
+ "scenes": [
+  {
+   "type": "title",
+   "hook": "Chip stocks fell [[4.6% in one day.]] The whole S&P 500 fell just 0.42%.",
+   "title_cue": "In the next minute",
+   "h": "How an index can hide a [[big drop]], explained.",
+   "sub": "Chip index and S&P 500 \u00b7 Dec 22, 2026",
+   "art": "chart_down",
+   "backdrop": "night",
+   "note": "Educational content. Not financial advice.",
+   "say": "Chip stocks fell four point six percent in one day. But the whole S and P five hundred fell just point four two percent. In the next minute, you'll learn how an index can hide a big drop, in simple words."
+  },
+  {
+   "type": "content",
+   "h": "An index is a [[basket]]",
+   "art": "jar",
+   "elements": [
+    {
+     "type": "callout",
+     "text": "An index is a basket of many stocks, shown as one number.",
+     "size": 50
+    },
+    {
+     "type": "text",
+     "text": "The S&P 500 holds about 500 big US companies",
+     "size": 42,
+     "align": "center",
+     "color": "gray"
+    }
+   ],
+   "note": "Simplified explanation.",
+   "say": "A stock index is a basket of many company shares, shown as one number. The S and P five hundred holds about five hundred big American companies."
+  },
+  {
+   "type": "content",
+   "h": "Bigger companies count [[more]]",
+   "art": "scale",
+   "elements": [
+    {
+     "type": "bars",
+     "items": [
+      {
+       "label": "Chip stocks\n(example)",
+       "value": 10,
+       "display": "10%",
+       "color": "crimson"
+      },
+      {
+       "label": "Everything\nelse",
+       "value": 90,
+       "display": "90%",
+       "color": "teal"
+      }
+     ],
+     "height": 520,
+     "max": 100
+    }
+   ],
+   "note": "Illustrative example, not the real weight of chip stocks.",
+   "say": "But the basket is not split equally. Bigger companies count for more. Here is a made up example. Chip stocks are ten percent of the basket."
+  },
+  {
+   "type": "content",
+   "h": "A small share means a [[small]] move",
+   "art": "coins",
+   "elements": [
+    {
+     "type": "compare",
+     "left": {
+      "title": "Chips fall",
+      "value": 4.6,
+      "decimals": 1,
+      "suffix": "%",
+      "color": "crimson"
+     },
+     "right": {
+      "title": "Basket falls",
+      "value": 0.46,
+      "decimals": 2,
+      "suffix": "%",
+      "color": "teal"
+     },
+     "mid": "so"
+    },
+    {
+     "type": "text",
+     "text": "10% \u00d7 4.6% = 0.46%, if the rest stays flat",
+     "size": 42,
+     "align": "center",
+     "color": "gray"
+    }
+   ],
+   "note": "Illustrative math with a made up 10% share. Simplified.",
+   "say": "Ten percent of four point six is point four six. So if chips fall four point six percent and the rest stays flat, the basket falls less than half of one percent."
+  },
+  {
+   "type": "content",
+   "h": "What happened on [[Dec 22]]",
+   "art": "clock",
+   "elements": [
+    {
+     "type": "compare",
+     "left": {
+      "title": "Chip stocks",
+      "value": -4.6,
+      "decimals": 1,
+      "suffix": "%",
+      "color": "crimson"
+     },
+     "right": {
+      "title": "S&P 500",
+      "value": -0.42,
+      "decimals": 2,
+      "suffix": "%",
+      "color": "crimson"
+     },
+     "mid": "vs"
+    },
+    {
+     "type": "text",
+     "text": "S&P 500: 7,349.16 to 7,318.07",
+     "size": 42,
+     "align": "center",
+     "color": "gray"
+    }
+   ],
+   "note": "Sources: CEO Economy, AP, FMP, Alpha Vantage \u00b7 Dec 22, 2026.",
+   "say": "On December twenty second, chip stocks fell about four point six percent. Reports point to a bill from Congress to tighten chip sales to China. The S and P five hundred fell only point four two percent, because most other stocks held up better."
+  },
+  {
+   "type": "outro",
+   "h": "Look inside the [[basket.]]",
+   "art": "calendar",
+   "elements": [
+    {
+     "type": "callout",
+     "text": "An index can look calm while one corner of it falls hard.",
+     "size": 50
+    }
+   ],
+   "note": "Educational content. Not financial advice.",
+   "say": "A calm index can hide a hard fall in one corner. So ask what is inside the basket. Follow Market Ledger for one explainer a day."
+  }
+ ]
+}

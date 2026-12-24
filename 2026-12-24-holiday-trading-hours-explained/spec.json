@@ -1,0 +1,153 @@
+{
+ "voice": "am_liam",
+ "speed": 0.86,
+ "category": "institutions and market mechanics",
+ "story": "Christmas Eve Dec 24 2026: NYSE and Nasdaq close early at 1 p.m. ET (normal close 4 p.m.), closed Dec 25, full session Dec 31; bond market early close recommended by SIFMA at 2 p.m.; how holiday trading hours work",
+ "scenes": [
+  {
+   "type": "title",
+   "hook": "Today, the US stock market shuts [[three hours early.]]",
+   "title_cue": "In the next minute",
+   "h": "Holiday trading [[hours,]] explained.",
+   "sub": "NYSE and Nasdaq holiday calendars \u00b7 Dec 24, 2026",
+   "art": "calendar",
+   "backdrop": "city",
+   "note": "Educational content. Not financial advice.",
+   "say": "Today, the American stock market shuts three hours early. In the next minute, you'll learn how holiday trading hours work, in simple words."
+  },
+  {
+   "type": "content",
+   "h": "Today is a [[short]] day",
+   "art": "clock",
+   "elements": [
+    {
+     "type": "bars",
+     "items": [
+      {
+       "label": "Normal\nday",
+       "value": 6.5,
+       "display": "6.5 hours",
+       "color": "gray"
+      },
+      {
+       "label": "Today\nDec 24",
+       "value": 3.5,
+       "display": "3.5 hours",
+       "color": "teal"
+      }
+     ],
+     "height": 470,
+     "max": 7
+    },
+    {
+     "type": "text",
+     "text": "Open 9:30 a.m. to 1 p.m., New York time",
+     "size": 42,
+     "align": "center",
+     "color": "gray"
+    }
+   ],
+   "note": "Normal hours 9:30 a.m. to 4 p.m. Sources: Kiplinger, FMP exchange calendar, Dec 2026.",
+   "say": "A normal day runs from nine thirty in the morning to four in the afternoon. That is six and a half hours. Today, trading stops at one. Only three and a half hours, a little over half the usual time."
+  },
+  {
+   "type": "content",
+   "h": "Tomorrow it is [[closed]]",
+   "art": "house",
+   "elements": [
+    {
+     "type": "tags",
+     "items": [
+      {
+       "text": "Dec 24: 1 p.m.",
+       "color": "teal"
+      },
+      {
+       "text": "Dec 25: closed",
+       "color": "crimson"
+      },
+      {
+       "text": "Dec 31: full day",
+       "color": "green"
+      }
+     ]
+    }
+   ],
+   "note": "Stock exchanges, New York time. Sources: Kiplinger, FourWeekMBA, FMP, Dec 2026.",
+   "say": "Tomorrow is Christmas Day, so the stock market is shut all day. New Year's Eve, December thirty first, is a normal full day for stocks."
+  },
+  {
+   "type": "content",
+   "h": "Bonds close at [[2 p.m.]]",
+   "art": "bill",
+   "elements": [
+    {
+     "type": "compare",
+     "left": {
+      "title": "Stocks close",
+      "value": 1,
+      "decimals": 0,
+      "suffix": " p.m.",
+      "color": "teal"
+     },
+     "right": {
+      "title": "Bonds close",
+      "value": 2,
+      "decimals": 0,
+      "suffix": " p.m.",
+      "color": "gold"
+     },
+     "mid": "vs"
+    },
+    {
+     "type": "text",
+     "text": "Bonds are loans that people trade",
+     "size": 42,
+     "align": "center",
+     "color": "gray"
+    }
+   ],
+   "note": "Bond close: SIFMA recommendation. Sources: Kiplinger, FourWeekMBA.",
+   "say": "Bonds are loans that people buy and sell. Their market follows hours suggested by an industry group. It suggests closing at two o'clock today, one hour after stocks."
+  },
+  {
+   "type": "content",
+   "h": "Why close [[early?]]",
+   "art": "scale",
+   "elements": [
+    {
+     "type": "callout",
+     "text": "Fewer traders at work often means fewer buyers and sellers.",
+     "size": 48
+    },
+    {
+     "type": "text",
+     "text": "Prices can jump around more easily",
+     "size": 42,
+     "align": "center",
+     "color": "gray"
+    }
+   ],
+   "note": "Simplified. Not every holiday session is quiet.",
+   "say": "Why close early? It is a long tradition on the day before a holiday. Many traders are away. With fewer buyers and sellers, trading can be quieter, and prices can jump around more easily."
+  },
+  {
+   "type": "outro",
+   "h": "Check the [[calendar.]]",
+   "art": "coins",
+   "elements": [
+    {
+     "type": "steps",
+     "items": [
+      "Today: stocks close at 1 p.m.",
+      "Tomorrow: stocks closed",
+      "Dec 31: full day for stocks"
+     ],
+     "size": 44
+    }
+   ],
+   "note": "Educational content. Not financial advice.",
+   "say": "So, stocks close at one today, are shut tomorrow, and run a full day on December thirty first. Exchanges publish their holiday calendars. Follow Market Ledger for one explainer a day."
+  }
+ ]
+}

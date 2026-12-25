@@ -1,0 +1,132 @@
+{
+ "voice": "am_liam",
+ "speed": 0.84,
+ "story": "10-year US Treasury yield rose from 4.18% (Dec 31 2025) to 5.03% (Dec 23 2026; peak 5.31% on Oct 5); why bond prices fall when yields rise, with a simplified $1,000 bond example (price about $934)",
+ "category": "bonds and yields",
+ "scenes": [
+  {
+   "type": "title",
+   "hook": "The ten year Treasury yield rose from [[4.18% to 5.03%]] this year.",
+   "title_cue": "In the next minute",
+   "h": "Why bond prices [[fall]], explained.",
+   "sub": "US Treasury yields, Dec 31, 2025 to Dec 23, 2026",
+   "art": "chart_down",
+   "backdrop": "treasury",
+   "note": "Educational content. Not financial advice.",
+   "say": "The ten year Treasury yield rose from four point one eight percent to five point oh three percent this year. In the next minute, you'll learn why bond prices fall when yields rise, in simple words."
+  },
+  {
+   "type": "content",
+   "h": "A bond is a [[loan.]]",
+   "art": "bank",
+   "note": "Simplified. Source: US Treasury basics.",
+   "elements": [
+    {
+     "type": "steps",
+     "items": [
+      "You lend the government $1,000",
+      "It pays you interest every year",
+      "You get the $1,000 back at the end"
+     ],
+     "size": 50
+    }
+   ],
+   "say": "A bond is a loan. You lend the government one thousand dollars. It pays you interest every year, and gives your money back at the end."
+  },
+  {
+   "type": "content",
+   "h": "Old bond, [[new bond.]]",
+   "art": "coins",
+   "note": "Simplified: $1,000 bonds, yearly interest. Source: US Treasury yields via FMP.",
+   "elements": [
+    {
+     "type": "compare",
+     "left": {
+      "title": "Your old bond",
+      "value": 41.8,
+      "decimals": 2,
+      "prefix": "$",
+      "suffix": "",
+      "color": "gray",
+      "sub": "per year, bought at 4.18%"
+     },
+     "right": {
+      "title": "A new bond",
+      "value": 50.3,
+      "decimals": 2,
+      "prefix": "$",
+      "suffix": "",
+      "color": "teal",
+      "sub": "per year, pays 5.03% now"
+     },
+     "mid": "vs"
+    }
+   ],
+   "say": "Say you own a bond from the end of last year. It pays forty one dollars eighty a year. Today, a brand new bond pays fifty dollars thirty."
+  },
+  {
+   "type": "content",
+   "h": "So the old one is worth [[less.]]",
+   "art": "scale",
+   "note": "Simplified: 10 years left, yearly interest. Computed example, not a market price.",
+   "elements": [
+    {
+     "type": "bignum",
+     "value": 934,
+     "prefix": "$",
+     "decimals": 0,
+     "label": "about what a buyer would pay for your old $1,000 bond",
+     "color": "crimson",
+     "size": 150
+    }
+   ],
+   "say": "Nobody pays full price for the old bond. A buyer would offer about nine hundred thirty four dollars, so their return matches the new bond. On paper, that is a loss of about six and a half percent."
+  },
+  {
+   "type": "content",
+   "h": "Why did yields [[rise?]]",
+   "art": "thermometer",
+   "note": "Sources: US Treasury via FMP; TheStreet, Dec 23, 2026; IF Insights, Nov 9, 2026.",
+   "elements": [
+    {
+     "type": "line",
+     "points": [
+      4.18,
+      5.31,
+      5.03
+     ],
+     "labels": [
+      "End 2025",
+      "Oct 5",
+      "Dec 23"
+     ],
+     "title": "10-year Treasury yield, %",
+     "color": "crimson",
+     "min": 4,
+     "max": 5.5,
+     "dots": true,
+     "point_labels": [
+      "4.18%",
+      "5.31%",
+      "5.03%"
+     ],
+     "height": 560
+    }
+   ],
+   "say": "Why did yields rise? Analysts point to stubborn inflation and rate rises from the Federal Reserve. The yield peaked at five point three one percent on October fifth, and was five point oh three on December twenty third."
+  },
+  {
+   "type": "outro",
+   "h": "Yields up, prices [[down.]]",
+   "art": "jar",
+   "note": "Educational content. Not financial advice.",
+   "elements": [
+    {
+     "type": "callout",
+     "text": "When yields rise, prices of existing bonds fall. When yields fall, they rise."
+    }
+   ],
+   "say": "When yields rise, the price of existing bonds falls. When yields fall, it rises. Follow Market Ledger for one explainer a day."
+  }
+ ]
+}

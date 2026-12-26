@@ -1,0 +1,128 @@
+{
+ "voice": "am_liam",
+ "speed": 0.84,
+ "story": "Santa Claus rally window opened Dec 24 2026: S&P 500 rose 0.71% to about 7,431 in the Christmas Eve half-day (Dec 23 close about 7,378); what the Santa Claus rally is (last 5 trading days of the year plus first 2 of the next, ending Jan 5 2027) and its history: average +1.3% and positive in 79% of years since 1950 (Batnick via CNBC), 0.7% and 15 of 20 years in FactSet's 20-year data",
+ "category": "stock market moves and indices (seasonal pattern)",
+ "scenes": [
+  {
+   "type": "title",
+   "hook": "Over one holiday week, stocks have risen in [[79% of years]] since 1950.",
+   "title_cue": "In the next minute",
+   "h": "The Santa Claus [[rally,]] explained.",
+   "sub": "S&P 500 \u00b7 Dec 24, 2026 \u00b7 Batnick via CNBC",
+   "art": "calendar",
+   "backdrop": "suburb",
+   "note": "Educational content. Not financial advice.",
+   "say": "Over one holiday week, stocks have risen in seventy nine percent of years since nineteen fifty. In the next minute, you'll learn what the Santa Claus rally is, in simple words."
+  },
+  {
+   "type": "content",
+   "h": "A [[seven day]] window.",
+   "art": "clock",
+   "note": "Window for 2026: Dec 24 to Jan 5, 2027. Markets closed Dec 25 and Jan 1.",
+   "elements": [
+    {
+     "type": "steps",
+     "items": [
+      "Last 5 trading days of the year",
+      "First 2 trading days of the new year",
+      "Seven days in total"
+     ],
+     "size": 50
+    }
+   ],
+   "say": "The Santa Claus rally is a short window. It is the last five trading days of the year, plus the first two of the next. This year, it began on Christmas Eve."
+  },
+  {
+   "type": "content",
+   "h": "Day one went [[up.]]",
+   "art": "chart",
+   "note": "S&P 500 closes. Sources: AP, Kalkine, TheStreet, Dec 24, 2026.",
+   "elements": [
+    {
+     "type": "compare",
+     "left": {
+      "title": "Dec 23",
+      "value": 7378,
+      "decimals": 0,
+      "prefix": "",
+      "suffix": "",
+      "color": "gray",
+      "sub": "S&P 500 close"
+     },
+     "right": {
+      "title": "Dec 24",
+      "value": 7431,
+      "decimals": 0,
+      "prefix": "",
+      "suffix": "",
+      "color": "green",
+      "sub": "up 0.71%"
+     },
+     "mid": "to"
+    }
+   ],
+   "say": "Day one went up. On Christmas Eve, the S&P 500, an index of five hundred big American companies, rose zero point seven one percent, to about seven thousand four hundred thirty one."
+  },
+  {
+   "type": "content",
+   "h": "How often does it [[work?]]",
+   "art": "scale",
+   "note": "Average S&P 500 gain over 7 days, since 1950. Source: Batnick via CNBC.",
+   "elements": [
+    {
+     "type": "compare",
+     "left": {
+      "title": "Santa window",
+      "value": 1.3,
+      "decimals": 1,
+      "prefix": "+",
+      "suffix": "%",
+      "color": "green",
+      "sub": "up in 79% of years"
+     },
+     "right": {
+      "title": "Other 7 days",
+      "value": 0.24,
+      "decimals": 2,
+      "prefix": "+",
+      "suffix": "%",
+      "color": "gray",
+      "sub": "up 58% of the time"
+     },
+     "mid": "vs"
+    }
+   ],
+   "say": "Since nineteen fifty, stocks gained one point three percent on average over these seven days, and rose in seventy nine percent of years. A typical seven day stretch gained only zero point two four percent."
+  },
+  {
+   "type": "content",
+   "h": "A habit, not a [[promise.]]",
+   "art": "thermometer",
+   "note": "FactSet, last 20 years, via CNBC (2022). Past results do not predict the future.",
+   "elements": [
+    {
+     "type": "dots",
+     "n": 20,
+     "cols": 10,
+     "hl": 15,
+     "label": "Up in 15 of the last 20 years"
+    }
+   ],
+   "say": "But it is a habit, not a promise. In the last twenty years, stocks rose in fifteen, with a smaller average gain of zero point seven percent. Five times, it did not work."
+  },
+  {
+   "type": "outro",
+   "h": "History is not a [[forecast.]]",
+   "art": "bill",
+   "note": "Educational content. Not financial advice.",
+   "elements": [
+    {
+     "type": "callout",
+     "text": "Good history is not a guarantee. Any year can break the pattern."
+    }
+   ],
+   "say": "So it is a seven day window with a good record, not a forecast. Follow Market Ledger for one explainer a day."
+  }
+ ]
+}

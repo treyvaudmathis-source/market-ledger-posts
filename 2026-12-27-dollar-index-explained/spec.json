@@ -1,0 +1,188 @@
+{
+ "voice": "am_liam",
+ "speed": 0.88,
+ "category": "currencies and forex",
+ "story": "US dollar index up about 8% in 2026 (Reuters, Dec 23-24 2026) while EUR/USD fell from 1.1746 (Dec 31 2025) to 1.0704 (Dec 24 2026), about -8.9% (FMP); what the dollar index is and what a stronger dollar means for prices abroad",
+ "scenes": [
+  {
+   "type": "title",
+   "hook": "The US dollar is up about [[eight percent]] this year, and the euro has fallen almost nine percent against it.",
+   "title_cue": "In the next minute",
+   "h": "The dollar index, [[explained.]]",
+   "sub": "Reuters and FMP market data \u00b7 Dec 24, 2026",
+   "art": "bill",
+   "backdrop": "exchange",
+   "note": "Educational content. Not financial advice.",
+   "say": "The US dollar is up about eight percent this year, and the euro has fallen almost nine percent against it. In the next minute, you'll learn what the dollar index is, in simple words."
+  },
+  {
+   "type": "content",
+   "h": "A [[score]] for the dollar",
+   "art": "globe",
+   "elements": [
+    {
+     "type": "callout",
+     "text": "The dollar index compares the dollar with a basket of six other currencies.",
+     "size": 48
+    },
+    {
+     "type": "tags",
+     "items": [
+      {
+       "text": "Euro (biggest)",
+       "color": "teal"
+      },
+      {
+       "text": "Japanese yen",
+       "color": "gold"
+      },
+      {
+       "text": "British pound",
+       "color": "crimson"
+      },
+      {
+       "text": "+ 3 more",
+       "color": "gray"
+      }
+     ]
+    }
+   ],
+   "note": "Basket of six currencies. Sources: ICE; Reuters via Khaleej Times, Dec 24, 2026.",
+   "say": "The dollar index is a score for the dollar. It compares the dollar with a basket of six other currencies. The euro is the biggest piece."
+  },
+  {
+   "type": "content",
+   "h": "One euro now buys [[less]]",
+   "art": "chart_down",
+   "elements": [
+    {
+     "type": "compare",
+     "left": {
+      "title": "Dec 31, 2025",
+      "value": 1.17,
+      "decimals": 2,
+      "prefix": "$",
+      "color": "teal"
+     },
+     "right": {
+      "title": "Dec 24, 2026",
+      "value": 1.07,
+      "decimals": 2,
+      "prefix": "$",
+      "color": "crimson"
+     },
+     "mid": "to"
+    },
+    {
+     "type": "text",
+     "text": "Price of one euro in US dollars",
+     "size": 42,
+     "align": "center",
+     "color": "gray"
+    }
+   ],
+   "note": "Rounded. EUR/USD closes: 1.1746 and 1.0704. Source: FMP market data.",
+   "say": "Here is the euro. At the end of last year, one euro cost one dollar and seventeen cents. On December twenty fourth, it cost about one dollar and seven cents."
+  },
+  {
+   "type": "content",
+   "h": "Europe got [[cheaper]] for Americans",
+   "art": "house",
+   "elements": [
+    {
+     "type": "compare",
+     "left": {
+      "title": "Start of 2026",
+      "value": 117,
+      "decimals": 0,
+      "prefix": "$",
+      "color": "teal"
+     },
+     "right": {
+      "title": "Dec 24",
+      "value": 107,
+      "decimals": 0,
+      "prefix": "$",
+      "color": "green"
+     },
+     "mid": "to"
+    },
+    {
+     "type": "text",
+     "text": "Cost in dollars of a 100 euro hotel room",
+     "size": 42,
+     "align": "center",
+     "color": "gray"
+    }
+   ],
+   "note": "Illustrative. Rounded, fees ignored. Computed from FMP EUR/USD closes.",
+   "say": "Picture a hotel room that costs one hundred euros. At the start of the year, an American paid about one hundred seventeen dollars. Now, about one hundred seven."
+  },
+  {
+   "type": "content",
+   "h": "And the US got [[pricier]] for Europeans",
+   "art": "cart",
+   "elements": [
+    {
+     "type": "compare",
+     "left": {
+      "title": "Start of 2026",
+      "value": 85,
+      "decimals": 0,
+      "prefix": "\u20ac",
+      "color": "teal"
+     },
+     "right": {
+      "title": "Dec 24",
+      "value": 93,
+      "decimals": 0,
+      "prefix": "\u20ac",
+      "color": "crimson"
+     },
+     "mid": "to"
+    },
+    {
+     "type": "text",
+     "text": "Cost in euros of a 100 dollar item",
+     "size": 42,
+     "align": "center",
+     "color": "gray"
+    }
+   ],
+   "note": "Illustrative. Rounded, fees ignored. Computed from FMP EUR/USD closes.",
+   "say": "Now flip it. A one hundred dollar item cost a European about eighty five euros. Now it costs about ninety three."
+  },
+  {
+   "type": "content",
+   "h": "Why is the dollar [[up]]?",
+   "art": "jar",
+   "elements": [
+    {
+     "type": "steps",
+     "items": [
+      "Higher US rates expected",
+      "Money flows into US stocks and bonds",
+      "Buyers need dollars first"
+     ],
+     "size": 44
+    }
+   ],
+   "note": "Simplified. Analysts cited by Reuters, Dec 24, 2026. Other causes exist.",
+   "say": "Why? Analysts point to expectations of higher American interest rates, and money flowing into American stocks and bonds. Those buyers need dollars."
+  },
+  {
+   "type": "outro",
+   "h": "Same dollar, different [[view.]]",
+   "art": "clock",
+   "elements": [
+    {
+     "type": "callout",
+     "text": "A stronger dollar helps some buyers and hurts others.",
+     "size": 50
+    }
+   ],
+   "note": "Educational content. Not financial advice.",
+   "say": "A stronger dollar helps some buyers and hurts others. It depends on which side of the price you stand. Follow Market Ledger for one explainer a day."
+  }
+ ]
+}

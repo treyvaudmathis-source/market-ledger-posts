@@ -1,0 +1,151 @@
+{
+ "voice": "am_liam",
+ "speed": 0.84,
+ "story": "Gold is down about 16% in 2026 (futures 4,341.1 on Dec 31 2025 to 3,646.7 on Dec 24 2026, FMP; Babypips -15.45% to Dec 18) but about 32% from its Jan 29 closing peak of 5,354.8; worst year since 2013 (WGC via Archyde, NewsBytes); why the starting point changes a percent change",
+ "category": "commodities and energy markets (gold, year in review)",
+ "scenes": [
+  {
+   "type": "title",
+   "hook": "Gold is down [[sixteen percent]] this year. It is also down thirty-two percent. Both are true.",
+   "title_cue": "In the next minute",
+   "h": "Gold's [[bad year]], explained.",
+   "sub": "FMP gold futures, Babypips, WGC \u00b7 Dec 24, 2026",
+   "art": "coins",
+   "backdrop": "gold",
+   "note": "Educational content. Not financial advice.",
+   "say": "Gold is down sixteen percent this year. It is also down thirty two percent. Both are true. In the next minute, you'll learn how that works, in simple words."
+  },
+  {
+   "type": "content",
+   "h": "Start on [[January first.]]",
+   "art": "calendar",
+   "elements": [
+    {
+     "type": "compare",
+     "left": {
+      "title": "Dec 31, 2025",
+      "value": 4341,
+      "prefix": "$",
+      "suffix": "",
+      "sub": "gold, per ounce",
+      "color": "gray"
+     },
+     "right": {
+      "title": "Dec 24, 2026",
+      "value": 3647,
+      "prefix": "$",
+      "suffix": "",
+      "sub": "down 16%",
+      "color": "crimson"
+     },
+     "mid": "to"
+    }
+   ],
+   "note": "Gold futures, per ounce. Source: FMP market data.",
+   "say": "First, count from the start of the year. On December thirty first, gold was about forty three hundred dollars an ounce. On December twenty fourth, about thirty six hundred and fifty. That is down sixteen percent."
+  },
+  {
+   "type": "content",
+   "h": "Now start at the [[top.]]",
+   "art": "chart_down",
+   "elements": [
+    {
+     "type": "compare",
+     "left": {
+      "title": "Jan 29, 2026",
+      "value": 5355,
+      "prefix": "$",
+      "suffix": "",
+      "sub": "the year's high close",
+      "color": "gold"
+     },
+     "right": {
+      "title": "Dec 24, 2026",
+      "value": 3647,
+      "prefix": "$",
+      "suffix": "",
+      "sub": "down 32%",
+      "color": "crimson"
+     },
+     "mid": "to"
+    }
+   ],
+   "note": "Gold futures closes, per ounce. Source: FMP market data.",
+   "say": "Now count from the top. On January twenty ninth, gold closed near fifty three hundred and fifty five dollars. From there, it is down thirty two percent."
+  },
+  {
+   "type": "content",
+   "h": "Same gold, [[two answers.]]",
+   "art": "scale",
+   "elements": [
+    {
+     "type": "line",
+     "points": [
+      4341,
+      5355,
+      3515,
+      3647
+     ],
+     "labels": [
+      "Dec 31",
+      "Jan 29",
+      "Nov 20",
+      "Dec 24"
+     ],
+     "title": "Gold, $ per ounce",
+     "color": "crimson",
+     "min": 3000,
+     "max": 5700,
+     "dots": true,
+     "point_labels": [
+      "$4,341",
+      "$5,355",
+      "$3,515",
+      "$3,647"
+     ],
+     "height": 520
+    },
+    {
+     "type": "callout",
+     "text": "The starting line decides the number.",
+     "size": 44
+    }
+   ],
+   "note": "Gold futures closes. Source: FMP market data, 2026.",
+   "say": "Same gold, two answers. Only the starting line changed. Gold first jumped twenty three percent, then slid to about thirty five hundred dollars in November."
+  },
+  {
+   "type": "content",
+   "h": "Why the [[fall?]]",
+   "art": "globe",
+   "elements": [
+    {
+     "type": "callout",
+     "text": "Analysts point to higher interest rates and a stronger dollar.",
+     "size": 44
+    },
+    {
+     "type": "text",
+     "text": "Worst year since 2013",
+     "size": 52,
+     "align": "center"
+    }
+   ],
+   "note": "Gold pays no interest. Sources: World Gold Council via Archyde, NewsBytes.",
+   "say": "Why? Analysts point to higher interest rates and a stronger dollar. Gold pays no interest, so it can look weaker when other things pay more. It is on track for its worst year since twenty thirteen."
+  },
+  {
+   "type": "outro",
+   "h": "Ask where it [[starts.]]",
+   "art": "clock",
+   "elements": [
+    {
+     "type": "callout",
+     "text": "A percent change always depends on the starting point."
+    }
+   ],
+   "note": "Educational content. Not financial advice.",
+   "say": "The takeaway: a percent change always depends on where you start counting. Ask where it starts. Follow Market Ledger for one explainer a day."
+  }
+ ]
+}

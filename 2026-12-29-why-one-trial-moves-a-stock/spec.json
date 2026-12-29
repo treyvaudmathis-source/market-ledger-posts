@@ -1,0 +1,159 @@
+{
+ "story": "Moderna (MRNA) shares: $29.49 at the Dec 31 2025 close to $234.82 on Dec 28 2026 (about 8x, +696%, FMP; TheStreet: fell 6.4% on Dec 28); Aug 19 2026 melanoma trial result took the stock from $62.96 to $174.38 (+177%) then $133.32 next day; Oct 22 -17.6%; Dec 22 FDA priority review (target June 28, 2027); why one trial result moves a share price",
+ "category": "company or IPO story",
+ "voice": "am_liam",
+ "speed": 0.93,
+ "scenes": [
+  {
+   "type": "title",
+   "hook": "Moderna's share price is up almost [[eight times]] in 2026.",
+   "title_cue": "In the next minute",
+   "h": "Why one trial moves a [[stock]], explained.",
+   "sub": "FMP price data \u00b7 Dec 31, 2025 to Dec 28, 2026",
+   "art": "chart",
+   "backdrop": "factory",
+   "note": "Educational content. Not financial advice.",
+   "say": "Moderna's share price is up almost eight times in twenty twenty-six. In the next minute, you'll learn why one piece of drug news can move a share price, in simple words."
+  },
+  {
+   "type": "content",
+   "h": "One share, [[two prices.]]",
+   "art": "coins",
+   "note": "Closing prices \u00b7 FMP market data, Dec 31, 2025 and Dec 28, 2026",
+   "elements": [
+    {
+     "type": "compare",
+     "left": {
+      "title": "DEC 31, 2025",
+      "value": 29.49,
+      "decimals": 2,
+      "prefix": "$",
+      "suffix": "",
+      "sub": "one share",
+      "color": "gray"
+     },
+     "right": {
+      "title": "DEC 28, 2026",
+      "value": 234.82,
+      "decimals": 2,
+      "prefix": "$",
+      "suffix": "",
+      "sub": "one share",
+      "color": "green"
+     }
+    }
+   ],
+   "say": "A share is a small slice of a company. One Moderna share cost twenty-nine dollars at the end of twenty twenty-five. On December twenty-eighth, it closed near two hundred thirty-five."
+  },
+  {
+   "type": "content",
+   "h": "A [[177%]] jump in one day.",
+   "art": "clock",
+   "note": "Moderna and Merck melanoma trial vs Keytruda alone \u00b7 FMP closes, Aug 18 to 20, 2026",
+   "elements": [
+    {
+     "type": "bars",
+     "height": 520,
+     "max": 200,
+     "items": [
+      {
+       "label": "Aug 18",
+       "value": 62.96,
+       "display": "$62.96",
+       "color": "gray"
+      },
+      {
+       "label": "Aug 19",
+       "value": 174.38,
+       "display": "$174.38",
+       "color": "green"
+      },
+      {
+       "label": "Aug 20",
+       "value": 133.32,
+       "display": "$133.32",
+       "color": "crimson"
+      }
+     ]
+    }
+   ],
+   "say": "Why? On August nineteenth, Moderna and Merck said a cancer shot trial worked. The share price jumped from sixty-three dollars to one hundred seventy-four in one day."
+  },
+  {
+   "type": "content",
+   "h": "A price is a bet on the [[future.]]",
+   "art": "scale",
+   "note": "Simplified explanation",
+   "elements": [
+    {
+     "type": "callout",
+     "text": "Buyers pay today for profits they hope to see later.",
+     "size": 48
+    }
+   ],
+   "say": "A share price is a bet on future profits. Good trial news makes those profits look likelier. The next day, shares slipped back to one hundred thirty-three."
+  },
+  {
+   "type": "content",
+   "h": "Swings go both [[ways.]]",
+   "art": "chart_down",
+   "note": "Daily moves \u00b7 FMP closes Oct 21 to 22 and Dec 24 to 28, 2026 \u00b7 TheStreet, Dec 28",
+   "elements": [
+    {
+     "type": "compare",
+     "left": {
+      "title": "OCT 22",
+      "value": -17.6,
+      "decimals": 1,
+      "prefix": "",
+      "suffix": "%",
+      "sub": "in one day",
+      "color": "crimson"
+     },
+     "right": {
+      "title": "DEC 28",
+      "value": -6.4,
+      "decimals": 1,
+      "prefix": "",
+      "suffix": "%",
+      "sub": "in one day",
+      "color": "crimson"
+     }
+    }
+   ],
+   "say": "The ride goes both ways. On October twenty-second, the stock fell seventeen point six percent. On December twenty-eighth, it fell six point four."
+  },
+  {
+   "type": "content",
+   "h": "A good result is not [[approval.]]",
+   "art": "calendar",
+   "note": "Company and press reports, Dec 22, 2026 \u00b7 Priority review is not an approval",
+   "elements": [
+    {
+     "type": "callout",
+     "text": "On Dec 22, the FDA accepted the filing. Its target decision date is June 28, 2027.",
+     "size": 46
+    }
+   ],
+   "say": "And good news is not approval. On December twenty-second, the American drug regulator accepted the filing, with a target decision date of June twenty-eighth, twenty twenty-seven."
+  },
+  {
+   "type": "outro",
+   "h": "The [[takeaway.]]",
+   "art": "cart",
+   "note": "Educational content. Not financial advice.",
+   "elements": [
+    {
+     "type": "steps",
+     "items": [
+      "A price is a bet on the future",
+      "News can move it fast, both ways",
+      "A trial win is not an approval"
+     ],
+     "size": 46
+    }
+   ],
+   "say": "So remember. A share price is a bet on the future. News can move it fast, both ways. A trial win is not an approval. Follow Market Ledger for one explainer a day."
+  }
+ ]
+}

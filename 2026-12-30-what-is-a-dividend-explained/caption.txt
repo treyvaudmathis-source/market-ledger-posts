@@ -1,0 +1,6 @@
+Coca-Cola pays $2.12 a year for every share. Here is what a "dividend" is.
+A dividend is a share of a company's profit, paid to its owners per share. Coca-Cola announced $0.53 a share on Oct 15, 2026. Buyers from Dec 1 (the ex-dividend date) missed it, and it was paid on Dec 15. Four payments a year is $2.12, which is a 2.2% "yield" at the $94.70 share price on Dec 29, 2026.
+It is not a promise: the board can raise, cut or stop it. Coca-Cola raised it from $0.51 to $0.53 in 2026.
+Sources: Alpha Vantage dividend data (2025 and 2026), Coca-Cola release via Business Wire (Oct 15, 2026), FMP and Alpha Vantage prices (Dec 29, 2026). Scheduled for 7:30 Monaco, Dec 30, 2026.
+Educational content, not financial advice.
+#dividends #stockmarket #cocacola #dividendyield #investing #finance #explained #marketledger

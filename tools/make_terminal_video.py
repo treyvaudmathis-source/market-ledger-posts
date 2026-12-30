@@ -717,6 +717,67 @@ def synth_expressive(spec, wd, models):
     return durs, sr2
 
 
+# ---------------------------------------------------------------- deep, slow background music
+def build_deep(bars=26, bpm=50):
+    """Low, slow, dark underscore: sub bass, warm pad, soft low piano. Original; same in every video."""
+    SR = base.SR
+    rng = np.random.default_rng(11)
+    beat = 60.0 / bpm
+    total = bars * 4 * beat + 8
+    out = np.zeros(int(SR * total))
+    midi = lambda n: 440.0 * 2 ** ((n - 69) / 12)
+
+    def add(y, start_beat):
+        st = int(start_beat * beat * SR)
+        e = min(len(out), st + len(y))
+        if st < len(out):
+            out[st:e] += y[: e - st]
+
+    def pad(n, dur, vel):
+        t = np.arange(int(SR * dur)) / SR
+        f = midi(n)
+        y = (np.sin(2 * np.pi * f * t) + 0.6 * np.sin(2 * np.pi * (f + 0.7) * t) + 0.25 * np.sin(2 * np.pi * 2 * f * t) + 0.08 * np.sin(2 * np.pi * 3 * f * t))
+        env = np.minimum(1, t / 1.6) * np.minimum(1, (dur - t) / 1.8)
+        return y * env * vel
+
+    def sub(n, dur, vel):
+        t = np.arange(int(SR * dur)) / SR
+        f = midi(n)
+        y = np.sin(2 * np.pi * f * t) + 0.3 * np.sin(2 * np.pi * 2 * f * t)
+        env = np.minimum(1, t / 0.25) * np.exp(-t * 0.18) * np.minimum(1, (dur - t) / 1.0)
+        return y * env * vel
+
+    prog = [(36, [48, 51, 55, 60]), (32, [48, 51, 56, 60]), (29, [48, 53, 56, 60]), (31, [47, 50, 55, 59])]  # Cm | Ab | Fm | G
+    mel = [[(0, 67, 3), (3, 63, 1)], [(0, 65, 2), (2, 63, 2)], [(0, 60, 2), (2, 63, 2)], [(0, 62, 3), (3, 59, 1)]]
+    for b in range(bars):
+        bass, chord = prog[b % 4]
+        bt = b * 4
+        add(sub(bass, 4 * beat + 1.5, 0.9), bt)
+        for n in chord[:3]:
+            add(pad(n, 4 * beat + 2.0, 0.16), bt)
+        for i, p in enumerate([0, 1, 2, 1]):                       # slow low arpeggio, one note per beat
+            add(base._note(chord[p] - 12 + 12 * 0, 2.5 * beat, 0.30 + 0.05 * (i == 0), rng), bt + i)
+        if b >= 4:
+            for (bb, nn, dd) in mel[b % 4]:
+                add(base._note(nn, dd * beat + 2.0, 0.30, rng), bt + bb)
+    rev = out.copy()
+    for d, g in [(0.11, 0.40), (0.19, 0.34), (0.29, 0.28), (0.43, 0.22), (0.61, 0.16)]:
+        k = int(d * SR)
+        rev[k:] += out[:-k] * g
+    out = out * 0.65 + rev * 0.6
+    out /= np.max(np.abs(out)) + 1e-9
+    import soundfile as sf
+    tmp = "/tmp/deep_raw.wav"
+    sf.write(tmp, (out * 0.9).astype(np.float32), SR)
+    subprocess.check_call(["ffmpeg", "-y", "-v", "error", "-i", tmp, "-af", "lowpass=f=1500:p=2,highshelf=f=900:g=-6,volume=1.3,alimiter=limit=0.95", "/tmp/deep_lp.wav"])
+    y, _ = sf.read("/tmp/deep_lp.wav")
+    return y.astype(np.float32)
+
+
+base.build = build_deep
+base.MUSIC_VOL = 0.20
+
+
 def main():
     a = sys.argv[1:]
     spec_path, out = a[0], a[1]

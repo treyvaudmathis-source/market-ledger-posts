@@ -597,6 +597,126 @@ def png_preview(sc, idx, t, da, path, meta, gstart):
     surface.makeImageSnapshot().save(path, skia.kPNG)
 
 
+
+
+# ---- original house-style backing track (piano stabs, four-on-the-floor, off-beat hats) ----
+def house_build(bars=32, bpm=124):
+    SR = base.SR
+    rng = np.random.default_rng(11)
+    beat = 60.0 / bpm
+    total = bars * 4 * beat + 4
+    out = np.zeros(int(SR * total))
+
+    def add(y, start_beat):
+        s0 = int(start_beat * beat * SR)
+        e = min(len(out), s0 + len(y))
+        if e > s0:
+            out[s0:e] += y[: e - s0]
+
+    t = np.arange(int(SR * 0.4)) / SR
+    kick = np.sin(2 * np.pi * (45 * t + 75 * (1 - np.exp(-t * 30)) / 30 * 30 / 30 * 0 + 0)) * 0
+    f = 48 + 90 * np.exp(-t * 28)
+    kick = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 11) * 0.95
+    n = int(SR * 0.12)
+    tt = np.arange(n) / SR
+    hat = rng.standard_normal(n) * np.exp(-tt * 55)
+    hat = np.diff(hat, prepend=0) * 0.30
+    nc = int(SR * 0.22)
+    tc = np.arange(nc) / SR
+    clap = rng.standard_normal(nc) * (np.exp(-tc * 24) + 0.6 * np.exp(-((tc - 0.012) * 90) ** 2))
+    clap = np.diff(clap, prepend=0) * 0.22
+    prog = [(45, [57, 60, 64, 67]), (41, [57, 60, 65, 69]), (48, [55, 60, 64, 67]), (43, [55, 59, 62, 67])]  # Am7 Fmaj7 C G
+    stab = [0.0, 0.75, 1.5, 2.5, 3.0]       # syncopated stab positions inside a bar (beats)
+    for b in range(bars):
+        bt = b * 4
+        root, chord = prog[(b // 2) % 4]
+        for k in range(4):
+            if b >= 1 or k >= 0:
+                add(kick, bt + k)
+            add(hat, bt + k + 0.5)
+            if k in (1, 3) and b >= 2:
+                add(clap, bt + k)
+        # off-beat bass pulses
+        for k in range(4):
+            nb = base._note(root, 0.42 * beat * 2, 0.55, rng)
+            add(nb, bt + k + 0.5)
+        # piano stabs, a little sparser in the first bars
+        if b >= 2:
+            for j, pos in enumerate(stab):
+                for nn in chord:
+                    add(base._note(nn + 12 * (1 if j % 2 else 0), 0.9 * beat, 0.16, rng), bt + pos)
+        if b % 8 >= 4 and b >= 8:      # simple top line
+            for j, nn in enumerate([chord[3] + 12, chord[2] + 12, chord[3] + 12, chord[1] + 12]):
+                add(base._note(nn, 0.7 * beat, 0.2, rng), bt + j)
+    rev = out.copy()
+    for d, g in [(0.083, 0.3), (0.131, 0.26), (0.197, 0.2)]:
+        k = int(d * SR)
+        rev[k:] += out[:-k] * g
+    out = out * 0.8 + rev * 0.4
+    out /= np.max(np.abs(out)) + 1e-9
+    return (out * 0.9).astype(np.float32)
+
+
+# ---------------------------------------------------------------- expressive voice-over
+def synth_expressive(spec, wd, models):
+    """More human delivery: phrase-level synthesis, varied pace, natural pauses, warm polish."""
+    from kokoro_onnx import Kokoro
+    import soundfile as sf
+    m, v = base.ensure_models(models)
+    k = Kokoro(m, v)
+    voice = spec.get("voice", "af_heart")
+    lang = "en-gb" if voice.startswith("b") else "en-us"
+    speed = spec.get("speed", 1.0)
+    n_sc = len(spec["scenes"])
+    durs = []
+    sr = 24000
+    for i, sc in enumerate(spec["scenes"]):
+        text = sc.get("tts") or sc["say"]
+        sents = [x.strip() for x in re.findall(r"[^.!?]+[.!?]+|[^.!?]+$", text) if x.strip()]
+        parts = []
+        for j, snt in enumerate(sents):
+            first, last_s = (i == 0 and j == 0), (i == n_sc - 1 and j == len(sents) - 1)
+            # split long sentences into phrases at commas / dashes so the voice breathes
+            phrases = [p.strip() for p in re.split(r"(?<=[,;:])\s+", snt) if p.strip()]
+            for q, ph in enumerate(phrases):
+                sp = speed
+                if first:
+                    sp *= 0.93                       # the hook: weighty
+                elif i == 0:
+                    sp *= 1.02
+                elif snt.endswith("?"):
+                    sp *= 0.97
+                elif last_s:
+                    sp *= 0.95                       # warm call to action
+                else:
+                    sp *= 1.04 if (j % 2 == 0) else 1.0
+                if re.search(r"\d|percent|dollar", ph):
+                    sp *= 0.96                       # numbers: a touch slower, clearer
+                if q == len(phrases) - 1 and len(phrases) > 1:
+                    sp *= 0.97                       # land the end of a sentence
+                x, sr = k.create(ph, voice=voice, speed=sp, lang=lang)
+                x = base._trim_silence(x, sr, keep=0.045)
+                ramp = int(0.012 * sr)
+                x[:ramp] *= np.linspace(0, 1, ramp)
+                x[-ramp:] *= np.linspace(1, 0, ramp)
+                parts.append(x)
+                if q < len(phrases) - 1:
+                    parts.append(np.zeros(int(0.13 * sr), dtype=x.dtype))      # comma breath
+            if j < len(sents) - 1:
+                pause = 0.5 if first else (0.36 if snt.endswith("?") else 0.26)
+                parts.append(np.zeros(int(pause * sr), dtype=parts[-1].dtype))
+        samples = np.concatenate(parts)
+        raw = os.path.join(wd, f"raw{i}.wav")
+        sf.write(raw, samples, sr)
+        subprocess.check_call(["ffmpeg", "-y", "-v", "error", "-i", raw, "-af",
+                               "highpass=f=80,equalizer=f=180:t=q:w=1:g=1.5,equalizer=f=3500:t=q:w=1:g=2,equalizer=f=9000:t=h:w=1:g=1.5,"
+                               "acompressor=threshold=-21dB:ratio=2.5:attack=10:release=140:makeup=1.8,alimiter=limit=0.95",
+                               os.path.join(wd, f"a{i}.wav")])
+        y, sr2 = sf.read(os.path.join(wd, f"a{i}.wav"))
+        durs.append(len(y) / sr2)
+    return durs, sr2
+
+
 def main():
     a = sys.argv[1:]
     spec_path, out = a[0], a[1]
@@ -604,12 +724,15 @@ def main():
     prev = a[a.index("--preview") + 1] if "--preview" in a else None
     spec = json.load(open(spec_path))
     meta = {"date": spec.get("date", ""), "ticker": spec.get("ticker", [])}
+    if spec.get("music", "house") == "house":
+        base.build = house_build
+        base.MUSIC_VOL = 0.2
     wd = "/tmp/mlv_work_term"
     shutil.rmtree(wd, ignore_errors=True)
     os.makedirs(wd)
     if prev:
         os.makedirs(prev, exist_ok=True)
-    da, sr = base.synth(spec, wd, models)
+    da, sr = synth_expressive(spec, wd, models)
     durs = [LEAD + d + TAIL for d in da]
     total = sum(durs)
     starts = [sum(durs[:i]) for i in range(len(durs))]

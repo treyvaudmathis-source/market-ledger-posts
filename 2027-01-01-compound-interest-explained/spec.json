@@ -1,0 +1,170 @@
+{
+ "voice": "am_michael",
+ "speed": 1.06,
+ "date": "01 JAN 2027",
+ "story": "What compound interest is: $1,000 at an illustrative 7% a year becomes $1,967.15 after 10 years and $7,612.26 after 30 (vs $3,100 with simple interest); doubling in about 10.2 years",
+ "category": "concept explainer",
+ "ticker": [
+  {
+   "s": "SPX",
+   "v": "7,265.61",
+   "c": -0.9
+  },
+  {
+   "s": "DJI",
+   "v": "49,520.78",
+   "c": -0.88
+  },
+  {
+   "s": "IXIC",
+   "v": "24,493.17",
+   "c": -0.96
+  }
+ ],
+ "scenes": [
+  {
+   "type": "cover",
+   "hook": "At seven percent a year, money [[doubles]] in about ten years.",
+   "title_cue": "In the next minute",
+   "h": "Compound interest, [[explained.]]",
+   "sub": "Illustration with round numbers \u00b7 Jan 1, 2027",
+   "say": "At seven percent a year, money doubles in about ten years. In the next minute, you'll learn what compound interest is, in simple words.",
+   "cap": "At 7% a year, money doubles in about ten years. In the next minute, you'll learn what compound interest is, in simple words."
+  },
+  {
+   "type": "stat",
+   "h": "Start with [[$1,000.]]",
+   "label": "$1,000 at 7% a year, after 10 years",
+   "value": 1967,
+   "prefix": "$",
+   "suffix": "",
+   "decimals": 0,
+   "color": "green",
+   "from_label": "$1,000  to  $1,967",
+   "sub": "It grew by [[$967]] without adding new money.",
+   "note": "Illustration: 7% is a round number, not a forecast or a promise",
+   "say": "Put one thousand dollars away at seven percent a year. After ten years, it is worth about nineteen hundred sixty-seven dollars.",
+   "cap": "Put $1,000 away at 7% a year. After ten years, it is worth about $1,967."
+  },
+  {
+   "type": "table",
+   "h": "Interest earns [[interest.]]",
+   "rows": [
+    {
+     "s": "YEAR 1",
+     "n": "7% of $1,000.00",
+     "v": "+$70.00",
+     "color": "green",
+     "tag": "$1,070.00"
+    },
+    {
+     "s": "YEAR 2",
+     "n": "7% of $1,070.00",
+     "v": "+$74.90",
+     "color": "green",
+     "tag": "$1,144.90"
+    },
+    {
+     "s": "YEAR 3",
+     "n": "7% of $1,144.90",
+     "v": "+$80.14",
+     "color": "green",
+     "tag": "$1,225.04"
+    }
+   ],
+   "note": "Illustration: 7% a year, paid once a year, nothing added or taken out",
+   "say": "In year one, seven percent of one thousand is seventy dollars. In year two, you earn seven percent of one thousand seventy. That is seventy-four dollars ninety. The gain grows every year.",
+   "cap": "In year one, 7% of $1,000 is $70. In year two, you earn 7% of $1,070. That is $74.90. The gain grows every year."
+  },
+  {
+   "type": "bars",
+   "h": "Thirty years [[later.]]",
+   "items": [
+    {
+     "label": "NO INTEREST",
+     "value": 1000,
+     "display": "$1,000",
+     "color": "dim"
+    },
+    {
+     "label": "SIMPLE INTEREST",
+     "value": 3100,
+     "display": "$3,100",
+     "color": "amber"
+    },
+    {
+     "label": "COMPOUND INTEREST",
+     "value": 7612,
+     "display": "$7,612",
+     "color": "green"
+    }
+   ],
+   "max": 7612,
+   "note": "Illustration: $1,000 at 7% for 30 years. Simple = interest on the first $1,000 only",
+   "say": "Stretch it to thirty years. With no interest, you still have one thousand dollars. With simple interest, three thousand one hundred. With compound interest, about seven thousand six hundred twelve.",
+   "cap": "Stretch it to 30 years. With no interest, you still have $1,000. With simple interest, $3,100. With compound interest, about $7,612."
+  },
+  {
+   "type": "note",
+   "h": "The [[snowball.]]",
+   "title": "HOW_IT_WORKS.TXT",
+   "lines": [
+    {
+     "text": "Compound interest is interest on interest.",
+     "color": "white"
+    },
+    {
+     "text": "Each year's gain joins the pile.",
+     "color": "amber"
+    },
+    {
+     "text": "A bigger pile earns a bigger gain.",
+     "color": "green"
+    }
+   ],
+   "note": "Simplified explanation",
+   "say": "Compound interest is interest on interest. Each gain joins the pile, and a bigger pile earns a bigger gain.",
+   "cap": "Compound interest is interest on interest. Each gain joins the pile, and a bigger pile earns a bigger gain."
+  },
+  {
+   "type": "note",
+   "h": "The [[catch.]]",
+   "title": "THE_CATCH.TXT",
+   "lines": [
+    {
+     "text": "Real markets do not pay a steady 7%.",
+     "color": "white"
+    },
+    {
+     "text": "Some years are up, some years are down.",
+     "color": "amber"
+    },
+    {
+     "text": "The same math makes debt grow, too.",
+     "color": "red"
+    }
+   ],
+   "note": "Educational, not advice. Returns are never guaranteed",
+   "say": "But there is a catch. Real markets do not pay a steady seven percent. And the same math makes debt grow, too.",
+   "cap": "But there is a catch. Real markets do not pay a steady 7%. And the same math makes debt grow, too."
+  },
+  {
+   "type": "outro",
+   "h": "The [[takeaway.]]",
+   "lines": [
+    {
+     "text": "Interest can earn interest."
+    },
+    {
+     "text": "Time is the key ingredient."
+    },
+    {
+     "text": "It works for debt, too."
+    }
+   ],
+   "note": "Educational content. Not financial advice.",
+   "say": "So remember. Interest can earn interest. Time is the key ingredient. And it works for debt, too. Follow Market Ledger for one explainer a day.",
+   "cap": "So remember. Interest can earn interest. Time is the key ingredient. And it works for debt, too. Follow Market Ledger for one explainer a day."
+  }
+ ]
+}

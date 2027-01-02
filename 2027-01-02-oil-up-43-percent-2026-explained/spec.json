@@ -1,0 +1,162 @@
+{
+ "voice": "am_michael",
+ "speed": 1.1,
+ "date": "2 JAN 2027",
+ "story": "Why oil (Brent) jumped 43% in 2026: supply fear from the Iran conflict, ceasefire drop, year-end surplus talk",
+ "category": "commodities and energy",
+ "ticker": [
+  {
+   "s": "BRENT",
+   "v": "87.03",
+   "c": -2.62
+  },
+  {
+   "s": "WTI",
+   "v": "76.36",
+   "c": -3.26
+  },
+  {
+   "s": "SPX",
+   "v": "7,331.44",
+   "c": -0.84
+  }
+ ],
+ "scenes": [
+  {
+   "type": "cover",
+   "hook": "Oil is up [[43%]] in 2026.",
+   "title_cue": "In the next minute",
+   "h": "Oil's big year, [[explained.]]",
+   "sub": "Reuters, FMP \u00b7 closes of Dec 30, 2026",
+   "say": "Oil is up forty-three percent in twenty twenty-six. In the next minute, you'll learn why oil prices jumped this year, in simple words.",
+   "cap": "Oil is up 43% in 2026. In the next minute, you'll learn why oil prices jumped this year, in simple words."
+  },
+  {
+   "type": "stat",
+   "h": "A [[big]] year for oil.",
+   "label": "Brent oil price, change in 2026",
+   "value": 43,
+   "prefix": "+",
+   "suffix": "%",
+   "decimals": 0,
+   "color": "green",
+   "from_label": "$60.85  to  $87.03",
+   "sub": "Brent is the main world price of [[oil.]]",
+   "note": "FMP close Dec 31, 2025; Reuters settle Dec 30, 2026 \u00b7 per barrel",
+   "say": "Brent is the main world oil price. It started the year near sixty-one dollars. On December thirtieth, it settled at eighty-seven. That is up about forty-three percent.",
+   "cap": "Brent is the main world oil price. It started the year near $61. On December 30, it settled at $87. That is up about 43%."
+  },
+  {
+   "type": "note",
+   "h": "What moves [[oil?]]",
+   "title": "OIL_PRICE.TXT",
+   "lines": [
+    {
+     "text": "Oil is a world product. Everyone needs it.",
+     "color": "white"
+    },
+    {
+     "text": "Less supply, or fear of it, lifts the price.",
+     "color": "amber"
+    },
+    {
+     "text": "More supply, or peace, pulls it down.",
+     "color": "green"
+    }
+   ],
+   "note": "Simplified explanation",
+   "say": "Why does it move? Less supply, or fear of it, lifts the price. More supply, or peace, pulls it down.",
+   "cap": "Why does it move? Less supply, or fear of it, lifts the price. More supply, or peace, pulls it down."
+  },
+  {
+   "type": "note",
+   "h": "Fear of [[less]] supply.",
+   "title": "FEB_28.TXT",
+   "lines": [
+    {
+     "text": "FEB 28: US and Israeli strikes hit Iran.",
+     "color": "white"
+    },
+    {
+     "text": "Reports: Iran effectively closed Hormuz.",
+     "color": "red"
+    },
+    {
+     "text": "A narrow sea lane used by oil tankers.",
+     "color": "amber"
+    }
+   ],
+   "note": "Reuters via oilprice.com (Dec 17, 2026) and Korea Times (Dec 30, 2026)",
+   "say": "This year, the fear was real. On February twenty-eighth, American and Israeli strikes hit Iran. Reports say Iran effectively closed the Strait of Hormuz, a narrow sea lane for oil tankers.",
+   "cap": "This year, the fear was real. On February 28, American and Israeli strikes hit Iran. Reports say Iran effectively closed the Strait of Hormuz, a narrow sea lane for oil tankers."
+  },
+  {
+   "type": "table",
+   "h": "Peace hopes pull it [[down.]]",
+   "rows": [
+    {
+     "s": "APR 7",
+     "n": "Brent close",
+     "v": "$109.27",
+     "color": "dim"
+    },
+    {
+     "s": "APR 8",
+     "n": "two-week ceasefire announced",
+     "v": "$94.75",
+     "color": "red",
+     "tag": "-13.3%"
+    },
+    {
+     "s": "DEC 30",
+     "n": "year-end settle",
+     "v": "$87.03",
+     "color": "amber"
+    }
+   ],
+   "note": "FMP closes Apr 7 and 8, 2026; oilprice.com (Dec 17, 2026); Reuters (Dec 30, 2026)",
+   "say": "Peace hopes work the other way. On April eighth, a ceasefire was announced. Brent fell thirteen percent in one day.",
+   "cap": "Peace hopes work the other way. On April 8, a ceasefire was announced. Brent fell 13% in one day."
+  },
+  {
+   "type": "note",
+   "h": "Now, more [[supply.]]",
+   "title": "DEC_30.TXT",
+   "lines": [
+    {
+     "text": "DEC 30: Brent fell 2.6% to $87.03.",
+     "color": "red"
+    },
+    {
+     "text": "US crude stocks rose 5 million barrels.",
+     "color": "white"
+    },
+    {
+     "text": "Analysts see a big oil surplus in 2027.",
+     "color": "amber"
+    }
+   ],
+   "note": "Reuters via Korea Times (Dec 30, 2026) \u00b7 Analysts: MUFG",
+   "say": "Now, extra supply is pushing back. On December thirtieth, Brent fell two point six percent, after American oil stocks rose. Analysts point to a big surplus next year.",
+   "cap": "Now, extra supply is pushing back. On December 30, Brent fell 2.6%, after American oil stocks rose. Analysts point to a big surplus next year."
+  },
+  {
+   "type": "outro",
+   "h": "The [[takeaway.]]",
+   "lines": [
+    {
+     "text": "Supply and fear move oil."
+    },
+    {
+     "text": "War up. Peace hopes down."
+    },
+    {
+     "text": "Prices swing both ways."
+    }
+   ],
+   "note": "Educational content. Not financial advice.",
+   "say": "So remember. Oil moves on supply, and on fear. War pushed it up. Peace hopes pulled it down. Follow Market Ledger for one explainer a day.",
+   "cap": "So remember. Oil moves on supply, and on fear. War pushed it up. Peace hopes pulled it down. Follow Market Ledger for one explainer a day."
+  }
+ ]
+}
